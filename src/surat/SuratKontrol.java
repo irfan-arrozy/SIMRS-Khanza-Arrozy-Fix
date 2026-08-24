@@ -299,6 +299,7 @@ for (i = 0; i < 19; i++) {
         buttonGroup1 = new javax.swing.ButtonGroup();
         jPopupMenu1 = new javax.swing.JPopupMenu();
         MnSurat = new javax.swing.JMenuItem();
+        MnSuratGabungan = new javax.swing.JMenuItem();
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -384,6 +385,22 @@ for (i = 0; i < 19; i++) {
             }
         });
         jPopupMenu1.add(MnSurat);
+
+        MnSuratGabungan.setBackground(new java.awt.Color(255, 255, 254));
+        MnSuratGabungan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnSuratGabungan.setForeground(new java.awt.Color(50, 50, 50));
+        MnSuratGabungan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/category.png"))); // NOI18N
+        MnSuratGabungan.setText("Surat Kontrol Gabungan (Jangan Dipakai Dulu blm selesai)");
+        MnSuratGabungan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnSuratGabungan.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnSuratGabungan.setName("MnSuratGabungan"); // NOI18N
+        MnSuratGabungan.setPreferredSize(new java.awt.Dimension(300, 26));
+        MnSuratGabungan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnSuratGabunganActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnSuratGabungan);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -626,7 +643,7 @@ for (i = 0; i < 19; i++) {
         R2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelCari.add(R2);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-01-2025" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -649,7 +666,7 @@ for (i = 0; i < 19; i++) {
         jLabel22.setPreferredSize(new java.awt.Dimension(25, 23));
         panelCari.add(jLabel22);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-01-2025" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -670,7 +687,7 @@ for (i = 0; i < 19; i++) {
         R3.setPreferredSize(new java.awt.Dimension(85, 23));
         panelCari.add(R3);
 
-        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-01-2025" }));
+        DTPCari3.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
         DTPCari3.setDisplayFormat("dd-MM-yyyy");
         DTPCari3.setName("DTPCari3"); // NOI18N
         DTPCari3.setOpaque(false);
@@ -693,7 +710,7 @@ for (i = 0; i < 19; i++) {
         jLabel25.setPreferredSize(new java.awt.Dimension(25, 23));
         panelCari.add(jLabel25);
 
-        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-01-2025" }));
+        DTPCari4.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
         DTPCari4.setDisplayFormat("dd-MM-yyyy");
         DTPCari4.setName("DTPCari4"); // NOI18N
         DTPCari4.setOpaque(false);
@@ -777,7 +794,7 @@ for (i = 0; i < 19; i++) {
         TPasien.setBounds(185, 10, 190, 23);
 
         TanggalSurat.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalSurat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-01-2025 14:14:16" }));
+        TanggalSurat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026 10:25:21" }));
         TanggalSurat.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalSurat.setName("TanggalSurat"); // NOI18N
         TanggalSurat.setOpaque(false);
@@ -932,7 +949,7 @@ for (i = 0; i < 19; i++) {
         jLabel14.setBounds(0, 160, 92, 23);
 
         TanggalPeriksa.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalPeriksa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-01-2025 14:14:16" }));
+        TanggalPeriksa.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026 10:25:21" }));
         TanggalPeriksa.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalPeriksa.setName("TanggalPeriksa"); // NOI18N
         TanggalPeriksa.setOpaque(false);
@@ -1541,6 +1558,257 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         // TODO add your handling code here:
     }//GEN-LAST:event_StatusKontrolKeyPressed
 
+    private void MnSuratGabunganActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnSuratGabunganActionPerformed
+                                                                                                                                                          
+
+    if(tabMode.getRowCount()==0){
+        JOptionPane.showMessageDialog(null,
+                "Maaf, data sudah habis...!!!!");
+        TanggalSurat.requestFocus();
+        return;
+    }
+
+    if(TPasien.getText().trim().equals("")){
+        JOptionPane.showMessageDialog(null,
+                "Maaf, Gagal mencetak. Pilih dulu data yang mau dicetak.\n" +
+                "Klik data pada table untuk memilih...!!!!");
+        return;
+    }
+
+    if(tbObat.getSelectedRow()==-1){
+        JOptionPane.showMessageDialog(null,
+                "Maaf, Silahkan pilih terlebih dulu data yang mau dicetak...");
+        return;
+    }
+
+    this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
+
+    try {
+
+        int row = tbObat.getSelectedRow();
+
+ Map<String, Object> param = new HashMap<>();
+
+// =========================================================
+// PARAMETER RUMAH SAKIT
+// =========================================================
+param.put("namars", akses.getnamars());
+param.put("alamatrs", akses.getalamatrs());
+param.put("kotars", akses.getkabupatenrs());
+param.put("propinsirs", akses.getpropinsirs());
+param.put("kontakrs", akses.getkontakrs());
+param.put("emailrs", akses.getemailrs());
+
+// =========================================================
+// LOGO RUMAH SAKIT
+// =========================================================
+param.put("logo",
+        Sequel.cariGambar(
+            "select setting.logo from setting"
+        )
+);
+
+// =========================================================
+// CARI LOKASI SUBREPORT
+// =========================================================
+String reportDir;
+
+java.io.File buildReport =
+        new java.io.File(
+            "build/report/rptBridgingSuratKontrol2.jasper"
+        );
+
+java.io.File distReport =
+        new java.io.File(
+            "dist/report/rptBridgingSuratKontrol2.jasper"
+        );
+
+if(buildReport.exists()){
+
+    reportDir =
+        buildReport.getParentFile().getAbsolutePath()
+        + java.io.File.separator;
+
+}else if(distReport.exists()){
+
+    reportDir =
+        distReport.getParentFile().getAbsolutePath()
+        + java.io.File.separator;
+
+}else{
+
+    throw new java.io.FileNotFoundException(
+        "File rptBridgingSuratKontrol2.jasper tidak ditemukan."
+    );
+}
+
+System.out.println(
+    "SUBREPORT DIRECTORY : " + reportDir
+);
+
+param.put("SUBREPORT_DIR", reportDir);
+
+// =========================================================
+// PARAMETER SUBREPORT
+// =========================================================
+String noSurat = NoSurat.getText().trim();
+
+Object objParameter = tbObat.getValueAt(row, 0);
+
+String parameter = objParameter == null
+        ? ""
+        : objParameter.toString();
+
+param.put("no_surat", noSurat);
+param.put("parameter", parameter);
+        // =========================================================
+        // STATUS KONTROL
+        // =========================================================
+        param.put("statuskontrol",
+                Sequel.cariIsi(
+                    "select status_kontrol " +
+                    "from skdp_bpjs " +
+                    "where no_rkm_medis=?",
+                    TNoRM.getText()
+                )
+        );
+
+        // =========================================================
+        // FINGER / TANDA TANGAN ELEKTRONIK
+        // =========================================================
+        Object objNik = tbObat.getValueAt(row, 13);
+        String nik = objNik == null
+                ? ""
+                : objNik.toString();
+
+        Object objNamaDokter = tbObat.getValueAt(row, 14);
+        String namaDokter = objNamaDokter == null
+                ? ""
+                : objNamaDokter.toString();
+
+        Object objTanggal = tbObat.getValueAt(row, 10);
+        String tanggal = objTanggal == null
+                ? ""
+                : objTanggal.toString();
+
+        finger = "";
+
+        if(!nik.equals("")){
+            finger = Sequel.cariIsi(
+                "select sha1(sidikjari.sidikjari) " +
+                "from sidikjari " +
+                "inner join pegawai on pegawai.id=sidikjari.id " +
+                "where pegawai.nik=?",
+                nik
+            );
+        }
+
+        String tanggalFinger = "";
+
+        if(!tanggal.equals("")){
+            tanggalFinger = Valid.SetTgl3(tanggal);
+        }
+
+        param.put(
+            "finger",
+            "Dikeluarkan di " +
+            akses.getnamars() +
+            ", Kabupaten/Kota " +
+            akses.getkabupatenrs() +
+            "\nDitandatangani secara elektronik oleh " +
+            namaDokter +
+            "\nID " +
+            (finger.equals("") ? nik : finger) +
+            "\n" +
+            tanggalFinger
+        );
+
+        // =========================================================
+        // SIAPKAN DATA UNTUK rptSuratSKDPBPJS
+        // =========================================================
+        Sequel.queryu(
+            "delete from temporary_booking_registrasi"
+        );
+
+        // =========================================================
+        // TANGGAL PERIKSA
+        // =========================================================
+        String tanggalPeriksa =
+                TanggalPeriksa.getSelectedItem() == null
+                ? ""
+                : TanggalPeriksa.getSelectedItem().toString();
+
+        // =========================================================
+        // TANGGAL SURAT
+        // =========================================================
+        String tanggalSurat =
+                TanggalSurat.getSelectedItem() == null
+                ? ""
+                : TanggalSurat.getSelectedItem().toString();
+
+        // =========================================================
+        // SIMPAN TEMPORARY
+        //
+        // no + temp1 s/d temp37 = 38 nilai
+        // =========================================================
+        Sequel.menyimpan(
+            "temporary_booking_registrasi",
+
+            "'0','" +
+            getValue(tabMode,row,0) + "','" +
+            getValue(tabMode,row,1) + "','" +
+            getValue(tabMode,row,2) + "','" +
+            getValue(tabMode,row,3) + "','" +
+            getValue(tabMode,row,4) + "','" +
+            getValue(tabMode,row,5) + "','" +
+            getValue(tabMode,row,6) + "','" +
+            getValue(tabMode,row,7) + "','" +
+            getValue(tabMode,row,8) + "','" +
+            tanggalPeriksa + "','" +
+            tanggalSurat + "','" +
+            getValue(tabMode,row,11) + "','" +
+            getValue(tabMode,row,12) + "','" +
+            getValue(tabMode,row,13) + "','" +
+            getValue(tabMode,row,14) + "','" +
+            getValue(tabMode,row,15) + "','" +
+            getValue(tabMode,row,16) + "','" +
+            getValue(tabMode,row,17) + "','" +
+            getValue(tabMode,row,18) + "'," +
+
+            // temp20 - temp37
+            "'','','','','','','','','','','','','','','','','',''",
+
+            "Surat Kontrol"
+        );
+
+        // =========================================================
+        // CETAK REPORT UTAMA
+        //
+        // rptSuratSKDPBPJS = REPORT UTAMA
+        // rptBridgingSuratKontrol2 = SUBREPORT
+        // =========================================================
+        Valid.MyReport(
+            "rptSuratSKDPBPJS.jasper",
+            "report",
+            "::[ Surat Kontrol ]::",
+            param
+        );
+
+    } catch(Exception e) {
+
+        JOptionPane.showMessageDialog(
+            null,
+            "Gagal mencetak laporan : " + e.getMessage()
+        );
+
+    } finally {
+
+        this.setCursor(Cursor.getDefaultCursor());
+
+    }
+
+    }//GEN-LAST:event_MnSuratGabunganActionPerformed
+
     /**
     * @param args the command line arguments
     */
@@ -1555,6 +1823,11 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             });
             dialog.setVisible(true);
         });
+    }
+    
+        private String getValue(DefaultTableModel model, int row, int col) {
+        Object value = model.getValueAt(row, col);
+        return value == null ? "" : value.toString();
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -1581,6 +1854,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     private widget.TextBox KdPoli;
     private widget.Label LCount;
     private javax.swing.JMenuItem MnSurat;
+    private javax.swing.JMenuItem MnSuratGabungan;
     private widget.TextBox NmDokter;
     private widget.TextBox NmPoli;
     private widget.TextBox NoReg;

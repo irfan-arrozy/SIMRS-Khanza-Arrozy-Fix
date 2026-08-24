@@ -1233,14 +1233,15 @@ public class frmUtama extends javax.swing.JFrame {
         initKhanza();
         initKhanza2();
 
-           // badgeReg   = buatBadge(BtnToolReg, 55, 2);
+          // badgeReg   = buatBadge(BtnToolReg, 55, 2);
 badgeIGD   = buatBadge(btnToolIGD, 60, 20, 18, 18);
+
 
 badgeRanap = buatBadge(BtnToolKamnap, 95, 20, 18, 18);
 
 badgeRalan = buatBadge(BtnToolKasir, 95, 20, 18, 18);
    // badgeUser  = buatBadge(BtnUser, 55, 2);
-          // badgeReg.setVisible(false);
+        //  badgeReg.setVisible(false);
 badgeIGD.setVisible(false);
 badgeRanap.setVisible(false);
 badgeRalan.setVisible(false);
@@ -2089,7 +2090,7 @@ badgeRalan.setVisible(false);
 
         tanggal.setEditable(false);
         tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26/05/2026" }));
+        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23/07/2026" }));
         tanggal.setDisplayFormat("dd/MM/yyyy");
         tanggal.setName("tanggal"); // NOI18N
         tanggal.setOpaque(false);
@@ -7457,7 +7458,7 @@ badgeRalan.setVisible(false);
         jLabel7.setForeground(new java.awt.Color(50, 50, 50));
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/breakfast24.png"))); // NOI18N
-        jLabel7.setText(" Developed by Khanza.Soft Media & Modified by ARIT, Updated 30/05/2026");
+        jLabel7.setText(" Developed by Khanza.Soft Media & Modified by ARIT, Updated 30/08/2026");
         jLabel7.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         jLabel7.setIconTextGap(3);
         jLabel7.setName("jLabel7"); // NOI18N
@@ -8390,7 +8391,7 @@ badgeRalan.setVisible(false);
     }
 }
     
-  //  private JLabel badgeReg;
+   // private JLabel badgeReg;
     private JLabel badgeIGD;
 private JLabel badgeRanap;
 private JLabel badgeRalan;
@@ -8469,7 +8470,7 @@ private JLabel buatBadge(
                 BtnMenu.setEnabled(false);
                 akses.setLogOut();
                 isTutup();
-                                //badgeReg.setVisible(false);
+                             //   badgeReg.setVisible(false);
 badgeIGD.setVisible(false);
 badgeRanap.setVisible(false);
 badgeRalan.setVisible(false);
@@ -8534,7 +8535,7 @@ tampilJumlahPasien();
                     MnLogin.setText("Log Out");
                     lblStts.setText("Admin : ");
                     lblUser.setText(akses.getkode());
-                   // badgeReg.setVisible(true);
+                  //  badgeReg.setVisible(true);
 badgeIGD.setVisible(true);
 badgeRanap.setVisible(true);
 badgeRalan.setVisible(true);
@@ -8615,7 +8616,7 @@ tampilJumlahPasien();
                     MnLogin.setText("Log In");
                     lblStts.setText("Status Admin : ");
                     lblUser.setText("Log Out"); 
-                //    badgeReg.setVisible(false);
+                   // badgeReg.setVisible(false);
 badgeIGD.setVisible(false);
 badgeRanap.setVisible(false);
 badgeRalan.setVisible(false);

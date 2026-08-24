@@ -253,6 +253,7 @@ public final class DlgIGD extends javax.swing.JDialog {
     private DlgKelurahan kel;
     private DlgCariDokter dokter;
     private DlgRawatJalan dlgrwjl;
+    private DlgInfoPasien infoPasien;
     private ResultSet rs;
     private boolean ceksukses=false;
     private int i=0,jmlparsial=0;
@@ -313,6 +314,7 @@ public final class DlgIGD extends javax.swing.JDialog {
     public DlgIGD(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        infoPasien = new DlgInfoPasien(parent, false);
         initIGD();
 
         this.setLocation(8,1);
@@ -832,6 +834,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         btnPenjab1 = new widget.Button();
         ChkTracker = new widget.CekBox();
         ChkInput = new widget.CekBox();
+        BtnInfo = new widget.Button();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -4611,6 +4614,20 @@ public final class DlgIGD extends javax.swing.JDialog {
             }
         });
         panelGlass7.add(BtnCari);
+        
+                        BtnInfo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/63.png"))); // NOI18N
+        BtnInfo.setMnemonic('6');
+        BtnInfo.setText("Info Penting Pasien");
+        BtnInfo.setToolTipText("Info");
+        BtnInfo.setName("BtnInfo"); // NOI18N
+        BtnInfo.setPreferredSize(new java.awt.Dimension(200, 30));
+        BtnInfo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnInfoActionPerformed(evt);
+            }
+        });
+ 
+        panelGlass7.add(BtnInfo);
 
         jPanel2.add(panelGlass7, java.awt.BorderLayout.CENTER);
 
@@ -12302,6 +12319,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private widget.Button BtnPrint5;
     private widget.Button BtnSeek5;
     private widget.Button BtnSimpan;
+    private widget.Button BtnInfo;
     private widget.CekBox ChkInput;
     private widget.CekBox ChkJln;
     private widget.CekBox ChkTracker;
@@ -12592,6 +12610,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private javax.swing.JMenuItem ppSuratKontrol;
     private javax.swing.JMenuItem ppSuratPRI;
     private widget.Table tbPetugas;
+    //private DlgInfoPasien infoPasien;
     // End of variables declaration//GEN-END:variables
     private javax.swing.JMenuItem MnPenilaianPreInduksi,MnHasilPemeriksaanEKG,MnSudahTerbitSEP,MnPenilaianPasienImunitasRendah,MnCatatanKeseimbanganCairan,MnCatatanObservasiCHBP,MnCatatanObservasiInduksiPersalinan,
                                   MnDataOperasi,MnSkriningMerokokUsiaSekolahRemaja,MnSkriningKekerasanPadaWanita,MnSkriningObesitas,MnSkriningRisikoKankerPayudara,MnSkriningRisikoKankerParu,MnSkriningKesehatanGigiMulutRemaja,
@@ -14288,4 +14307,19 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         MnRMHCU.add(MnCheckListKriteriaMasukNICU);
         MnRMHCU.add(MnCheckListKriteriaMasukPICU);
     }
+        private void BtnInfoActionPerformed(java.awt.event.ActionEvent evt) {
+
+    if(tbPetugas.getSelectedRow() != -1){
+
+        String noRawat =
+            tbPetugas.getValueAt(
+                tbPetugas.getSelectedRow(),2
+            ).toString();
+
+       
+
+        infoPasien.tampil(noRawat);
+    }
+
+}
 }

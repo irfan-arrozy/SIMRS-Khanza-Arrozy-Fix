@@ -961,7 +961,7 @@ public class DlgPiutang extends javax.swing.JDialog {
         panelisi3.add(catatan);
         catatan.setBounds(74, 40, 286, 23);
 
-        Jenisjual.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Jual Bebas", "Harga Beli", "Karyawan", "Beli Luar", "Rawat Jalan", "Kelas 1", "Kelas 2", "Kelas 3", "Utama", "VIP", "VVIP" }));
+        Jenisjual.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Rawat Jalan", "Jual Bebas", "Harga Beli", "Karyawan", "Beli Luar", "Kelas 1", "Kelas 2", "Kelas 3", "Utama", "VIP", "VVIP" }));
         Jenisjual.setName("Jenisjual"); // NOI18N
         Jenisjual.setPreferredSize(new java.awt.Dimension(45, 23));
         Jenisjual.addItemListener(new java.awt.event.ItemListener() {

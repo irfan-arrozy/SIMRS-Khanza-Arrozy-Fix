@@ -457,7 +457,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-01-2025" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-08-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -471,7 +471,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-01-2025" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-08-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -593,7 +593,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         jLabel9.setBounds(10, 70, 72, 23);
 
         DTPRujuk.setForeground(new java.awt.Color(50, 70, 50));
-        DTPRujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-01-2025" }));
+        DTPRujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10-08-2026" }));
         DTPRujuk.setDisplayFormat("dd-MM-yyyy");
         DTPRujuk.setName("DTPRujuk"); // NOI18N
         DTPRujuk.setOpaque(false);
@@ -740,7 +740,7 @@ public final class DlgRujuk extends javax.swing.JDialog {
         FormInput.add(CmbDetik);
         CmbDetik.setBounds(880, 40, 62, 23);
 
-        ktrujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Bedah", "Non Bedah", "Kebidanan", "Anak" }));
+        ktrujuk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Bedah", "Non Bedah", "Kebidanan", "Kandungan", "Anak" }));
         ktrujuk.setName("ktrujuk"); // NOI18N
         ktrujuk.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -783,10 +783,10 @@ public final class DlgRujuk extends javax.swing.JDialog {
         FormInput.add(jLabel10);
         jLabel10.setBounds(0, 10, 72, 23);
 
-        TAsal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "AL AQSHA (Bedah)", "AROFAH (Dalam)", "ICU", "INTERMEDIET", "MARWAH (Obgyn)", "MINA (Isolasi)", "NICU", "OK", "PERINATOLOGI", "PICU", "RAUDLAH (VVIP)", "SOFA (Anak)", "ZAM-ZAM (VIP)", "IGD", "Kamar Bersalin/VK", "Klinik  Geriatri", "Klinik Anak", "Klinik Anastesi ", "Klinik Bedah Umum", "Klinik Fisioterapi", "Klinik Gigi", "Klinik Gizi", "Klinik Kebidanan dan Kandungan", "Klinik Paru", "Klinik Penyakit Dalam", "Klinik Umum", "Klinik Jantung dan Pembuluh Darah", "Kilink Orthopedi dan Traumatologi", " " }));
+        TAsal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "AL AQSHA (Bedah)", "AROFAH (Dalam)", "ICU", "INTERMEDIET", "MARWAH (Obgyn)", "MINA (Isolasi)", "NICU", "OK", "PERINATOLOGI", "PICU", "RAUDLAH (VVIP)", "SOFA (Anak)", "ZAM-ZAM (VIP)", "IGD", "Kamar Bersalin/VK", "Klinik  Geriatri", "Klinik Anak", "Klinik Anastesi ", "Klinik Bedah Umum", "Klinik Fisioterapi", "Klinik Gigi", "Klinik Gizi", "Klinik Kebidanan dan Kandungan", "Klinik Paru", "Klinik Penyakit Dalam", "Klinik Umum", "Klinik Jantung dan Pembuluh Darah", "Kilink Orthopedi dan Traumatologi", "Klinik Saraf" }));
         TAsal.setName("TAsal"); // NOI18N
         FormInput.add(TAsal);
-        TAsal.setBounds(80, 40, 210, 20);
+        TAsal.setBounds(90, 40, 220, 20);
 
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 

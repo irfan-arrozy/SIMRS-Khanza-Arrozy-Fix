@@ -1923,9 +1923,9 @@ mapping.put("MIN", new String[]{"RI01503","100000"});
         Valid.tabelKosong(tabMode);
         try{ 
             sql="";
-            if(akses.getjml2()>=1){
-                sql="(konsultasi_perawat.nip='"+akses.getkode()+"' or konsultasi_perawat.kd_dokter_dikonsuli='"+akses.getkode()+"') and ";
-            }
+          
+              
+            
             if(R1.isSelected()==true){
                ps=koneksi.prepareStatement(
                     "select konsultasi_perawat.no_permintaan,konsultasi_perawat.no_rawat,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,reg_periksa.umurdaftar,"+

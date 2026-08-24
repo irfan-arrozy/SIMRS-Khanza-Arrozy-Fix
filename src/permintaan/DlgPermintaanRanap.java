@@ -213,11 +213,11 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         ChkAccor = new widget.CekBox();
         ScrollMenu = new widget.ScrollPane();
         FormMenu = new widget.PanelBiasa();
+        BtnSuratPermintaan = new widget.Button();
+        BtnPersetujuanRanap = new widget.Button();
+        BtnSuratPRI = new widget.Button();
         BtnKamarInap = new widget.Button();
         BtnRiwayatPasien = new widget.Button();
-        BtnSuratPermintaan = new widget.Button();
-        BtnSuratPRI = new widget.Button();
-        BtnPersetujuanRanap = new widget.Button();
         BtnPernyataanMemilihDPJP = new widget.Button();
 
         KdDokter.setEditable(false);
@@ -468,7 +468,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         R2.setPreferredSize(new java.awt.Dimension(165, 23));
         panelCari.add(R2);
 
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-06-2025" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-02-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -491,7 +491,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         jLabel25.setPreferredSize(new java.awt.Dimension(30, 23));
         panelCari.add(jLabel25);
 
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-06-2025" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-02-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -559,7 +559,7 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         NmPasien.setBounds(288, 10, 330, 23);
 
         DTPTgl.setForeground(new java.awt.Color(50, 70, 50));
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "01-06-2025" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "11-02-2026" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy");
         DTPTgl.setName("DTPTgl"); // NOI18N
         DTPTgl.setOpaque(false);
@@ -755,8 +755,59 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
         FormMenu.setPreferredSize(new java.awt.Dimension(115, 43));
         FormMenu.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 1, 1));
 
+        BtnSuratPermintaan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
+        BtnSuratPermintaan.setText("Surat Permintaan Ranap");
+        BtnSuratPermintaan.setFocusPainted(false);
+        BtnSuratPermintaan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnSuratPermintaan.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnSuratPermintaan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnSuratPermintaan.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnSuratPermintaan.setName("BtnSuratPermintaan"); // NOI18N
+        BtnSuratPermintaan.setPreferredSize(new java.awt.Dimension(160, 23));
+        BtnSuratPermintaan.setRoundRect(false);
+        BtnSuratPermintaan.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSuratPermintaanActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnSuratPermintaan);
+
+        BtnPersetujuanRanap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
+        BtnPersetujuanRanap.setText("Persetujuan Rawat Inap");
+        BtnPersetujuanRanap.setFocusPainted(false);
+        BtnPersetujuanRanap.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnPersetujuanRanap.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnPersetujuanRanap.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnPersetujuanRanap.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnPersetujuanRanap.setName("BtnPersetujuanRanap"); // NOI18N
+        BtnPersetujuanRanap.setPreferredSize(new java.awt.Dimension(160, 23));
+        BtnPersetujuanRanap.setRoundRect(false);
+        BtnPersetujuanRanap.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPersetujuanRanapActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnPersetujuanRanap);
+
+        BtnSuratPRI.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
+        BtnSuratPRI.setText("SPRI Bridging/BPJS");
+        BtnSuratPRI.setFocusPainted(false);
+        BtnSuratPRI.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnSuratPRI.setGlassColor(new java.awt.Color(255, 255, 255));
+        BtnSuratPRI.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnSuratPRI.setMargin(new java.awt.Insets(1, 1, 1, 1));
+        BtnSuratPRI.setName("BtnSuratPRI"); // NOI18N
+        BtnSuratPRI.setPreferredSize(new java.awt.Dimension(160, 23));
+        BtnSuratPRI.setRoundRect(false);
+        BtnSuratPRI.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnSuratPRIActionPerformed(evt);
+            }
+        });
+        FormMenu.add(BtnSuratPRI);
+
         BtnKamarInap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnKamarInap.setText("Kamar Inap");
+        BtnKamarInap.setText("Masuk Kamar Inap");
         BtnKamarInap.setFocusPainted(false);
         BtnKamarInap.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnKamarInap.setGlassColor(new java.awt.Color(255, 255, 255));
@@ -788,57 +839,6 @@ public class DlgPermintaanRanap extends javax.swing.JDialog {
             }
         });
         FormMenu.add(BtnRiwayatPasien);
-
-        BtnSuratPermintaan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnSuratPermintaan.setText("Surat Permintaan Ranap");
-        BtnSuratPermintaan.setFocusPainted(false);
-        BtnSuratPermintaan.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        BtnSuratPermintaan.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnSuratPermintaan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnSuratPermintaan.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnSuratPermintaan.setName("BtnSuratPermintaan"); // NOI18N
-        BtnSuratPermintaan.setPreferredSize(new java.awt.Dimension(160, 23));
-        BtnSuratPermintaan.setRoundRect(false);
-        BtnSuratPermintaan.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnSuratPermintaanActionPerformed(evt);
-            }
-        });
-        FormMenu.add(BtnSuratPermintaan);
-
-        BtnSuratPRI.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnSuratPRI.setText("Perintah Rawat Inap BPJS");
-        BtnSuratPRI.setFocusPainted(false);
-        BtnSuratPRI.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        BtnSuratPRI.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnSuratPRI.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnSuratPRI.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnSuratPRI.setName("BtnSuratPRI"); // NOI18N
-        BtnSuratPRI.setPreferredSize(new java.awt.Dimension(160, 23));
-        BtnSuratPRI.setRoundRect(false);
-        BtnSuratPRI.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnSuratPRIActionPerformed(evt);
-            }
-        });
-        FormMenu.add(BtnSuratPRI);
-
-        BtnPersetujuanRanap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnPersetujuanRanap.setText("Persetujuan Rawat Inap");
-        BtnPersetujuanRanap.setFocusPainted(false);
-        BtnPersetujuanRanap.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
-        BtnPersetujuanRanap.setGlassColor(new java.awt.Color(255, 255, 255));
-        BtnPersetujuanRanap.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        BtnPersetujuanRanap.setMargin(new java.awt.Insets(1, 1, 1, 1));
-        BtnPersetujuanRanap.setName("BtnPersetujuanRanap"); // NOI18N
-        BtnPersetujuanRanap.setPreferredSize(new java.awt.Dimension(160, 23));
-        BtnPersetujuanRanap.setRoundRect(false);
-        BtnPersetujuanRanap.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnPersetujuanRanapActionPerformed(evt);
-            }
-        });
-        FormMenu.add(BtnPersetujuanRanap);
 
         BtnPernyataanMemilihDPJP.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
         BtnPernyataanMemilihDPJP.setText("Pernyataan Memilih DPJP");

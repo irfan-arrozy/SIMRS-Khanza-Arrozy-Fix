@@ -97,6 +97,7 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
     private FileReader myObj;
     private String TANGGALMUNDUR="yes";
     private DlgResepObat ResepObat;
+    private boolean popupAntibiotikSedangTampil = false;
     
     /** Creates new form DlgPenyakit
      * @param parent
@@ -139,7 +140,8 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
         for (i = 0; i < 19; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
-                column.setPreferredWidth(20);
+                                                column.setMinWidth(0);
+                column.setMaxWidth(0);
             }else if(i==1){
                 column.setPreferredWidth(45);
             }else if(i==2){
@@ -366,11 +368,8 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
         ppBersihkan = new javax.swing.JMenuItem();
         ppStok = new javax.swing.JMenuItem();
         ppStok1 = new javax.swing.JMenuItem();
-        TNoRw = new widget.TextBox();
         KdPj = new widget.TextBox();
         kelas = new widget.TextBox();
-        TNoRM = new widget.TextBox();
-        TPasien = new widget.TextBox();
         internalFrame1 = new widget.InternalFrame();
         panelisi3 = new widget.panelisi();
         label9 = new widget.Label();
@@ -398,6 +397,10 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
         kdgudang = new widget.TextBox();
         nmgudang = new widget.TextBox();
         BtnGudang = new widget.Button();
+        TNoRM = new widget.TextBox();
+        TNoRw = new widget.TextBox();
+        TPasien = new widget.TextBox();
+        label22 = new widget.Label();
         TabRawat = new javax.swing.JTabbedPane();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -454,10 +457,6 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
         });
         Popup.add(ppStok1);
 
-        TNoRw.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        TNoRw.setHighlighter(null);
-        TNoRw.setName("TNoRw"); // NOI18N
-
         KdPj.setHighlighter(null);
         KdPj.setName("KdPj"); // NOI18N
         KdPj.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -473,14 +472,6 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
                 kelasKeyPressed(evt);
             }
         });
-
-        TNoRM.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        TNoRM.setHighlighter(null);
-        TNoRM.setName("TNoRM"); // NOI18N
-
-        TPasien.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
-        TPasien.setHighlighter(null);
-        TPasien.setName("TPasien"); // NOI18N
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -651,7 +642,7 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
         jLabel5.setBounds(4, 10, 68, 23);
 
         DTPTgl.setForeground(new java.awt.Color(50, 70, 50));
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-02-2026" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "05-05-2026" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy");
         DTPTgl.setName("DTPTgl"); // NOI18N
         DTPTgl.setOpaque(false);
@@ -715,7 +706,7 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
         label12.setName("label12"); // NOI18N
         label12.setPreferredSize(new java.awt.Dimension(50, 23));
         FormInput.add(label12);
-        label12.setBounds(382, 10, 50, 23);
+        label12.setBounds(360, 40, 50, 23);
 
         Jeniskelas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Kelas 1", "Kelas 2", "Kelas 3", "Utama/BPJS", "VIP", "VVIP", "Beli Luar", "Karyawan" }));
         Jeniskelas.setName("Jeniskelas"); // NOI18N
@@ -731,7 +722,7 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
             }
         });
         FormInput.add(Jeniskelas);
-        Jeniskelas.setBounds(435, 10, 110, 23);
+        Jeniskelas.setBounds(410, 40, 110, 23);
 
         ChkNoResep.setSelected(true);
         ChkNoResep.setText("No.Resep   ");
@@ -746,13 +737,13 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
             }
         });
         FormInput.add(ChkNoResep);
-        ChkNoResep.setBounds(548, 10, 100, 23);
+        ChkNoResep.setBounds(530, 40, 100, 23);
 
-        label21.setText("Depo :");
+        label21.setText("No. Rawat :");
         label21.setName("label21"); // NOI18N
         label21.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label21);
-        label21.setBounds(4, 40, 68, 23);
+        label21.setBounds(390, 10, 68, 23);
 
         kdgudang.setEditable(false);
         kdgudang.setName("kdgudang"); // NOI18N
@@ -784,12 +775,35 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
         FormInput.add(BtnGudang);
         BtnGudang.setBounds(332, 40, 28, 23);
 
+        TNoRM.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        TNoRM.setHighlighter(null);
+        TNoRM.setName("TNoRM"); // NOI18N
+        FormInput.add(TNoRM);
+        TNoRM.setBounds(620, 10, 100, 25);
+
+        TNoRw.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        TNoRw.setHighlighter(null);
+        TNoRw.setName("TNoRw"); // NOI18N
+        FormInput.add(TNoRw);
+        TNoRw.setBounds(460, 10, 160, 25);
+
+        TPasien.setFont(new java.awt.Font("Tahoma", 0, 12)); // NOI18N
+        TPasien.setHighlighter(null);
+        TPasien.setName("TPasien"); // NOI18N
+        FormInput.add(TPasien);
+        TPasien.setBounds(720, 10, 200, 25);
+
+        label22.setText("Depo :");
+        label22.setName("label22"); // NOI18N
+        label22.setPreferredSize(new java.awt.Dimension(70, 23));
+        FormInput.add(label22);
+        label22.setBounds(4, 40, 68, 23);
+
         internalFrame1.add(FormInput, java.awt.BorderLayout.PAGE_START);
 
         TabRawat.setBackground(new java.awt.Color(255, 255, 253));
         TabRawat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(241, 246, 236)));
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
-        TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -942,19 +956,153 @@ public final class DlgCariObat2 extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnAllKeyPressed
 
     private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
-        if(tbObat.getRowCount()!=0){
-            try {
-                getData();
-            } catch (java.lang.NullPointerException e) {
+    if(tbObat.getRowCount()!=0){
+        try {
+            int row = tbObat.getSelectedRow();
+
+            if (row != -1) {
+                cekResepAntibiotik(row);
             }
-            if(evt.getClickCount()==2){
-                if(akses.getform().equals("DlgPemberianObat")){
-                    dispose();
-                }
+
+            getDataobat(tbObat.getSelectedRow());
+        } catch (java.lang.NullPointerException e) {
+        }
+        
+        if(evt.getClickCount()==2){
+            if(akses.getform().equals("DlgPemberianObat")){
+                dispose();
             }
         }
+    }
 }//GEN-LAST:event_tbObatMouseClicked
 
+        private void tampilkanPopupAntibiotik(String noRawat) {
+    java.sql.PreparedStatement ps = null;
+    java.sql.ResultSet rs = null;
+
+    try {
+        String sql =
+   "SELECT dpo.tgl_perawatan, dpo.jam, db.nama_brng, dpo.jml, " +
+    "IFNULL(kb.nama, '-') AS kategori " +
+    "FROM detail_pemberian_obat dpo " +
+    "INNER JOIN databarang db ON dpo.kode_brng = db.kode_brng " +
+    "LEFT JOIN kategori_barang kb ON db.kode_kategori = kb.kode " +
+    "WHERE dpo.no_rawat=? " +
+    "AND db.nama_brng LIKE '%*AM%' " +
+    "ORDER BY dpo.tgl_perawatan DESC, dpo.jam DESC";
+        
+        
+
+        ps = koneksi.prepareStatement(sql);
+        ps.setString(1, noRawat);
+        rs = ps.executeQuery();
+
+        // 🔴 Table model
+        String[] kolom = {"Tanggal", "Jam", "Nama Obat", "Kategori", "Jumlah"};
+        javax.swing.table.DefaultTableModel model =
+            new javax.swing.table.DefaultTableModel(null, kolom) {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return false; // read only
+                }
+            };
+
+        boolean adaData = false;
+
+        while (rs.next()) {
+            adaData = true;
+            
+                String kategori = rs.getString("kategori");
+    if (kategori == null) kategori = "-";
+            model.addRow(new Object[]{
+                rs.getString("tgl_perawatan"),
+                rs.getString("jam"),
+                rs.getString("nama_brng"),
+                rs.getString("kategori"),
+                rs.getString("jml")
+            });
+        }
+
+        // ❌ kalau tidak ada → tidak usah tampil
+        if (!adaData) return;
+
+        // 🔴 JTable
+        javax.swing.JTable table = new javax.swing.JTable(model);
+        table.setRowHeight(22);
+        table.getColumnModel().getColumn(0).setPreferredWidth(70);  // tanggal
+table.getColumnModel().getColumn(1).setPreferredWidth(50);  // jam
+table.getColumnModel().getColumn(2).setPreferredWidth(180); // nama obat
+table.getColumnModel().getColumn(3).setPreferredWidth(150); // kategori
+table.getColumnModel().getColumn(4).setPreferredWidth(40);  // jumlah
+        
+
+        javax.swing.JScrollPane scroll = new javax.swing.JScrollPane(table);
+        scroll.setPreferredSize(new java.awt.Dimension(550, 220));
+
+        // 🔴 Panel
+        javax.swing.JPanel panel = new javax.swing.JPanel(new java.awt.BorderLayout(5,5));
+        panel.add(new javax.swing.JLabel("Riwayat Pemberian Antibiotik Pasien"), java.awt.BorderLayout.NORTH);
+        panel.add(scroll, java.awt.BorderLayout.CENTER);
+
+              javax.swing.UIManager.put(
+    "OptionPane.background",
+    new java.awt.Color(255, 255, 102)
+);
+
+javax.swing.UIManager.put(
+    "Panel.background",
+    new java.awt.Color(255, 255, 102)
+);
+
+javax.swing.UIManager.put(
+    "OptionPane.messageForeground",
+    java.awt.Color.BLACK
+);
+        
+        // 🔥 Popup hanya OK
+        javax.swing.JOptionPane.showMessageDialog(
+            null,
+            panel,
+            "Informasi Penggunaan Antibiotik",
+            javax.swing.JOptionPane.INFORMATION_MESSAGE
+        );
+
+    } catch (Exception e) {
+        e.printStackTrace();
+    } finally {
+        try {
+            if (rs != null) rs.close();
+            if (ps != null) ps.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+        private void cekResepAntibiotik(int row) {
+     try {
+       if (row < 0) return;
+       if (TNoRw.getText().trim().isEmpty()) return;
+
+       Object nmObj = tbObat.getValueAt(row, 3);
+       if (nmObj == null) return;
+
+       String namaObat = nmObj.toString();
+        // 🔴 CEK SUDAH PERNAH MUNCUL ATAU BELUM
+if (popupAntibiotikSedangTampil) return;
+
+if (!namaObat.toUpperCase().contains("*AM")) return;
+
+// 🔒 kunci supaya tidak dobel
+popupAntibiotikSedangTampil = true;
+
+// 🔴 TAMPILKAN POPUP RIWAYAT
+tampilkanPopupAntibiotik(TNoRw.getText());
+
+   } catch (Exception e) {
+       e.printStackTrace();
+    }
+}
+    
     private void tbObatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatKeyPressed
         if(kdgudang.getText().equals("")){
             Valid.textKosong(TCari,"Lokasi");                              
@@ -1993,6 +2141,7 @@ private void ChkJlnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:
     private widget.Label label12;
     private widget.Label label13;
     private widget.Label label21;
+    private widget.Label label22;
     private widget.Label label9;
     private widget.TextBox nmgudang;
     private widget.panelisi panelisi3;

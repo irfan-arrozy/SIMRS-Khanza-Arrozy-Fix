@@ -301,6 +301,7 @@ public final class DlgReg extends javax.swing.JDialog {
     private DlgCariPoli2 poli2;
     private DlgRawatJalan dlgrwjl;
     private DlgPeresepanDokter resepobat;
+    private DlgInfoPasien infoPasien;
     private PreparedStatement ps,ps3,pscaripiutang;
     private ResultSet rs;
     private int i=0,kuota=0,jmlparsial=0;
@@ -364,6 +365,7 @@ public final class DlgReg extends javax.swing.JDialog {
     public DlgReg(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        infoPasien = new DlgInfoPasien(parent, false);
         initRegistrasi();
 
         this.setLocation(8,1);
@@ -1132,6 +1134,7 @@ public final class DlgReg extends javax.swing.JDialog {
         tbPetugas = new widget.Table();
         Scroll1 = new widget.ScrollPane();
         tbPetugas2 = new widget.Table();
+        BtnInfo = new widget.Button();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
 
@@ -6215,6 +6218,20 @@ public final class DlgReg extends javax.swing.JDialog {
             }
         });
         panelGlass7.add(BtnCari);
+        
+        BtnInfo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/63.png"))); // NOI18N
+        BtnInfo.setMnemonic('6');
+        BtnInfo.setText("Info Penting Pasien");
+        BtnInfo.setToolTipText("Info");
+        BtnInfo.setName("BtnInfo"); // NOI18N
+        BtnInfo.setPreferredSize(new java.awt.Dimension(200, 30));
+        BtnInfo.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnInfoActionPerformed(evt);
+            }
+        });
+ 
+        panelGlass7.add(BtnInfo);
 
         jPanel2.add(panelGlass7, java.awt.BorderLayout.CENTER);
 
@@ -16491,6 +16508,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private widget.Button BtnSeek4;
     private widget.Button BtnSeek5;
     private widget.Button BtnSimpan;
+    private widget.Button BtnInfo;
     private widget.Button BtnUnit;
         private widget.TextBox CatPembuatStatus;
     private javax.swing.JTextArea CatStatus;
@@ -19261,5 +19279,19 @@ private javax.swing.JSeparator jSeparatorStatus;
         MnRMHCU.add(MnCheckListKriteriaMasukPICU);
     }
     
+        private void BtnInfoActionPerformed(java.awt.event.ActionEvent evt) {
 
+    if(tbPetugas.getSelectedRow() != -1){
+
+        String noRawat =
+            tbPetugas.getValueAt(
+                tbPetugas.getSelectedRow(),2
+            ).toString();
+
+        System.out.println("No Rawat = " + noRawat);
+
+        infoPasien.tampil(noRawat);
+    }
+
+}
 }

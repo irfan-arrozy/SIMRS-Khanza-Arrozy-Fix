@@ -694,7 +694,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         R1.setPreferredSize(new java.awt.Dimension(115, 23));
         panelCari.add(R1);
 
-        DTPTanggalSurat1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-03-2026" }));
+        DTPTanggalSurat1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-06-2026" }));
         DTPTanggalSurat1.setDisplayFormat("dd-MM-yyyy");
         DTPTanggalSurat1.setName("DTPTanggalSurat1"); // NOI18N
         DTPTanggalSurat1.setOpaque(false);
@@ -717,7 +717,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         jLabel22.setPreferredSize(new java.awt.Dimension(25, 23));
         panelCari.add(jLabel22);
 
-        DTPTanggalSurat2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-03-2026" }));
+        DTPTanggalSurat2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-06-2026" }));
         DTPTanggalSurat2.setDisplayFormat("dd-MM-yyyy");
         DTPTanggalSurat2.setName("DTPTanggalSurat2"); // NOI18N
         DTPTanggalSurat2.setOpaque(false);
@@ -743,7 +743,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         R2.setPreferredSize(new java.awt.Dimension(120, 23));
         panelCari.add(R2);
 
-        DTPTanggalKontrol1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-03-2026" }));
+        DTPTanggalKontrol1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-06-2026" }));
         DTPTanggalKontrol1.setDisplayFormat("dd-MM-yyyy");
         DTPTanggalKontrol1.setName("DTPTanggalKontrol1"); // NOI18N
         DTPTanggalKontrol1.setOpaque(false);
@@ -766,7 +766,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         jLabel25.setPreferredSize(new java.awt.Dimension(25, 23));
         panelCari.add(jLabel25);
 
-        DTPTanggalKontrol2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-03-2026" }));
+        DTPTanggalKontrol2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-06-2026" }));
         DTPTanggalKontrol2.setDisplayFormat("dd-MM-yyyy");
         DTPTanggalKontrol2.setName("DTPTanggalKontrol2"); // NOI18N
         DTPTanggalKontrol2.setOpaque(false);
@@ -849,7 +849,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         NoSEP.setBounds(286, 10, 150, 23);
 
         TanggalSurat.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalSurat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-03-2026" }));
+        TanggalSurat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-06-2026" }));
         TanggalSurat.setDisplayFormat("dd-MM-yyyy");
         TanggalSurat.setName("TanggalSurat"); // NOI18N
         TanggalSurat.setOpaque(false);
@@ -929,7 +929,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         jLabel14.setBounds(491, 70, 100, 23);
 
         TanggalKontrol.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalKontrol.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "04-03-2026 15:18:13" }));
+        TanggalKontrol.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "17-06-2026 16:00:16" }));
         TanggalKontrol.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalKontrol.setName("TanggalKontrol"); // NOI18N
         TanggalKontrol.setOpaque(false);
@@ -1123,30 +1123,35 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
 
         RerataTDDiastolik.setHighlighter(null);
         RerataTDDiastolik.setName("RerataTDDiastolik"); // NOI18N
+        RerataTDDiastolik.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                RerataTDDiastolikActionPerformed(evt);
+            }
+        });
         FormInput.add(RerataTDDiastolik);
-        RerataTDDiastolik.setBounds(329, 210, 50, 23);
+        RerataTDDiastolik.setBounds(360, 210, 50, 23);
 
         jLabel33.setText("Jantung Koroner :");
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
-        jLabel33.setBounds(385, 210, 99, 23);
+        jLabel33.setBounds(410, 210, 99, 23);
 
         JantungKoroner.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "0. Tidak", "1. Ya" }));
         JantungKoroner.setName("JantungKoroner"); // NOI18N
         JantungKoroner.setPreferredSize(new java.awt.Dimension(62, 23));
         FormInput.add(JantungKoroner);
-        JantungKoroner.setBounds(488, 210, 90, 23);
+        JantungKoroner.setBounds(530, 210, 70, 23);
 
         jLabel34.setText("Stroke :");
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
-        jLabel34.setBounds(583, 210, 50, 23);
+        jLabel34.setBounds(600, 210, 50, 23);
 
         Stroke.setModel(new javax.swing.DefaultComboBoxModel(new String[] { " ", "0. Tidak", "1. Ya" }));
         Stroke.setName("Stroke"); // NOI18N
         Stroke.setPreferredSize(new java.awt.Dimension(62, 23));
         FormInput.add(Stroke);
-        Stroke.setBounds(637, 210, 90, 23);
+        Stroke.setBounds(657, 210, 70, 23);
 
         jLabel35.setText("RR Istirahat :");
         jLabel35.setName("jLabel35"); // NOI18N
@@ -1173,7 +1178,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         VaskularPerifer.setName("VaskularPerifer"); // NOI18N
         VaskularPerifer.setPreferredSize(new java.awt.Dimension(62, 23));
         FormInput.add(VaskularPerifer);
-        VaskularPerifer.setBounds(149, 240, 90, 23);
+        VaskularPerifer.setBounds(160, 240, 90, 23);
 
         jLabel38.setText("Aritmia :");
         jLabel38.setName("jLabel38"); // NOI18N
@@ -2080,16 +2085,26 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             }
 
             // MENGGUNAKAN \n UNTUK ENTER, BUKAN HTML <br>
-            String waContent = 
-                ""+ nohp + "\n\n" +
-                "Salam Sehat ! Kami RSUD Ar Rozy\n" +
-                "mengingatkan kepada Bapak/Ibu/Sdr\n" +
-                "Nama : *" + tabMode.getValueAt(row,4) + "*\n" +
-                "No.RM : *" + tabMode.getValueAt(row,3) + "*\n" +
-                "untuk kontrol kembali ke *Klinik " + tabMode.getValueAt(row,14) + "*\n" +
-                "pada tanggal *" + tabMode.getValueAt(row,10) + "*\n" +
-                "_(Apabila Anda ingin menunda kontrol, segera hubungi nomor ini pada jam kerja 08:00-14:00 WIB.)_\n" +
-                "Salam Sehat Insani " + akses.getnamars();
+String waContent = 
+        "" + nohp + "\n\n" +
+        "Salam Sehat ! Kami RSUD Ar Rozy\n" +
+        "mengingatkan kepada Bapak/Ibu/Sdr\n" +
+        "Nama : *" + tabMode.getValueAt(row,4) + "*\n" +
+        "No.RM : *" + tabMode.getValueAt(row,3) + "*\n" +
+        "untuk kontrol kembali ke :\n" +
+        "Klinik " + tabMode.getValueAt(row,14) + "\n" +
+        "pada tanggal *" + tabMode.getValueAt(row,10) + "*\n\n" +
+
+        "Sebagai kemudahan layanan, bagi peserta BPJS Kesehatan dimohon:\n" +
+        "1. Kontrol sesuai jadwal yang telah ditentukan.\n" +
+        "2. Melakukan pendaftaran melalui aplikasi M-JKN.\n" +
+        "3. Apabila ada kendala dalam pendaftaran online, diharap pada saat ke Rumah Sakit membawa HP Android dengan nomor aktif dan terisi pulsa.\n" +
+        "4. Proses download serta pendaftaran online akan dibantu oleh petugas pendaftaran di Loket 3.\n" +
+        "5. Proses download serta pendaftaran online akan dibantu oleh petugas pendaftaran di Loket 3.\n\n" +
+
+        "_(Apabila Anda ingin menunda kontrol, segera hubungi nomor ini pada jam kerja 08:00-14:00 WIB. Selambat-lambatnya H-1 sebelum tanggal kontrol.)_\n\n" +
+
+        "Salam Sehat Insani " + akses.getnamars();
 
             // MENGGUNAKAN JTextArea AGAR ENTER (\n) TERBACA SEMPURNA SAAT DI-COPY
             javax.swing.JTextArea textArea = new javax.swing.JTextArea(waContent);
@@ -2116,6 +2131,10 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
   
         // TODO add your handling code here:
     }//GEN-LAST:event_jMenuItem1ActionPerformed
+
+    private void RerataTDDiastolikActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RerataTDDiastolikActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_RerataTDDiastolikActionPerformed
 
     /**
     * @param args the command line arguments

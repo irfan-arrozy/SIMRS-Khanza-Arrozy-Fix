@@ -482,7 +482,7 @@
         </Property>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
           <StringArray count="1">
-            <StringItem index="0" value="26/05/2026"/>
+            <StringItem index="0" value="21/08/2026"/>
           </StringArray>
         </Property>
         <Property name="displayFormat" type="java.lang.String" value="dd/MM/yyyy"/>
@@ -9818,7 +9818,7 @@
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
               <Image iconType="3" name="/picture/breakfast24.png"/>
             </Property>
-            <Property name="text" type="java.lang.String" value=" Developed by Khanza.Soft Media &amp; Modified by ARIT, Updated 30/05/2026"/>
+            <Property name="text" type="java.lang.String" value=" Developed by Khanza.Soft Media &amp; Modified by ARIT, Updated 30/08/2026"/>
             <Property name="horizontalTextPosition" type="int" value="4"/>
             <Property name="iconTextGap" type="int" value="3"/>
             <Property name="name" type="java.lang.String" value="jLabel7" noResource="true"/>

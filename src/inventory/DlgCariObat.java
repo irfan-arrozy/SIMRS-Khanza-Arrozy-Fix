@@ -101,6 +101,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private DlgCariAturanPakai aturanpakai;
+    private boolean popupAntibiotikSedangTampil = false;
     
     /** Creates new form DlgPenyakit
      * @param parent
@@ -144,7 +145,8 @@ public final class DlgCariObat extends javax.swing.JDialog {
         for (i = 0; i < 19; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
-                column.setPreferredWidth(20);
+                                                column.setMinWidth(0);
+                column.setMaxWidth(0);
             }else if(i==1){
                 column.setPreferredWidth(45);
             }else if(i==2){
@@ -737,7 +739,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         jLabel8.setBounds(4, 40, 65, 23);
 
         DTPTgl.setForeground(new java.awt.Color(50, 70, 50));
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "07-02-2026" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy");
         DTPTgl.setName("DTPTgl"); // NOI18N
         DTPTgl.setOpaque(false);
@@ -867,6 +869,11 @@ public final class DlgCariObat extends javax.swing.JDialog {
         LblNoRawat.setEditable(false);
         LblNoRawat.setName("LblNoRawat"); // NOI18N
         LblNoRawat.setPreferredSize(new java.awt.Dimension(207, 23));
+        LblNoRawat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                LblNoRawatActionPerformed(evt);
+            }
+        });
         FormInput.add(LblNoRawat);
         LblNoRawat.setBounds(72, 10, 123, 23);
 
@@ -875,7 +882,6 @@ public final class DlgCariObat extends javax.swing.JDialog {
         TabRawat.setBackground(new java.awt.Color(255, 255, 253));
         TabRawat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(241, 246, 236)));
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
-        TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -1029,20 +1035,156 @@ public final class DlgCariObat extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnAllKeyPressed
 
     private void tbObatMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbObatMouseClicked
-        if(tbObat.getRowCount()!=0){
-            try {
-                getDataobat();
-            } catch (java.lang.NullPointerException e) {
+                                       
+    if(tbObat.getRowCount()!=0){
+        try {
+            int row = tbObat.getSelectedRow();
+
+            if (row != -1) {
+                cekResepAntibiotik(row);
             }
-            
-            if(evt.getClickCount()==2){
-                if(akses.getform().equals("DlgPemberianObat")){
-                    dispose();
-                }
+
+            getDataobat();
+        } catch (java.lang.NullPointerException e) {
+        }
+        
+        if(evt.getClickCount()==2){
+            if(akses.getform().equals("DlgPemberianObat")){
+                dispose();
             }
         }
+    }
 }//GEN-LAST:event_tbObatMouseClicked
 
+                              
+
+    private void tampilkanPopupAntibiotik(String noRawat) {
+    java.sql.PreparedStatement ps = null;
+    java.sql.ResultSet rs = null;
+
+    try {
+        String sql =
+   "SELECT dpo.tgl_perawatan, dpo.jam, db.nama_brng, dpo.jml, " +
+    "IFNULL(kb.nama, '-') AS kategori " +
+    "FROM detail_pemberian_obat dpo " +
+    "INNER JOIN databarang db ON dpo.kode_brng = db.kode_brng " +
+    "LEFT JOIN kategori_barang kb ON db.kode_kategori = kb.kode " +
+    "WHERE dpo.no_rawat=? " +
+    "AND db.nama_brng LIKE '%*AM%' " +
+    "ORDER BY dpo.tgl_perawatan DESC, dpo.jam DESC";
+        
+        
+
+        ps = koneksi.prepareStatement(sql);
+        ps.setString(1, noRawat);
+        rs = ps.executeQuery();
+
+        // 🔴 Table model
+        String[] kolom = {"Tanggal", "Jam", "Nama Obat", "Kategori", "Jumlah"};
+        javax.swing.table.DefaultTableModel model =
+            new javax.swing.table.DefaultTableModel(null, kolom) {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return false; // read only
+                }
+            };
+
+        boolean adaData = false;
+
+        while (rs.next()) {
+            adaData = true;
+            
+                String kategori = rs.getString("kategori");
+    if (kategori == null) kategori = "-";
+            model.addRow(new Object[]{
+                rs.getString("tgl_perawatan"),
+                rs.getString("jam"),
+                rs.getString("nama_brng"),
+                rs.getString("kategori"),
+                rs.getString("jml")
+            });
+        }
+
+        // ❌ kalau tidak ada → tidak usah tampil
+        if (!adaData) return;
+
+        // 🔴 JTable
+        javax.swing.JTable table = new javax.swing.JTable(model);
+        table.setRowHeight(22);
+        table.getColumnModel().getColumn(0).setPreferredWidth(70);  // tanggal
+table.getColumnModel().getColumn(1).setPreferredWidth(50);  // jam
+table.getColumnModel().getColumn(2).setPreferredWidth(180); // nama obat
+table.getColumnModel().getColumn(3).setPreferredWidth(150); // kategori
+table.getColumnModel().getColumn(4).setPreferredWidth(40);  // jumlah
+        
+
+        javax.swing.JScrollPane scroll = new javax.swing.JScrollPane(table);
+        scroll.setPreferredSize(new java.awt.Dimension(550, 220));
+
+        // 🔴 Panel
+        javax.swing.JPanel panel = new javax.swing.JPanel(new java.awt.BorderLayout(5,5));
+        panel.add(new javax.swing.JLabel("Riwayat Pemberian Antibiotik Pasien"), java.awt.BorderLayout.NORTH);
+        panel.add(scroll, java.awt.BorderLayout.CENTER);
+
+        javax.swing.UIManager.put(
+    "OptionPane.background",
+    new java.awt.Color(255, 255, 102)
+);
+
+javax.swing.UIManager.put(
+    "Panel.background",
+    new java.awt.Color(255, 255, 102)
+);
+
+javax.swing.UIManager.put(
+    "OptionPane.messageForeground",
+    java.awt.Color.BLACK
+);
+        // 🔥 Popup hanya OK
+        javax.swing.JOptionPane.showMessageDialog(
+            null,
+            panel,
+            "Informasi Penggunaan Antibiotik",
+            javax.swing.JOptionPane.INFORMATION_MESSAGE
+        );
+
+    } catch (Exception e) {
+        e.printStackTrace();
+    } finally {
+        try {
+            if (rs != null) rs.close();
+            if (ps != null) ps.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
+    private void cekResepAntibiotik(int row) {
+     try {
+       if (row < 0) return;
+       if (LblNoRawat.getText().trim().isEmpty()) return;
+
+       Object nmObj = tbObat.getValueAt(row, 3);
+       if (nmObj == null) return;
+
+       String namaObat = nmObj.toString();
+        // 🔴 CEK SUDAH PERNAH MUNCUL ATAU BELUM
+if (popupAntibiotikSedangTampil) return;
+
+if (!namaObat.toUpperCase().contains("*AM")) return;
+
+// 🔒 kunci supaya tidak dobel
+popupAntibiotikSedangTampil = true;
+
+// 🔴 TAMPILKAN POPUP RIWAYAT
+tampilkanPopupAntibiotik(LblNoRawat.getText());
+
+   } catch (Exception e) {
+       e.printStackTrace();
+    }
+}
+
+    
     private void tbObatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatKeyPressed
         if(tbObat.getRowCount()!=0){
             if(evt.getKeyCode()==KeyEvent.VK_ENTER){
@@ -2035,6 +2177,10 @@ private void JeniskelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
             });
         }
     }//GEN-LAST:event_formWindowOpened
+
+    private void LblNoRawatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_LblNoRawatActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_LblNoRawatActionPerformed
 
     /**
     * @param args the command line arguments

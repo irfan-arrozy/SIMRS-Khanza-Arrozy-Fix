@@ -323,7 +323,7 @@
                     </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="1">
-                        <StringItem index="0" value="14-04-2026"/>
+                        <StringItem index="0" value="14-08-2026"/>
                       </StringArray>
                     </Property>
                     <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
@@ -351,7 +351,7 @@
                     </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="1">
-                        <StringItem index="0" value="14-04-2026"/>
+                        <StringItem index="0" value="14-08-2026"/>
                       </StringArray>
                     </Property>
                     <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
@@ -570,7 +570,7 @@
                     </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
                       <StringArray count="1">
-                        <StringItem index="0" value="14-04-2026"/>
+                        <StringItem index="0" value="14-08-2026"/>
                       </StringArray>
                     </Property>
                     <Property name="displayFormat" type="java.lang.String" value="dd-MM-yyyy"/>
@@ -980,12 +980,13 @@
                 <Component class="widget.ComboBox" name="ktrujuk">
                   <Properties>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                      <StringArray count="5">
+                      <StringArray count="6">
                         <StringItem index="0" value="-"/>
                         <StringItem index="1" value="Bedah"/>
                         <StringItem index="2" value="Non Bedah"/>
                         <StringItem index="3" value="Kebidanan"/>
-                        <StringItem index="4" value="Anak"/>
+                        <StringItem index="4" value="Kandungan"/>
+                        <StringItem index="5" value="Anak"/>
                       </StringArray>
                     </Property>
                     <Property name="name" type="java.lang.String" value="ktrujuk" noResource="true"/>
@@ -1078,7 +1079,7 @@
                         <StringItem index="25" value="Klinik Umum"/>
                         <StringItem index="26" value="Klinik Jantung dan Pembuluh Darah"/>
                         <StringItem index="27" value="Kilink Orthopedi dan Traumatologi"/>
-                        <StringItem index="28" value=" "/>
+                        <StringItem index="28" value="Klinik Saraf"/>
                       </StringArray>
                     </Property>
                     <Property name="name" type="java.lang.String" value="TAsal" noResource="true"/>
@@ -1088,7 +1089,7 @@
                   </AuxValues>
                   <Constraints>
                     <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                      <AbsoluteConstraints x="80" y="40" width="210" height="-1"/>
+                      <AbsoluteConstraints x="90" y="40" width="220" height="-1"/>
                     </Constraint>
                   </Constraints>
                 </Component>

@@ -56,6 +56,13 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 import kepegawaian.DlgCariDokter;
 import widget.Button;
+import java.text.Normalizer;
+import java.util.HashSet;
+import java.util.Set;
+import java.io.File;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 
 /**
  *
@@ -94,6 +101,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     public DlgPeresepanDokter(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        lblWarningGF.setVisible(false);
         this.setLocation(10,2);
         setSize(656,250);
         tabModeResep=new DefaultTableModel(null,new Object[]{
@@ -127,7 +135,8 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         for (i = 0; i < 12; i++) {
             TableColumn column = tbResep.getColumnModel().getColumn(i);
             if(i==0){
-                column.setPreferredWidth(20);
+                                column.setMinWidth(0);
+                column.setMaxWidth(0);
             }else if(i==1){
                 column.setPreferredWidth(45);
             }else if(i==2){
@@ -372,6 +381,11 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         LTotal = new widget.Label();
         jLabel7 = new widget.Label();
         LTotalTagihan = new widget.Label();
+        JenisResep = new widget.ComboBox();
+        jLabel4 = new widget.Label();
+        btnFornas = new widget.Button();
+        btnPanduanPPAB = new widget.Button();
+        lblWarningGF = new widget.Label();
         TabRawat = new javax.swing.JTabbedPane();
         Scroll = new widget.ScrollPane();
         tbResep = new widget.Table();
@@ -614,7 +628,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         TPasien.setHighlighter(null);
         TPasien.setName("TPasien"); // NOI18N
         FormInput.add(TPasien);
-        TPasien.setBounds(196, 12, 487, 23);
+        TPasien.setBounds(196, 12, 300, 23);
 
         KdDokter.setEditable(false);
         KdDokter.setHighlighter(null);
@@ -631,12 +645,12 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         NmDokter.setHighlighter(null);
         NmDokter.setName("NmDokter"); // NOI18N
         FormInput.add(NmDokter);
-        NmDokter.setBounds(196, 72, 230, 23);
+        NmDokter.setBounds(196, 72, 260, 23);
 
-        jLabel3.setText("No.Rawat :");
+        jLabel3.setText("No. Rawat :");
         jLabel3.setName("jLabel3"); // NOI18N
         FormInput.add(jLabel3);
-        jLabel3.setBounds(0, 12, 72, 23);
+        jLabel3.setBounds(0, 10, 72, 23);
 
         jLabel13.setText("Peresep :");
         jLabel13.setName("jLabel13"); // NOI18N
@@ -658,12 +672,12 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
             }
         });
         FormInput.add(btnDokter);
-        btnDokter.setBounds(428, 72, 28, 23);
+        btnDokter.setBounds(460, 70, 28, 23);
 
         jLabel11.setText("No.Resep :");
         jLabel11.setName("jLabel11"); // NOI18N
         FormInput.add(jLabel11);
-        jLabel11.setBounds(455, 72, 70, 23);
+        jLabel11.setBounds(490, 10, 70, 23);
 
         NoResep.setHighlighter(null);
         NoResep.setName("NoResep"); // NOI18N
@@ -673,7 +687,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
             }
         });
         FormInput.add(NoResep);
-        NoResep.setBounds(528, 72, 130, 23);
+        NoResep.setBounds(570, 10, 130, 23);
 
         jLabel8.setText("Tgl.Resep :");
         jLabel8.setName("jLabel8"); // NOI18N
@@ -681,7 +695,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         jLabel8.setBounds(0, 42, 72, 23);
 
         DTPBeri.setForeground(new java.awt.Color(50, 70, 50));
-        DTPBeri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "03-01-2026" }));
+        DTPBeri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "19-08-2026" }));
         DTPBeri.setDisplayFormat("dd-MM-yyyy");
         DTPBeri.setName("DTPBeri"); // NOI18N
         DTPBeri.setOpaque(false);
@@ -707,7 +721,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
             }
         });
         FormInput.add(cmbJam);
-        cmbJam.setBounds(168, 42, 62, 23);
+        cmbJam.setBounds(168, 42, 40, 23);
 
         cmbMnt.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbMnt.setName("cmbMnt"); // NOI18N
@@ -717,7 +731,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
             }
         });
         FormInput.add(cmbMnt);
-        cmbMnt.setBounds(233, 42, 62, 23);
+        cmbMnt.setBounds(213, 42, 40, 23);
 
         cmbDtk.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "00", "01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59" }));
         cmbDtk.setName("cmbDtk"); // NOI18N
@@ -727,7 +741,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
             }
         });
         FormInput.add(cmbDtk);
-        cmbDtk.setBounds(298, 42, 62, 23);
+        cmbDtk.setBounds(260, 42, 38, 23);
 
         ChkRM.setBorder(null);
         ChkRM.setSelected(true);
@@ -741,7 +755,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
             }
         });
         FormInput.add(ChkRM);
-        ChkRM.setBounds(660, 72, 23, 23);
+        ChkRM.setBounds(700, 10, 23, 23);
 
         ChkJln.setBorder(null);
         ChkJln.setSelected(true);
@@ -756,13 +770,16 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
             }
         });
         FormInput.add(ChkJln);
-        ChkJln.setBounds(363, 42, 23, 23);
+        ChkJln.setBounds(310, 40, 23, 23);
 
+        jLabel5.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel5.setText("Total :");
+        jLabel5.setVerticalAlignment(javax.swing.SwingConstants.TOP);
         jLabel5.setName("jLabel5"); // NOI18N
         jLabel5.setPreferredSize(new java.awt.Dimension(45, 23));
         FormInput.add(jLabel5);
-        jLabel5.setBounds(385, 42, 45, 23);
+        jLabel5.setBounds(340, 50, 60, 20);
 
         LTotal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         LTotal.setText("0");
@@ -770,13 +787,13 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         LTotal.setName("LTotal"); // NOI18N
         LTotal.setPreferredSize(new java.awt.Dimension(80, 23));
         FormInput.add(LTotal);
-        LTotal.setBounds(433, 42, 85, 23);
+        LTotal.setBounds(388, 42, 70, 23);
 
         jLabel7.setText("Total+PPN :");
         jLabel7.setName("jLabel7"); // NOI18N
         jLabel7.setPreferredSize(new java.awt.Dimension(65, 23));
         FormInput.add(jLabel7);
-        jLabel7.setBounds(520, 42, 65, 23);
+        jLabel7.setBounds(460, 40, 65, 23);
 
         LTotalTagihan.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         LTotalTagihan.setText("0");
@@ -784,14 +801,106 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         LTotalTagihan.setName("LTotalTagihan"); // NOI18N
         LTotalTagihan.setPreferredSize(new java.awt.Dimension(80, 23));
         FormInput.add(LTotalTagihan);
-        LTotalTagihan.setBounds(588, 42, 95, 23);
+        LTotalTagihan.setBounds(540, 40, 40, 23);
+
+        JenisResep.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "-", "Ranap", "Ralan Non Kronis", "Kronis Non Iterasi", "Iterasi 1x", "Iterasi 2x", "PRB", " " }));
+        JenisResep.setName("JenisResep"); // NOI18N
+        JenisResep.setPreferredSize(new java.awt.Dimension(120, 23));
+        JenisResep.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                JenisResepItemStateChanged(evt);
+            }
+        });
+        JenisResep.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                JenisResepActionPerformed(evt);
+            }
+        });
+        JenisResep.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                JenisResepKeyPressed(evt);
+            }
+        });
+        FormInput.add(JenisResep);
+        JenisResep.setBounds(590, 70, 120, 23);
+
+        jLabel4.setText("Jenis Resep :");
+        jLabel4.setName("jLabel4"); // NOI18N
+        FormInput.add(jLabel4);
+        jLabel4.setBounds(490, 70, 72, 23);
+
+        btnFornas.setBackground(new java.awt.Color(255, 153, 51));
+        btnFornas.setForeground(new java.awt.Color(255, 255, 255));
+        btnFornas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Pills.png"))); // NOI18N
+        btnFornas.setMnemonic('3');
+        btnFornas.setText("Formularium Nasional");
+        btnFornas.setToolTipText("Alt+3");
+        btnFornas.setContentAreaFilled(true);
+        btnFornas.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnFornas.setName("btnFornas"); // NOI18N
+        btnFornas.setPreferredSize(new java.awt.Dimension(500, 32));
+        btnFornas.setRoundRect(false);
+        btnFornas.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnFornasMouseClicked(evt);
+            }
+        });
+        btnFornas.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFornasActionPerformed(evt);
+            }
+        });
+        btnFornas.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                btnFornasKeyPressed(evt);
+            }
+        });
+        FormInput.add(btnFornas);
+        btnFornas.setBounds(1080, 40, 370, 30);
+
+        btnPanduanPPAB.setBackground(new java.awt.Color(0, 204, 204));
+        btnPanduanPPAB.setForeground(new java.awt.Color(255, 255, 255));
+        btnPanduanPPAB.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/63x.png"))); // NOI18N
+        btnPanduanPPAB.setMnemonic('3');
+        btnPanduanPPAB.setText("Panduan Penggunaan Antimikroba Profilaksis dan Terapi");
+        btnPanduanPPAB.setToolTipText("Alt+3");
+        btnPanduanPPAB.setActionCommand("Panduan Penggunaan Antimikroba Profilaksis  dan Terapi");
+        btnPanduanPPAB.setContentAreaFilled(true);
+        btnPanduanPPAB.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnPanduanPPAB.setName("btnPanduanPPAB"); // NOI18N
+        btnPanduanPPAB.setPreferredSize(new java.awt.Dimension(500, 32));
+        btnPanduanPPAB.setRoundRect(false);
+        btnPanduanPPAB.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnPanduanPPABMouseClicked(evt);
+            }
+        });
+        btnPanduanPPAB.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnPanduanPPABActionPerformed(evt);
+            }
+        });
+        btnPanduanPPAB.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                btnPanduanPPABKeyPressed(evt);
+            }
+        });
+        FormInput.add(btnPanduanPPAB);
+        btnPanduanPPAB.setBounds(1080, 0, 370, 30);
+
+        lblWarningGF.setBackground(new java.awt.Color(255, 255, 255));
+        lblWarningGF.setForeground(new java.awt.Color(0, 0, 0));
+        lblWarningGF.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblWarningGF.setName("lblWarningGF"); // NOI18N
+        lblWarningGF.setPreferredSize(new java.awt.Dimension(45, 23));
+        FormInput.add(lblWarningGF);
+        lblWarningGF.setBounds(750, 10, 300, 90);
 
         internalFrame1.add(FormInput, java.awt.BorderLayout.PAGE_START);
 
         TabRawat.setBackground(new java.awt.Color(255, 255, 253));
         TabRawat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(241, 246, 236)));
         TabRawat.setForeground(new java.awt.Color(50, 50, 50));
-        TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -944,6 +1053,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
                 int row = tbResep.getSelectedRow(); // 🔴 WAJIB ADA
 
     if (row != -1) {
+        cekGF(row);
         cekResepAntibiotik(row); // 🔴 kirim row ke method
     }
                 
@@ -1019,14 +1129,37 @@ table.getColumnModel().getColumn(4).setPreferredWidth(40);  // jumlah
         javax.swing.JPanel panel = new javax.swing.JPanel(new java.awt.BorderLayout(5,5));
         panel.add(new javax.swing.JLabel("Riwayat Pemberian Antibiotik Pasien"), java.awt.BorderLayout.NORTH);
         panel.add(scroll, java.awt.BorderLayout.CENTER);
+        
+        
 
         // 🔥 Popup hanya OK
-        javax.swing.JOptionPane.showMessageDialog(
-            null,
-            panel,
-            "Informasi Antibiotik",
-            javax.swing.JOptionPane.INFORMATION_MESSAGE
-        );
+// ==========================================================
+// POPUP KHUSUS RIWAYAT ANTIBIOTIK
+// ==========================================================
+
+javax.swing.JOptionPane optionPane = new javax.swing.JOptionPane(
+    panel,
+    javax.swing.JOptionPane.INFORMATION_MESSAGE,
+    javax.swing.JOptionPane.DEFAULT_OPTION
+);
+
+// Buat dialog dari JOptionPane ini
+javax.swing.JDialog dialog = optionPane.createDialog(
+    null,
+    "Informasi Antibiotik"
+);
+
+// ==========================================================
+// BACKGROUND HANYA UNTUK POPUP INI
+// ==========================================================
+java.awt.Color warnaPopup = new java.awt.Color(255, 255, 102);
+
+dialog.getContentPane().setBackground(warnaPopup);
+optionPane.setBackground(warnaPopup);
+panel.setBackground(warnaPopup);
+
+// Tampilkan popup
+dialog.setVisible(true);
 
     } catch (Exception e) {
         e.printStackTrace();
@@ -1039,6 +1172,8 @@ table.getColumnModel().getColumn(4).setPreferredWidth(40);  // jumlah
         }
     }
 }
+    
+
     
 private void cekResepAntibiotik(int row) {
     try {
@@ -1062,13 +1197,736 @@ tampilkanPopupAntibiotik(TNoRw.getText());
 
     
 
-        tampilkanPopupAntibiotik(TNoRw.getText());
+
 
     } catch (Exception e) {
         e.printStackTrace();
     }
 }
-    
+
+private void cekGF(int row) {
+    try {
+
+        // ==========================================================
+        // RESET WARNING
+        // ==========================================================
+        lblWarningGF.setText("");
+        lblWarningGF.setVisible(false);
+
+        // ==========================================================
+        // VALIDASI ROW
+        // ==========================================================
+        if (row < 0 || row >= tbResep.getRowCount()) {
+            return;
+        }
+
+        // ==========================================================
+        // KOLOM
+        // ==========================================================
+        final int KOLOM_NAMA_OBAT = 4;
+        final int KOLOM_JENIS_OBAT = 8;
+
+        // ==========================================================
+        // KONDISI 1
+        // JENIS OBAT HARUS HIGH ALERT
+        // ==========================================================
+        Object objJenisObat =
+                tbResep.getValueAt(row, KOLOM_JENIS_OBAT);
+
+        if (objJenisObat == null) {
+            return;
+        }
+
+        String jenisObat =
+                objJenisObat.toString()
+                        .trim()
+                        .toLowerCase();
+
+        boolean isHighAlert =
+                jenisObat.contains("high alert")
+                || jenisObat.contains("hight alert");
+
+        System.out.println(
+                "JENIS OBAT = [" +
+                jenisObat +
+                "]"
+        );
+
+        System.out.println(
+                "HIGH ALERT = " +
+                isHighAlert
+        );
+
+        // Kalau bukan High Alert, tidak perlu lanjut
+        if (!isHighAlert) {
+            return;
+        }
+
+        // ==========================================================
+        // AMBIL NAMA OBAT YANG DIKLIK
+        // ==========================================================
+        Object objNama =
+                tbResep.getValueAt(row, KOLOM_NAMA_OBAT);
+
+        if (objNama == null) {
+            return;
+        }
+
+        String namaObat =
+                objNama.toString().trim();
+
+        if (namaObat.isEmpty()) {
+            return;
+        }
+
+        // ==========================================================
+        // NORMALISASI NAMA OBAT YANG DIKLIK
+        // ==========================================================
+        String namaNormal =
+                normalisasiNamaObat(namaObat);
+
+        if (namaNormal.isEmpty()) {
+            return;
+        }
+
+        System.out.println(
+                "OBAT DIPILIH = [" +
+                namaObat +
+                "]"
+        );
+
+        System.out.println(
+                "NORMALISASI = [" +
+                namaNormal +
+                "]"
+        );
+
+        // ==========================================================
+        // KONDISI 2
+        // CARI NAMA OBAT MIRIP DI tbResep
+        // ==========================================================
+        for (int i = 0;
+             i < tbResep.getRowCount();
+             i++) {
+
+            // Jangan dibandingkan dengan dirinya sendiri
+            if (i == row) {
+                continue;
+            }
+
+            Object objNamaLain =
+                    tbResep.getValueAt(
+                            i,
+                            KOLOM_NAMA_OBAT
+                    );
+
+            if (objNamaLain == null) {
+                continue;
+            }
+
+            String namaLain =
+                    objNamaLain.toString().trim();
+
+            if (namaLain.isEmpty()) {
+                continue;
+            }
+
+            String namaLainNormal =
+                    normalisasiNamaObat(namaLain);
+
+            if (namaLainNormal.isEmpty()) {
+                continue;
+            }
+
+            System.out.println(
+                    "BANDINGKAN [" +
+                    namaNormal +
+                    "] <-> [" +
+                    namaLainNormal +
+                    "]"
+            );
+
+            // ======================================================
+            // NAMA SAMA SETELAH NORMALISASI
+            // ======================================================
+            if (namaNormal.equals(namaLainNormal)) {
+
+                System.out.println(
+                        ">>> NAMA SAMA / MIRIP"
+                );
+
+                tampilkanWarningGF();
+                return;
+            }
+
+            // ======================================================
+            // FUZZY MATCHING
+            // ======================================================
+            double similarity =
+                    hitungKemiripan(
+                            namaNormal,
+                            namaLainNormal
+                    );
+
+            System.out.println(
+                    ">>> SIMILARITY = " +
+                    similarity
+            );
+
+            if (similarity >= 0.60) {
+
+                System.out.println(
+                        ">>> NAMA MIRIP - WARNING"
+                );
+
+                tampilkanWarningGF();
+                return;
+            }
+        }
+
+    } catch (Exception e) {
+
+        System.out.println(
+                "Error cekGF : " +
+                e.getMessage()
+        );
+
+        e.printStackTrace();
+
+        lblWarningGF.setText("");
+        lblWarningGF.setVisible(false);
+    }
+}
+private void tampilkanWarningGF() {
+
+    lblWarningGF.setText(
+        "<html>" +
+                "<font color='red'>" +
+        "Perhatian.<br>" +
+        "Obat ini masuk dalam kategori High Alert Medicine " +
+        "karena memiliki <b>NAMA MIRIP</b>.<br>" +
+        "Mohon dicek ulang." +
+        "</html>"
+    );
+
+    lblWarningGF.setVisible(true);
+    bunyiAlarmGF();
+}
+
+private void bunyiAlarmGF() {
+    try {
+
+        File lokasiAplikasi =
+                new File(
+                    DlgPeresepanDokter.class
+                        .getProtectionDomain()
+                        .getCodeSource()
+                        .getLocation()
+                        .toURI()
+                );
+
+        File fileSuara;
+
+        /*
+         * ==========================================================
+         * JIKA DIJALANKAN DARI JAR HASIL CLEAN AND BUILD
+         *
+         * Contoh:
+         *
+         * KHANZA\
+         * ├── SIMRS-Khanza-Arrozy-Fix.jar
+         * └── suara\
+         *     └── warning_he.wav
+         * ==========================================================
+         */
+        if (lokasiAplikasi.isFile()) {
+
+            File folderKhanza =
+                    lokasiAplikasi.getParentFile();
+
+            fileSuara =
+                    new File(
+                        folderKhanza,
+                        "suara"
+                        + File.separator
+                        + "warning_he.wav"
+                    );
+
+        /*
+         * ==========================================================
+         * JIKA DIJALANKAN DARI NETBEANS / DEVELOPMENT
+         *
+         * Resource:
+         *
+         * src/sound/warning_he.wav
+         * ==========================================================
+         */
+        } else {
+
+            fileSuara =
+                    new File(
+                        "src"
+                        + File.separator
+                        + "sound"
+                        + File.separator
+                        + "warning_he.wav"
+                    );
+        }
+
+        System.out.println(
+            "File alarm: " +
+            fileSuara.getAbsolutePath()
+        );
+
+        if (!fileSuara.exists()) {
+
+            System.out.println(
+                "File alarm tidak ditemukan!"
+            );
+
+            return;
+        }
+
+        AudioInputStream audioInputStream =
+                AudioSystem.getAudioInputStream(
+                    fileSuara
+                );
+
+        Clip clip =
+                AudioSystem.getClip();
+
+        clip.open(audioInputStream);
+
+        clip.start();
+
+        System.out.println(
+            "Alarm berhasil dimainkan."
+        );
+
+    } catch (Exception e) {
+
+        System.out.println(
+            "Error suara alarm: " +
+            e.getClass().getName()
+        );
+
+        System.out.println(
+            "Pesan: " +
+            e.getMessage()
+        );
+
+        e.printStackTrace();
+    }
+}
+
+private String normalisasiNamaObat(String nama) {
+
+    if (nama == null) {
+        return "";
+    }
+
+    String s = nama.toLowerCase().trim();
+
+    // ==========================================================
+    // HAPUS PENANDA
+    // *GF
+    // *GN
+    // *AM
+    // ==========================================================
+    s = s.replaceAll("(?i)\\*(gf|gn|am)\\b", " ");
+
+    // ==========================================================
+    // HAPUS DOSIS DAN SATUAN
+    //
+    // Contoh:
+    // 30 mg
+    // 30 MG
+    // 30 miligram
+    // 5 ml
+    // 60 mL
+    // 500 mcg
+    // 1 gram
+    // ==========================================================
+    s = s.replaceAll(
+        "(?i)\\b\\d+(?:[.,]\\d+)?\\s*" +
+        "(mg|miligram|milligram|" +
+        "g|gram|" +
+        "mcg|mikrogram|microgram|" +
+        "ug|" +
+        "ml|mililiter|milliliter|" +
+        "l|liter|" +
+        "iu|unit|" +
+        "%)\\b",
+        " "
+    );
+
+    // ==========================================================
+    // HAPUS SATUAN YANG TIDAK DIDAHULUI ANGKA
+    // ==========================================================
+    s = s.replaceAll(
+        "(?i)\\b(" +
+        "mg|miligram|milligram|" +
+        "mcg|mikrogram|microgram|" +
+        "ug|" +
+        "ml|mililiter|milliliter|" +
+        "g|gram|" +
+        "l|liter|" +
+        "iu|unit" +
+        ")\\b",
+        " "
+    );
+
+    // ==========================================================
+    // HAPUS ANGKA
+    // ==========================================================
+    s = s.replaceAll(
+        "\\b\\d+(?:[.,]\\d+)?\\b",
+        " "
+    );
+
+    // ==========================================================
+    // HAPUS BENTUK SEDIAAN
+    // ==========================================================
+    s = s.replaceAll(
+        "(?i)\\b(" +
+        "tab|tablet|tbl|" +
+        "kapsul|caps|cap|" +
+        "sir|sirup|syr|" +
+        "injeksi|inj|inject|" +
+        "ampul|amp|" +
+        "vial|" +
+        "infus|" +
+        "drop|drops|" +
+        "tetes|" +
+        "suspensi|susp|" +
+        "emulsi|" +
+        "cream|krim|" +
+        "salep|ointment|" +
+        "gel|" +
+        "supp|suppositoria|" +
+        "ovula" +
+        ")\\b",
+        " "
+    );
+
+    // ==========================================================
+    // NORMALISASI UNICODE
+    // ==========================================================
+    s = Normalizer
+            .normalize(
+                s,
+                Normalizer.Form.NFD
+            )
+            .replaceAll(
+                "\\p{InCombiningDiacriticalMarks}+",
+                ""
+            );
+
+    // ==========================================================
+    // HANYA HURUF DAN SPASI
+    // ==========================================================
+    s = s.replaceAll(
+        "[^a-z\\s]",
+        " "
+    );
+
+    // ==========================================================
+    // HAPUS SPASI GANDA
+    // ==========================================================
+    s = s.replaceAll(
+        "\\s+",
+        " "
+    ).trim();
+
+    return s;
+}
+
+private double hitungKemiripan(String a, String b) {
+
+    if (a == null || b == null) {
+        return 0.0;
+    }
+
+    a = a.toLowerCase().trim();
+    b = b.toLowerCase().trim();
+
+    if (a.isEmpty() || b.isEmpty()) {
+        return 0.0;
+    }
+
+    // ==========================================================
+    // TERLALU PENDEK
+    // ==========================================================
+    if (a.length() < 4 || b.length() < 4) {
+        return 0.0;
+    }
+
+    // ==========================================================
+    // SAMA PERSIS
+    // ==========================================================
+    if (a.equals(b)) {
+        return 1.0;
+    }
+
+    // ==========================================================
+    // CEK KATA OBAT YANG SAMA
+    //
+    // Contoh:
+    //
+    // ambroksol
+    // ambroksol
+    //
+    // atau:
+    //
+    // ambroksol
+    // ambroksol sir
+    //
+    // Jika ada kata penting yang sama, langsung dianggap mirip.
+    // ==========================================================
+    String[] tokenA = a.split("\\s+");
+    String[] tokenB = b.split("\\s+");
+
+    for (String x : tokenA) {
+
+        if (x.length() < 5) {
+            continue;
+        }
+
+        for (String y : tokenB) {
+
+            if (x.equals(y)) {
+
+                /*
+                 * Kata dengan panjang >= 5 karakter
+                 * dan sama persis dianggap sebagai
+                 * nama obat yang sama.
+                 */
+                return 0.90;
+            }
+        }
+    }
+
+    // ==========================================================
+    // FUZZY LEVENSHTEIN
+    // ==========================================================
+    double levenshtein =
+            similarityLevenshtein(a, b);
+
+    // ==========================================================
+    // BIGRAM
+    // ==========================================================
+    double bigram =
+            similarityBigram(a, b);
+
+    // ==========================================================
+    // COMMON SUBSTRING
+    // ==========================================================
+    double commonSubstring =
+            similarityCommonSubstring(a, b);
+
+    // ==========================================================
+    // TOKEN
+    // ==========================================================
+    double token =
+            similarityToken(a, b);
+
+    // ==========================================================
+    // GABUNGKAN
+    // ==========================================================
+    double hasil =
+            (levenshtein * 0.30)
+            + (bigram * 0.30)
+            + (commonSubstring * 0.30)
+            + (token * 0.10);
+
+    return Math.min(1.0, hasil);
+}
+
+private double similarityLevenshtein(String a, String b) {
+
+    int distance = levenshteinDistance(a, b);
+
+    int maxLength = Math.max(a.length(), b.length());
+
+    if (maxLength == 0) {
+        return 1.0;
+    }
+
+    return 1.0 - ((double) distance / maxLength);
+}
+private int levenshteinDistance(String a, String b) {
+
+    int[][] dp = new int[a.length() + 1][b.length() + 1];
+
+    for (int i = 0; i <= a.length(); i++) {
+        dp[i][0] = i;
+    }
+
+    for (int j = 0; j <= b.length(); j++) {
+        dp[0][j] = j;
+    }
+
+    for (int i = 1; i <= a.length(); i++) {
+
+        for (int j = 1; j <= b.length(); j++) {
+
+            int cost = (a.charAt(i - 1) == b.charAt(j - 1))
+                    ? 0
+                    : 1;
+
+            dp[i][j] = Math.min(
+                Math.min(
+                    dp[i - 1][j] + 1,
+                    dp[i][j - 1] + 1
+                ),
+                dp[i - 1][j - 1] + cost
+            );
+        }
+    }
+
+    return dp[a.length()][b.length()];
+}
+private double similarityBigram(String a, String b) {
+
+    Set<String> setA = buatBigram(a);
+    Set<String> setB = buatBigram(b);
+
+    if (setA.isEmpty() || setB.isEmpty()) {
+        return 0.0;
+    }
+
+    int intersection = 0;
+
+    for (String s : setA) {
+        if (setB.contains(s)) {
+            intersection++;
+        }
+    }
+
+    return (2.0 * intersection)
+            / (setA.size() + setB.size());
+}
+private Set<String> buatBigram(String text) {
+
+    Set<String> result = new HashSet<>();
+
+    text = text.replaceAll("\\s+", "");
+
+    for (int i = 0; i < text.length() - 1; i++) {
+
+        result.add(
+            text.substring(i, i + 2)
+        );
+    }
+
+    return result;
+}
+private double similarityCommonSubstring(
+        String a,
+        String b) {
+
+    String x = a.replaceAll("\\s+", "");
+    String y = b.replaceAll("\\s+", "");
+
+    if (x.isEmpty() || y.isEmpty()) {
+        return 0.0;
+    }
+
+    // ==========================================================
+    // Jika salah satu nama terlalu pendek
+    // ==========================================================
+    if (x.length() < 4 || y.length() < 4) {
+        return 0.0;
+    }
+
+    int[][] dp =
+            new int[x.length() + 1][y.length() + 1];
+
+    int max = 0;
+
+    for (int i = 1; i <= x.length(); i++) {
+
+        for (int j = 1; j <= y.length(); j++) {
+
+            if (x.charAt(i - 1) == y.charAt(j - 1)) {
+
+                dp[i][j] =
+                        dp[i - 1][j - 1] + 1;
+
+                max = Math.max(
+                        max,
+                        dp[i][j]
+                );
+
+            } else {
+
+                dp[i][j] = 0;
+            }
+        }
+    }
+
+    // ==========================================================
+    // SUBSTRING MINIMAL 5 KARAKTER
+    //
+    // Contoh:
+    // silin  = 5 karakter
+    // cillin = 6 karakter
+    //
+    // Ini dianggap bermakna.
+    // ==========================================================
+    if (max < 5) {
+        return 0.0;
+    }
+
+    int minLength =
+            Math.min(
+                    x.length(),
+                    y.length()
+            );
+
+    double ratio =
+            (double) max / minLength;
+
+    // ==========================================================
+    // HANYA DIANGGAP KUAT JIKA SUBSTRING MENCAKUP
+    // MINIMAL 40% DARI NAMA YANG LEBIH PENDEK
+    // ==========================================================
+    if (ratio >= 0.40) {
+        return ratio;
+    }
+
+    return 0.0;
+}
+private double similarityToken(String a, String b) {
+
+    String[] tokenA = a.split("\\s+");
+    String[] tokenB = b.split("\\s+");
+
+    if (tokenA.length == 0 || tokenB.length == 0) {
+        return 0.0;
+    }
+
+    int cocok = 0;
+
+    for (String x : tokenA) {
+
+        for (String y : tokenB) {
+
+            if (x.equals(y)) {
+                cocok++;
+                break;
+            }
+        }
+    }
+
+    int total = Math.max(
+        tokenA.length,
+        tokenB.length
+    );
+
+    return (double) cocok / total;
+}
+
     private void tbResepKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbResepKeyPressed
         if(tbResep.getRowCount()!=0){
             try {
@@ -1153,61 +2011,69 @@ private void BtnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             Valid.textKosong(KdDokter,"Dokter");
         }else if(NoResep.getText().trim().equals("")){
             Valid.textKosong(NoResep,"No.Resep");
-        }else if(ttl<=0){
-            JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan terlebih dahulu obat yang mau diberikan...!!!");
-            TCari.requestFocus();
-        }else{
+}else if(ttl<=0){
+    JOptionPane.showMessageDialog(null,"Maaf, silahkan masukkan terlebih dahulu obat yang mau diberikan...!!!");
+    TCari.requestFocus();
+}else if(JenisResep.getSelectedItem().toString().trim().equals("-")){
+    JOptionPane.showMessageDialog(
+        null,
+        "Pilih Jenis Resep Sebelum Simpan",
+        "Validasi",
+        JOptionPane.WARNING_MESSAGE
+    );
+    JenisResep.requestFocus();
+}else{
             int reply = JOptionPane.showConfirmDialog(rootPane,"<html><b>- PERIKSA KEMBALI NAMA DOKTER PERESEP ! ! !</b><br>PASTIKAN NAMA DOKTER ADALAH DOKTER PERESEP</b><br>- APAKAH ANDA YAKIN RESEP OBAT INI TEPAT UNTUK PASIEN INI ?</html>","Konfirmasi",JOptionPane.YES_NO_OPTION);
             if (reply == JOptionPane.YES_OPTION) {                 
                 ChkJln.setSelected(false);    
                 Sequel.AutoComitFalse();
                 sukses=true;
                 if(ubah==false){
-                    if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?","Nomer Resep",10,new String[]{
+                    if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?,?","Nomer Resep",11,new String[]{
                         NoResep.getText(),"0000-00-00","00:00:00",TNoRw.getText(),KdDokter.getText(),Valid.SetTgl(DTPBeri.getSelectedItem()+""),
-                        cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00"
+                        cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00",JenisResep.getSelectedItem().toString().trim()
                         })==true){
                             simpandata();
                     }else{
                         emptTeksobat2();
-                        if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?","Nomer Resep",10,new String[]{
+                        if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?,?","Nomer Resep",11,new String[]{
                             NoResep.getText(),"0000-00-00","00:00:00",TNoRw.getText(),KdDokter.getText(),Valid.SetTgl(DTPBeri.getSelectedItem()+""),
-                            cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00"
+                            cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00",JenisResep.getSelectedItem().toString().trim()
                             })==true){
                                 simpandata();
                         }else{
                             emptTeksobat2();
-                            if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?","Nomer Resep",10,new String[]{
+                            if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?,?","Nomer Resep",11,new String[]{
                                 NoResep.getText(),"0000-00-00","00:00:00",TNoRw.getText(),KdDokter.getText(),Valid.SetTgl(DTPBeri.getSelectedItem()+""),
-                                cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00"
+                                cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00",JenisResep.getSelectedItem().toString().trim()
                                 })==true){
                                     simpandata();
                             }else{
                                 emptTeksobat2();
-                                if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?","Nomer Resep",10,new String[]{
+                                if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?,?","Nomer Resep",11,new String[]{
                                     NoResep.getText(),"0000-00-00","00:00:00",TNoRw.getText(),KdDokter.getText(),Valid.SetTgl(DTPBeri.getSelectedItem()+""),
-                                    cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00"
+                                    cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00",JenisResep.getSelectedItem().toString().trim()
                                     })==true){
                                         simpandata();
                                 }else{
                                     emptTeksobat();
-                                    if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?","Nomer Resep",10,new String[]{
+                                    if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?,?","Nomer Resep",11,new String[]{
                                         NoResep.getText(),"0000-00-00","00:00:00",TNoRw.getText(),KdDokter.getText(),Valid.SetTgl(DTPBeri.getSelectedItem()+""),
-                                        cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00"
+                                        cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00",JenisResep.getSelectedItem().toString().trim()
                                         })==true){
                                             simpandata();
                                     }else{
                                         emptTeksobat2();
-                                        if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?","Nomer Resep",10,new String[]{
+                                        if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?,?","Nomer Resep",11,new String[]{
                                             NoResep.getText(),"0000-00-00","00:00:00",TNoRw.getText(),KdDokter.getText(),Valid.SetTgl(DTPBeri.getSelectedItem()+""),
-                                            cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00"
+                                            cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00",JenisResep.getSelectedItem().toString().trim()
                                             })==true){
                                                 simpandata();
                                         }else{
                                             emptTeksobat2();
-                                            if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?","Nomer Resep",10,new String[]{
+                                            if(Sequel.menyimpantf2("resep_obat","?,?,?,?,?,?,?,?,?,?,?","Nomer Resep",11,new String[]{
                                                 NoResep.getText(),"0000-00-00","00:00:00",TNoRw.getText(),KdDokter.getText(),Valid.SetTgl(DTPBeri.getSelectedItem()+""),
-                                                cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00"
+                                                cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem(),status,"0000-00-00","00:00:00",JenisResep.getSelectedItem().toString().trim()
                                                 })==true){
                                                     simpandata();
                                             }else{
@@ -1719,6 +2585,56 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
         }
     }//GEN-LAST:event_formWindowOpened
 
+    private void JenisResepItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_JenisResepItemStateChanged
+        // TODO add your handling code here:
+    }//GEN-LAST:event_JenisResepItemStateChanged
+
+    private void JenisResepKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_JenisResepKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_JenisResepKeyPressed
+
+    private void JenisResepActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JenisResepActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_JenisResepActionPerformed
+
+    private void btnFornasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFornasActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnFornasActionPerformed
+
+    private void btnFornasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnFornasKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnFornasKeyPressed
+
+    private void btnFornasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnFornasMouseClicked
+                   try {
+        java.awt.Desktop.getDesktop().browse(
+            new java.net.URI("https://drive.google.com/file/d/1W5qgCfVLRHAcBcXTstyxCAvXyIStmjQk/view?usp=sharing")
+        );
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(null,
+            "Gagal membuka halaman");        // TODO add your handling code here:
+    } 
+    }//GEN-LAST:event_btnFornasMouseClicked
+
+    private void btnPanduanPPABMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnPanduanPPABMouseClicked
+                  try {
+        java.awt.Desktop.getDesktop().browse(
+            new java.net.URI("https://drive.google.com/file/d/18wTN0WWnXQ45eBr9UkdbI5pZ8Tl-hx5w/view?usp=sharing")
+        );
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(null,
+            "Gagal membuka halaman");        // TODO add your handling code here:
+    }      // TODO add your handling code here:
+    }//GEN-LAST:event_btnPanduanPPABMouseClicked
+
+    private void btnPanduanPPABActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPanduanPPABActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnPanduanPPABActionPerformed
+
+    private void btnPanduanPPABKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_btnPanduanPPABKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnPanduanPPABKeyPressed
+
     /**
     * @param args the command line arguments
     */
@@ -1748,6 +2664,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private widget.CekBox ChkRM;
     private widget.Tanggal DTPBeri;
     private widget.PanelBiasa FormInput;
+    private widget.ComboBox JenisResep;
     private widget.ComboBox Jeniskelas;
     private widget.TextBox KdDokter;
     private widget.TextBox KdPj;
@@ -1765,6 +2682,8 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private widget.TextBox TPasien;
     private javax.swing.JTabbedPane TabRawat;
     private widget.Button btnDokter;
+    private widget.Button btnFornas;
+    private widget.Button btnPanduanPPAB;
     private widget.ComboBox cmbDtk;
     private widget.ComboBox cmbJam;
     private widget.ComboBox cmbMnt;
@@ -1772,6 +2691,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private widget.Label jLabel11;
     private widget.Label jLabel13;
     private widget.Label jLabel3;
+    private widget.Label jLabel4;
     private widget.Label jLabel5;
     private widget.Label jLabel6;
     private widget.Label jLabel7;
@@ -1779,6 +2699,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private javax.swing.JPanel jPanel3;
     private widget.Label label12;
     private widget.Label label9;
+    private widget.Label lblWarningGF;
     private widget.panelisi panelisi3;
     private javax.swing.JMenuItem ppBersihkan;
     private javax.swing.JMenuItem ppStok1;
@@ -4278,18 +5199,30 @@ NmDokter.setText(
                             pscarikapasitas.setString(1,tbResep.getValueAt(i,2).toString());
                             carikapasitas=pscarikapasitas.executeQuery();
                             if(carikapasitas.next()){ 
-                                if(Sequel.menyimpantf2("resep_dokter","?,?,?,?","data",4,new String[]{
+                                
+for (int c = 0; c < tbResep.getColumnCount(); c++) {
+    System.out.println("Kolom " + c + " = " + tbResep.getValueAt(i, c));
+}
+                                
+                                if(Sequel.menyimpantf2("resep_dokter","?,?,?,?,?","data",5,new String[]{
                                     NoResep.getText(),tbResep.getValueAt(i,3).toString(),
                                     ""+(Double.parseDouble(tbResep.getValueAt(i,1).toString())/carikapasitas.getDouble(1)),
-                                    tbResep.getValueAt(i,2).toString()
+                                    tbResep.getValueAt(i,2).toString(),
+                                    JenisResep.getSelectedItem().toString().trim()  
                                 })==false){
                                     sukses=false;
                                 }
                             }else{
-                                if(Sequel.menyimpantf2("resep_dokter","?,?,?,?","data",4,new String[]{
+                                
+for (int c = 0; c < tbResep.getColumnCount(); c++) {
+    System.out.println("Kolom " + c + " = " + tbResep.getValueAt(i, c));
+}
+
+                                if(Sequel.menyimpantf2("resep_dokter","?,?,?,?,?","data",5,new String[]{
                                     NoResep.getText(),tbResep.getValueAt(i,3).toString(),
                                     ""+(Double.parseDouble(tbResep.getValueAt(i,1).toString())),
-                                    tbResep.getValueAt(i,2).toString()
+                                    tbResep.getValueAt(i,2).toString(),
+                                    JenisResep.getSelectedItem().toString().trim()  
                                 })==false){
                                     sukses=false;
                                 }                               
@@ -4305,10 +5238,15 @@ NmDokter.setText(
                             }
                         }
                     }else{
-                        if(Sequel.menyimpantf2("resep_dokter","?,?,?,?","data",4,new String[]{
+for (int c = 0; c < tbResep.getColumnCount(); c++) {
+    System.out.println("Kolom " + c + " = " + tbResep.getValueAt(i, c));
+}
+
+                        if(Sequel.menyimpantf2("resep_dokter","?,?,?,?,?","data",5,new String[]{
                             NoResep.getText(),tbResep.getValueAt(i,3).toString(),
                             ""+(Double.parseDouble(tbResep.getValueAt(i,1).toString())),
-                            tbResep.getValueAt(i,2).toString()
+                            tbResep.getValueAt(i,2).toString(),
+                            JenisResep.getSelectedItem().toString().trim()  
                         })==false){
                             sukses=false;
                         }                                   
