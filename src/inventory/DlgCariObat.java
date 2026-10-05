@@ -62,6 +62,13 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import simrskhanza.DlgCariBangsal;
 import widget.Button;
+import java.text.Normalizer;
+import java.util.HashSet;
+import java.util.Set;
+import java.io.File;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 
 /**
  *
@@ -109,6 +116,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
     public DlgCariObat(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        lblWarningGF.setVisible(false);
         this.setLocation(10,2);
         setSize(656,250);
 
@@ -145,8 +153,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         for (i = 0; i < 19; i++) {
             TableColumn column = tbObat.getColumnModel().getColumn(i);
             if(i==0){
-                                                column.setMinWidth(0);
-                column.setMaxWidth(0);
+            column.setPreferredWidth(7);
             }else if(i==1){
                 column.setPreferredWidth(45);
             }else if(i==2){
@@ -419,6 +426,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         TPasien = new widget.TextBox();
         TNoRM = new widget.TextBox();
         LblNoRawat = new widget.TextBox();
+        lblWarningGF = new widget.Label();
         TabRawat = new javax.swing.JTabbedPane();
         Scroll = new widget.ScrollPane();
         tbObat = new widget.Table();
@@ -739,7 +747,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
         jLabel8.setBounds(4, 40, 65, 23);
 
         DTPTgl.setForeground(new java.awt.Color(50, 70, 50));
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "12-08-2026" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "26-08-2026" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy");
         DTPTgl.setName("DTPTgl"); // NOI18N
         DTPTgl.setOpaque(false);
@@ -876,6 +884,14 @@ public final class DlgCariObat extends javax.swing.JDialog {
         });
         FormInput.add(LblNoRawat);
         LblNoRawat.setBounds(72, 10, 123, 23);
+
+        lblWarningGF.setBackground(new java.awt.Color(255, 255, 255));
+        lblWarningGF.setForeground(new java.awt.Color(0, 0, 0));
+        lblWarningGF.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblWarningGF.setName("lblWarningGF"); // NOI18N
+        lblWarningGF.setPreferredSize(new java.awt.Dimension(45, 23));
+        FormInput.add(lblWarningGF);
+        lblWarningGF.setBounds(700, 10, 370, 90);
 
         internalFrame1.add(FormInput, java.awt.BorderLayout.PAGE_START);
 
@@ -1041,6 +1057,7 @@ public final class DlgCariObat extends javax.swing.JDialog {
             int row = tbObat.getSelectedRow();
 
             if (row != -1) {
+                cekGF(row);
                 cekResepAntibiotik(row);
             }
 
@@ -1184,6 +1201,199 @@ tampilkanPopupAntibiotik(LblNoRawat.getText());
     }
 }
 
+private void cekGF(int row) {
+    try {
+
+        // ==========================================================
+        // RESET WARNING
+        // ==========================================================
+        lblWarningGF.setText("");
+        lblWarningGF.setVisible(false);
+
+        // ==========================================================
+        // VALIDASI ROW
+        // ==========================================================
+        if (row < 0 || row >= tbObat.getRowCount()) {
+            return;
+        }
+
+        // ==========================================================
+        // KOLOM JENIS OBAT
+        // ==========================================================
+        final int KOLOM_JENIS_OBAT = 7;
+
+        // ==========================================================
+        // AMBIL JENIS OBAT
+        // ==========================================================
+        Object objJenisObat =
+                tbObat.getValueAt(
+                        row,
+                        KOLOM_JENIS_OBAT
+                );
+
+        if (objJenisObat == null) {
+            return;
+        }
+
+        String jenisObat =
+                objJenisObat.toString()
+                        .trim()
+                        .toLowerCase();
+
+        // ==========================================================
+        // CEK HIGH ALERT
+        // ==========================================================
+        boolean isHighAlert =
+                jenisObat.contains("high alert")
+                || jenisObat.contains("hight alert");
+
+
+
+
+        // ==========================================================
+        // JIKA HIGH ALERT → WARNING
+        // ==========================================================
+        if (isHighAlert) {
+
+            tampilkanWarningGF();
+
+        }
+
+    } catch (Exception e) {
+
+        System.out.println(
+                "Error cekGF : " +
+                e.getMessage()
+        );
+
+        e.printStackTrace();
+
+        lblWarningGF.setText("");
+        lblWarningGF.setVisible(false);
+    }
+}
+
+private void tampilkanWarningGF() {
+
+    lblWarningGF.setText(
+        "<html>" +
+        "<font color='red'>" +
+                 "<b>" +
+        "Perhatian.<br>" +
+        "Obat ini masuk dalam kategori High Alert Medicine <br>" +
+        "Mohon dicek dengan teliti !" +
+                 "</b>" +
+        "</html>"
+    );
+
+    lblWarningGF.setVisible(true);
+    bunyiAlarmGF();
+}
+
+private void bunyiAlarmGF() {
+    try {
+
+        File lokasiAplikasi =
+                new File(
+                    DlgCariObat.class
+                        .getProtectionDomain()
+                        .getCodeSource()
+                        .getLocation()
+                        .toURI()
+                );
+
+        File fileSuara;
+
+        /*
+         * ==========================================================
+         * JIKA DIJALANKAN DARI JAR HASIL CLEAN AND BUILD
+         *
+         * Contoh:
+         *
+         * KHANZA\
+         * ├── SIMRS-Khanza-Arrozy-Fix.jar
+         * └── suara\
+         *     └── warning_he.wav
+         * ==========================================================
+         */
+        if (lokasiAplikasi.isFile()) {
+
+            File folderKhanza =
+                    lokasiAplikasi.getParentFile();
+
+            fileSuara =
+                    new File(
+                        folderKhanza,
+                        "suara"
+                        + File.separator
+                        + "warning_he.wav"
+                    );
+
+        /*
+         * ==========================================================
+         * JIKA DIJALANKAN DARI NETBEANS / DEVELOPMENT
+         *
+         * Resource:
+         *
+         * src/sound/warning_he.wav
+         * ==========================================================
+         */
+        } else {
+
+            fileSuara =
+                    new File(
+                        "src"
+                        + File.separator
+                        + "sound"
+                        + File.separator
+                        + "warning_he.wav"
+                    );
+        }
+
+        System.out.println(
+            "File alarm: " +
+            fileSuara.getAbsolutePath()
+        );
+
+        if (!fileSuara.exists()) {
+
+            System.out.println(
+                "File alarm tidak ditemukan!"
+            );
+
+            return;
+        }
+
+        AudioInputStream audioInputStream =
+                AudioSystem.getAudioInputStream(
+                    fileSuara
+                );
+
+        Clip clip =
+                AudioSystem.getClip();
+
+        clip.open(audioInputStream);
+
+        clip.start();
+
+
+
+    } catch (Exception e) {
+
+        System.out.println(
+            "Error suara alarm: " +
+            e.getClass().getName()
+        );
+
+        System.out.println(
+            "Pesan: " +
+            e.getMessage()
+        );
+
+        e.printStackTrace();
+    }
+}
+    
     
     private void tbObatKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tbObatKeyPressed
         if(tbObat.getRowCount()!=0){
@@ -2247,6 +2457,7 @@ private void JeniskelasKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:even
     private widget.Label label13;
     private widget.Label label21;
     private widget.Label label9;
+    private widget.Label lblWarningGF;
     private widget.TextBox nmgudang;
     private widget.panelisi panelisi3;
     private javax.swing.JMenuItem ppBersihkan;

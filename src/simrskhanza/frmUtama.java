@@ -1206,7 +1206,13 @@ import ziscsr.ZISPengeluaranPenerimaDankes;
 import ziscsr.ZISPenghasilanPenerimaDankes;
 import ziscsr.ZISTernakPenerimaDankes;
 import ziscsr.ZISUkuranRumahPenerimaDankes;
-
+import java.awt.AWTEvent;
+import java.awt.AWTEventMulticaster;
+import java.awt.Toolkit;
+import java.awt.event.AWTEventListener;
+import java.awt.event.InputEvent;
+import javax.swing.Timer;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -1226,10 +1232,47 @@ public class frmUtama extends javax.swing.JFrame {
     private String coder_nik="",pilihpage="",judulform="",tampilkantni=Sequel.cariIsi("select set_tni_polri.tampilkan_tni_polri from set_tni_polri"),
             AKTIFKANTRACKSQL=koneksiDB.AKTIFKANTRACKSQL();
     
+    // ==========================================================
+// AUTO LOGOUT
+// ==========================================================
+
+private javax.swing.Timer timerAutoLogout;
+
+private int detikTidakAktif = 0;
+
+// ==========================================================
+// PENGATURAN WAKTU AUTO LOGOUT
+// ==========================================================
+// 15 menit = 15 x 60 detik
+//
+// Untuk TEST bisa diganti menjadi:
+// 60 = 1 menit
+// 120 = 2 menit
+// 300 = 5 menit
+// 900 = 15 menit
+// ==========================================================
+
+private static final int WAKTU_AUTO_LOGOUT = 60 * 60;
+
+private boolean sedangLogin = false;
+    // ==========================================================
+// AUTO LOGOUT KARENA TIDAK ADA AKTIVITAS
+// ==========================================================
+
+/*private Timer timerAutoLogout;
+private Timer timerPeringatanLogout;
+
+private long waktuAktivitasTerakhir = System.currentTimeMillis();
+
+private static final long BATAS_INAKTIF = 2 * 60 * 1000; // 15 menit
+private static final long BATAS_PERINGATAN = 1 * 60 * 1000; // 14 menit
+
+private boolean sedangLogin = false;*/
+    
     private frmUtama() {
         super();
         initComponents();
-       
+       pasangActivityListener();
         initKhanza();
         initKhanza2();
 
@@ -1813,6 +1856,7 @@ badgeRalan.setVisible(false);
         lblStts = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         lblUser = new javax.swing.JLabel();
+        lblNamaUser = new javax.swing.JLabel();
         jSeparator2 = new javax.swing.JSeparator();
         lblTgl = new javax.swing.JLabel();
         jSeparator3 = new javax.swing.JSeparator();
@@ -2090,7 +2134,7 @@ badgeRalan.setVisible(false);
 
         tanggal.setEditable(false);
         tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "23/07/2026" }));
+        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10/09/2026" }));
         tanggal.setDisplayFormat("dd/MM/yyyy");
         tanggal.setName("tanggal"); // NOI18N
         tanggal.setOpaque(false);
@@ -7412,6 +7456,14 @@ badgeRalan.setVisible(false);
         lblUser.setPreferredSize(new java.awt.Dimension(170, 23));
         internalFrame4.add(lblUser);
 
+        lblNamaUser.setForeground(new java.awt.Color(50, 50, 50));
+        lblNamaUser.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblNamaUser.setText("Log Out");
+        lblNamaUser.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        lblNamaUser.setName("lblNamaUser"); // NOI18N
+        lblNamaUser.setPreferredSize(new java.awt.Dimension(230, 23));
+        internalFrame4.add(lblNamaUser);
+
         jSeparator2.setBackground(new java.awt.Color(0, 158, 96));
         jSeparator2.setForeground(new java.awt.Color(0, 158, 96));
         jSeparator2.setOrientation(javax.swing.SwingConstants.VERTICAL);
@@ -7458,7 +7510,7 @@ badgeRalan.setVisible(false);
         jLabel7.setForeground(new java.awt.Color(50, 50, 50));
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/breakfast24.png"))); // NOI18N
-        jLabel7.setText(" Developed by Khanza.Soft Media & Modified by ARIT, Updated 30/08/2026");
+        jLabel7.setText(" Developed by Khanza.Soft Media & Modified by ARIT, Updated 15/09/2026");
         jLabel7.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         jLabel7.setIconTextGap(3);
         jLabel7.setName("jLabel7"); // NOI18N
@@ -8417,6 +8469,423 @@ private JLabel buatBadge(
 
     return badge;
 }
+
+// ==========================================================
+// MULAI TIMER AUTO LOGOUT
+// ==========================================================
+private void mulaiTimerAutoLogout() {
+
+    // Hentikan timer lama jika ada
+    if (timerAutoLogout != null) {
+        timerAutoLogout.stop();
+    }
+
+    // Reset waktu tidak aktif
+    detikTidakAktif = 0;
+
+    // Tandai bahwa user sedang login
+    sedangLogin = true;
+
+    
+
+    timerAutoLogout = new javax.swing.Timer(1000, new java.awt.event.ActionListener() {
+
+        @Override
+        public void actionPerformed(java.awt.event.ActionEvent e) {
+
+            if (!sedangLogin) {
+                return;
+            }
+
+            detikTidakAktif++;
+
+
+
+            if (detikTidakAktif >= WAKTU_AUTO_LOGOUT) {
+
+                //System.out.println("AUTO LOGOUT DIJALANKAN!");
+
+                timerAutoLogout.stop();
+
+                sedangLogin = false;
+
+                JOptionPane.showMessageDialog(
+                    frmUtama.this,
+                    "Anda telah logout otomatis karena tidak ada aktivitas selama "
+                    + (WAKTU_AUTO_LOGOUT / 60)
+                    + " menit.",
+                    "Auto Logout",
+                    JOptionPane.INFORMATION_MESSAGE
+                );
+
+                prosesLogout();
+
+                DlgLogin.setSize(299, 180);
+                DlgLogin.setLocationRelativeTo(frmUtama.this);
+
+                edAdmin.setText("");
+                edPwd.setText("");
+
+                edAdmin.requestFocus();
+
+                DlgLogin.setVisible(true);
+            }
+        }
+    });
+
+    timerAutoLogout.start();
+}
+// ==========================================================
+// RESET TIMER KARENA ADA AKTIVITAS USER
+// ==========================================================
+private void resetTimerAutoLogout() {
+
+    if (!sedangLogin) {
+        return;
+    }
+
+    detikTidakAktif = 0;
+
+  
+}
+// ==========================================================
+// MONITOR AKTIVITAS MOUSE DAN KEYBOARD
+// ==========================================================
+private void pasangActivityListener() {
+
+    Toolkit.getDefaultToolkit().addAWTEventListener(
+        new AWTEventListener() {
+
+            @Override
+            public void eventDispatched(AWTEvent event) {
+
+                if (!sedangLogin) {
+                    return;
+                }
+
+                // ==================================================
+                // MOUSE
+                // ==================================================
+                if (event instanceof java.awt.event.MouseEvent) {
+
+                    java.awt.event.MouseEvent mouseEvent =
+                            (java.awt.event.MouseEvent) event;
+
+                    int id = mouseEvent.getID();
+
+                    if (id == java.awt.event.MouseEvent.MOUSE_PRESSED
+                            || id == java.awt.event.MouseEvent.MOUSE_CLICKED) {
+
+                        resetTimerAutoLogout();
+                    }
+                }
+
+                // ==================================================
+                // KEYBOARD
+                // ==================================================
+                if (event instanceof java.awt.event.KeyEvent) {
+
+                    java.awt.event.KeyEvent keyEvent =
+                            (java.awt.event.KeyEvent) event;
+
+                    if (keyEvent.getID()
+                            == java.awt.event.KeyEvent.KEY_PRESSED) {
+
+                        resetTimerAutoLogout();
+                    }
+                }
+            }
+        },
+
+        AWTEvent.MOUSE_EVENT_MASK
+        | AWTEvent.KEY_EVENT_MASK
+    );
+}
+
+// ==========================================================
+// PROSES LOGOUT
+// Digunakan oleh logout manual DAN auto logout
+// ==========================================================
+private void prosesLogout() {
+
+    // Hentikan timer auto logout
+    if (timerAutoLogout != null) {
+        timerAutoLogout.stop();
+    }
+
+    sedangLogin = false;
+    detikTidakAktif = 0;
+
+    // Sembunyikan menu
+    FlayMenu.setVisible(false);
+
+    // ======================================================
+    // NONAKTIFKAN MENU / BUTTON
+    // ======================================================
+
+    BtnToolReg.setEnabled(false);
+    BtnToolKamnap.setEnabled(false);
+    BtnToolKasir.setEnabled(false);
+    btnToolIGD.setEnabled(false);
+
+    MnGantiPassword.setEnabled(false);
+    MnPengajuanCutiPegawai.setEnabled(false);
+
+    // ======================================================
+    // RESET HAK AKSES
+    // ======================================================
+
+    akses.setpenjualan_obatfalse();
+    akses.setpenjualan_obatfalse();
+    akses.setutd_penyerahan_darahfalse();
+    akses.setresep_dokterfalse();
+    akses.setresep_obatfalse();
+    akses.setpermintaanlabfalse();
+    akses.setperiksalabfalse();
+    akses.setperiksalabpafalse();
+    akses.setperiksalabmbfalse();
+    akses.setpermintaanradiologifalse();
+    akses.setperiksaradiologifalse();
+
+    // ======================================================
+    // KOSONGKAN USERNAME DAN PASSWORD
+    // ======================================================
+
+    edAdmin.setText("");
+    edPwd.setText("");
+
+    // ======================================================
+    // RESET TAMPILAN LOGIN
+    // ======================================================
+
+    BtnLog.setText("Log In");
+    MnLogin.setText("Log In");
+
+    lblStts.setText("Status Admin : ");
+    lblUser.setText("Log Out");
+    lblNamaUser.setText("_");
+
+    BtnMenu.setEnabled(false);
+
+    // ======================================================
+    // LOGOUT PADA OBJECT AKSES
+    // ======================================================
+
+    akses.setLogOut();
+
+    // ======================================================
+    // TUTUP FORM / DIALOG
+    // ======================================================
+
+    isTutup();
+
+    // ======================================================
+    // SEMBUNYIKAN BADGE
+    // ======================================================
+
+    badgeIGD.setVisible(false);
+    badgeRanap.setVisible(false);
+    badgeRalan.setVisible(false);
+}
+// ==========================================================
+// MEMULAI TIMER AUTO LOGOUT
+// ==========================================================
+/*private void mulaiTimerAutoLogout() {
+
+    // Hentikan timer lama jika masih berjalan
+    if (timerAutoLogout != null) {
+        timerAutoLogout.stop();
+    }
+
+    if (timerPeringatanLogout != null) {
+        timerPeringatanLogout.stop();
+    }
+
+    waktuAktivitasTerakhir = System.currentTimeMillis();
+    sedangLogin = true;
+
+    // Cek setiap 1 detik
+    timerAutoLogout = new Timer(1000, e -> {
+
+        if (!sedangLogin) {
+            return;
+        }
+
+        long sekarang = System.currentTimeMillis();
+        long tidakAktif = sekarang - waktuAktivitasTerakhir;
+
+        // ==================================================
+        // AUTO LOGOUT SETELAH 15 MENIT
+        // ==================================================
+        if (tidakAktif >= BATAS_INAKTIF) {
+
+            timerAutoLogout.stop();
+
+            if (timerPeringatanLogout != null) {
+                timerPeringatanLogout.stop();
+            }
+
+            autoLogout();
+        }
+    });
+
+    timerAutoLogout.start();
+}
+// ==========================================================
+// RESET TIMER KARENA ADA AKTIVITAS USER
+// ==========================================================
+private void resetTimerAutoLogout() {
+
+    if (!sedangLogin) {
+        return;
+    }
+
+    waktuAktivitasTerakhir = System.currentTimeMillis();
+}
+
+// ==========================================================
+// MONITOR AKTIVITAS MOUSE DAN KEYBOARD
+// ==========================================================
+private void pasangActivityListener() {
+
+    Toolkit.getDefaultToolkit().addAWTEventListener(
+        new AWTEventListener() {
+
+            @Override
+            public void eventDispatched(AWTEvent event) {
+
+                if (!sedangLogin) {
+                    return;
+                }
+
+                if (event instanceof java.awt.event.MouseEvent) {
+
+                    java.awt.event.MouseEvent mouseEvent =
+                            (java.awt.event.MouseEvent) event;
+
+                    int id = mouseEvent.getID();
+
+                    if (id == java.awt.event.MouseEvent.MOUSE_PRESSED
+                            || id == java.awt.event.MouseEvent.MOUSE_RELEASED
+                            || id == java.awt.event.MouseEvent.MOUSE_CLICKED) {
+
+                        resetTimerAutoLogout();
+                    }
+                }
+
+                if (event instanceof java.awt.event.KeyEvent) {
+
+                    java.awt.event.KeyEvent keyEvent =
+                            (java.awt.event.KeyEvent) event;
+
+                    int id = keyEvent.getID();
+
+                    if (id == java.awt.event.KeyEvent.KEY_PRESSED) {
+                        resetTimerAutoLogout();
+                    }
+                }
+            }
+        },
+        AWTEvent.MOUSE_EVENT_MASK
+        | AWTEvent.KEY_EVENT_MASK
+    );
+}
+
+// ==========================================================
+// AUTO LOGOUT
+// ==========================================================
+private void autoLogout() {
+
+    sedangLogin = false;
+
+    if (timerAutoLogout != null) {
+        timerAutoLogout.stop();
+    }
+
+    if (timerPeringatanLogout != null) {
+        timerPeringatanLogout.stop();
+    }
+
+    // ======================================================
+    // NONAKTIFKAN SEMUA MENU / TOMBOL
+    // ======================================================
+
+  /*  BtnMenu.setEnabled(false);
+    BtnToolReg.setEnabled(false);
+    BtnToolKamnap.setEnabled(false);
+    BtnToolKasir.setEnabled(false);
+    btnToolIGD.setEnabled(false);
+    btnPermintaanLab.setEnabled(false);
+    btnPermintaanLabPA.setEnabled(false);
+    btnPermintaanLabMB.setEnabled(false);
+    btnLaboratorium.setEnabled(false);
+    btnLaboratoriumPA.setEnabled(false);
+    btnLaboratoriumMB.setEnabled(false);
+    btnPermintaanRadiologi.setEnabled(false);
+    btnPeriksaRadiologi.setEnabled(false);
+    btnInputPenjualan.setEnabled(false);
+    btnDataPenjualan.setEnabled(false);
+    btnDataPenyerahanDarah.setEnabled(false);
+    btnDaftarPermintaanResep.setEnabled(false);
+    btnResepObatDepan.setEnabled(false);
+    MnGantiPassword.setEnabled(false);
+    MnPengajuanCutiPegawai.setEnabled(false);
+BtnToolReg.setEnabled(false);
+                BtnToolKamnap.setEnabled(false);
+                BtnToolKasir.setEnabled(false);
+                btnToolIGD.setEnabled(false);
+                MnGantiPassword.setEnabled(false);
+                MnPengajuanCutiPegawai.setEnabled(false);        
+                akses.setpenjualan_obatfalse();
+                akses.setpenjualan_obatfalse();
+                akses.setutd_penyerahan_darahfalse();
+                akses.setresep_dokterfalse();
+                akses.setresep_obatfalse();
+                akses.setpermintaanlabfalse();
+                akses.setperiksalabfalse();
+                akses.setperiksalabpafalse();
+                akses.setperiksalabmbfalse();
+                akses.setpermintaanradiologifalse();
+                akses.setperiksaradiologifalse();
+    // ======================================================
+    // RESET DATA LOGIN
+    // ======================================================
+    edAdmin.setText("");
+    edPwd.setText("");
+    BtnLog.setText("Log In");
+    MnLogin.setText("Log In");
+    lblStts.setText("Status Admin : ");
+    lblUser.setText("Log Out");
+    lblNamaUser.setText("_");
+    badgeIGD.setVisible(false);
+    badgeRanap.setVisible(false);
+    badgeRalan.setVisible(false);
+
+    // ======================================================
+    // TAMPILKAN INFORMASI
+    // ======================================================
+
+    JOptionPane.showMessageDialog(
+        this,
+        "Sistem otomatis logout karena tidak ada aktivitas selama 30 menit.",
+        "Auto Logout",
+        JOptionPane.INFORMATION_MESSAGE
+    );
+
+    // ======================================================
+    // TAMPILKAN DIALOG LOGIN
+    // ======================================================
+
+    DlgLogin.setSize(299, 180);
+    DlgLogin.setLocationRelativeTo(this);
+
+    edAdmin.setText("");
+    edPwd.setText("");
+
+    edAdmin.requestFocus();
+
+    DlgLogin.setVisible(true);
+}*/
     
     private void formWindowClosed(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosed
         isTutup();
@@ -8444,36 +8913,7 @@ private JLabel buatBadge(
         
         switch (BtnLog.getText().trim()) {
             case "Log Out":
-                BtnToolReg.setEnabled(false);
-                BtnToolKamnap.setEnabled(false);
-                BtnToolKasir.setEnabled(false);
-                btnToolIGD.setEnabled(false);
-                MnGantiPassword.setEnabled(false);
-                MnPengajuanCutiPegawai.setEnabled(false);        
-                akses.setpenjualan_obatfalse();
-                akses.setpenjualan_obatfalse();
-                akses.setutd_penyerahan_darahfalse();
-                akses.setresep_dokterfalse();
-                akses.setresep_obatfalse();
-                akses.setpermintaanlabfalse();
-                akses.setperiksalabfalse();
-                akses.setperiksalabpafalse();
-                akses.setperiksalabmbfalse();
-                akses.setpermintaanradiologifalse();
-                akses.setperiksaradiologifalse();
-                edAdmin.setText("");
-                edPwd.setText("");
-                BtnLog.setText("Log In");
-                MnLogin.setText("Log In");
-                lblStts.setText("Status Admin : ");
-                lblUser.setText("Log Out");
-                BtnMenu.setEnabled(false);
-                akses.setLogOut();
-                isTutup();
-                             //   badgeReg.setVisible(false);
-badgeIGD.setVisible(false);
-badgeRanap.setVisible(false);
-badgeRalan.setVisible(false);
+prosesLogout();
                 break;
             case "Log In":
                 isTutup();
@@ -8519,6 +8959,8 @@ badgeRalan.setVisible(false);
                     MnLogin.setText("Log Out");
                     lblStts.setText("Admin : ");
                     lblUser.setText("Admin Utama");
+                    lblNamaUser.setText("Administrator");
+                    mulaiTimerAutoLogout();
                   //  badgeReg.setVisible(true);
 badgeIGD.setVisible(true);
 badgeRanap.setVisible(true);
@@ -8535,6 +8977,8 @@ tampilJumlahPasien();
                     MnLogin.setText("Log Out");
                     lblStts.setText("Admin : ");
                     lblUser.setText(akses.getkode());
+                    tampilkanNamaUser();
+                    mulaiTimerAutoLogout();
                   //  badgeReg.setVisible(true);
 badgeIGD.setVisible(true);
 badgeRanap.setVisible(true);
@@ -8616,6 +9060,8 @@ tampilJumlahPasien();
                     MnLogin.setText("Log In");
                     lblStts.setText("Status Admin : ");
                     lblUser.setText("Log Out"); 
+                    //System.out.println("RESET lblNamaUser");
+                    lblNamaUser.setText("_");
                    // badgeReg.setVisible(false);
 badgeIGD.setVisible(false);
 badgeRanap.setVisible(false);
@@ -8696,7 +9142,55 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     
 }//GEN-LAST:event_MnGantiPasswordBtnLogActionPerformed
 
+private void tampilkanNamaUser() {
+    try {
+        String kodeUser = akses.getkode().trim();
 
+        if (kodeUser.equals("")) {
+            lblNamaUser.setText("");
+            return;
+        }
+
+        String namaUser = Sequel.cariIsi(
+            "select nama from pegawai where nik='" + kodeUser + "'"
+        );
+
+        if (namaUser == null || namaUser.trim().equals("")) {
+            lblNamaUser.setText("Nama Tidak Ditemukan");
+        } else {
+            lblNamaUser.setText(namaUser);
+        }
+
+    } catch (Exception e) {
+        lblNamaUser.setText("");
+        System.out.println("Gagal mengambil nama user : " + e);
+    }
+}
+
+/*private void tampilkanNamaUser() {
+    try {
+        String kodeUser = akses.getkode().trim();
+
+        if (kodeUser.equals("")) {
+            lblNamaUser.setText("");
+            return;
+        }
+
+        String namaUser = Sequel.cariIsi(
+            "select nama from pegawai where id='" + kodeUser + "'"
+        );
+
+        if (namaUser == null || namaUser.trim().equals("")) {
+            lblNamaUser.setText("Nama Tidak Ditemukan");
+        } else {
+            lblNamaUser.setText(namaUser);
+        }
+
+    } catch (Exception e) {
+        lblNamaUser.setText("");
+        System.out.println("Gagal mengambil nama user : " + e);
+    }
+}*/
 
     private void button1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button1ActionPerformed
         DlgHome.dispose();
@@ -24127,6 +24621,7 @@ private void MnGantiPasswordBtnLogActionPerformed(java.awt.event.ActionEvent evt
     private javax.swing.JSeparator jSeparator6;
     private widget.Label label35;
     private widget.Label label36;
+    private javax.swing.JLabel lblNamaUser;
     private javax.swing.JLabel lblStts;
     private javax.swing.JLabel lblTgl;
     private javax.swing.JLabel lblUser;

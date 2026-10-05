@@ -6371,6 +6371,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
                                           return;
                                       }    
                                       formrawatinap.setVisible(true);
+                                      javax.swing.SwingUtilities.invokeLater(() -> {
+    formrawatinap.tampilInformasiPasien();
+});
                                 }else{
                                       JOptionPane.showMessageDialog(null,"Maaf, Silahkan anda pilih dulu pasien...!!!");
                                       tbKamIn.requestFocus();
@@ -6436,6 +6439,9 @@ public class DlgKamarInap extends javax.swing.JDialog {
                         return;
                     }    
                     formrawatinap.setVisible(true);
+                    javax.swing.SwingUtilities.invokeLater(() -> {
+    formrawatinap.tampilInformasiPasien();
+});
                }   
           }
       } 

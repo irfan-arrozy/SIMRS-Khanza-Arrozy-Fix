@@ -1477,6 +1477,7 @@ public final class akses {
                         rs2.beforeFirst();
                         rs2.next();
                         akses.kode=user;
+                     //   akses.setnamauser(rs2.getString("nama"));
                         akses.penyakit=rs2.getBoolean("penyakit");
                         akses.obat_penyakit=rs2.getBoolean("obat_penyakit");
                         akses.dokter=rs2.getBoolean("dokter");

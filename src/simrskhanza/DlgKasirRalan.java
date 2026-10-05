@@ -7892,6 +7892,7 @@ private void MnDataRalanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         formrawatjalan.SetPj(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),17).toString());
                         formrawatjalan.setNoRm(TNoRw.getText(),DTPCari1.getDate(),DTPCari2.getDate()); 
                         formrawatjalan.isCek(); 
+                        formrawatjalan.cekCatatanPoli();
                     }  
                     if (formrawatjalan.isVisible()) {
                         formrawatjalan.toFront();

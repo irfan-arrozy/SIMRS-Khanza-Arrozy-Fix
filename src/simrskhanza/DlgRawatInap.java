@@ -53,6 +53,8 @@ import javax.swing.Timer;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import kepegawaian.DlgCariPegawai;
 import keuangan.Jurnal;
 import laporan.DlgBerkasRawat;
@@ -1010,6 +1012,8 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         TPasien = new widget.TextBox();
         DTPTgl = new widget.Tanggal();
         jLabel18 = new widget.Label();
+        jLabel84 = new widget.Label();
+        jLabel85 = new widget.Label();
         cmbJam = new widget.ComboBox();
         cmbMnt = new widget.ComboBox();
         cmbDtk = new widget.ComboBox();
@@ -1868,7 +1872,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         lblInfoVerifikasi.setName("lblInfoVerifikasi"); // NOI18N
         panelGlass12.add(lblInfoVerifikasi);
         lblInfoVerifikasi.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        lblInfoVerifikasi.setBounds(700, 2, 400, 50);
+        lblInfoVerifikasi.setBounds(950, 50, 400, 50);
         
         TAlergi.setHighlighter(null);
         TAlergi.setName("TAlergi"); // NOI18N
@@ -1880,12 +1884,14 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         panelGlass12.add(TAlergi);
         TAlergi.setBounds(540, 10, 120, 23);
         
-           BtnVer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/check-document-16.png"))); // NOI18N
-        //BtnVer.setMnemonic('V');
-        BtnVer.setText("Verifikasi DPJP");
-       // BtnVer.setToolTipText("Alt+S");
+        BtnVer.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/check-document-16.png"))); // NOI18N
+        BtnVer.setText("Verifikasi SOAPIE oleh DPJP");
         BtnVer.setIconTextGap(3);
-
+        BtnVer.setBackground(new java.awt.Color(0, 150, 255));
+        BtnVer.setForeground(java.awt.Color.WHITE);
+        BtnVer.setOpaque(true);
+        BtnVer.setBorderPainted(false);
+        BtnVer.setFocusPainted(false);
         BtnVer.setPreferredSize(new java.awt.Dimension(50, 23));
         BtnVer.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -1893,16 +1899,18 @@ public final class DlgRawatInap extends javax.swing.JDialog {
             }
         });
         BtnVer.addKeyListener(new java.awt.event.KeyAdapter() {
-            //public void keyPressed(java.awt.event.KeyEvent evt) {
-                //BtnVerKeyPressed(evt);
-           // }
         });
         panelGlass12.add(BtnVer);
-        BtnVer.setBounds(700, 10, 150, 23);
+        BtnVer.setBounds(920, 60, 200, 23);
         
-           BtnVisite.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/doctor-16.png"))); // NOI18N
-            BtnVisite.setText("Konfirmasi Visite Dokter");
-            BtnVisite.setIconTextGap(3);
+        BtnVisite.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/doctor-16.png"))); // NOI18N
+        BtnVisite.setText("Konfirmasi Visite Dokter");
+        BtnVisite.setIconTextGap(3);
+        BtnVisite.setBackground(new java.awt.Color(0, 186, 81));
+        BtnVisite.setForeground(java.awt.Color.WHITE);
+        BtnVisite.setOpaque(true);
+        BtnVisite.setBorderPainted(false);
+        BtnVer.setFocusPainted(false);
         BtnVisite.setName("BtnVisite"); // NOI18N
         BtnVisite.setPreferredSize(new java.awt.Dimension(80, 23));
         BtnVisite.addActionListener(new java.awt.event.ActionListener() {
@@ -1916,8 +1924,13 @@ public final class DlgRawatInap extends javax.swing.JDialog {
            // }
         });
         panelGlass12.add(BtnVisite);
-        BtnVisite.setBounds(920, 50, 190, 25);
+        BtnVisite.setBounds(920, 120, 190, 25);
 
+        
+        
+        
+        
+        
         scrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane1.setName("scrollPane1"); // NOI18N
 
@@ -1983,6 +1996,18 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         jLabel37.setName("jLabel37"); // NOI18N
         panelGlass12.add(jLabel37);
         jLabel37.setBounds(450, 40, 90, 23);
+        
+               jLabel85.setText("1. DPJP Harus Memverifikasi SOAPIE Perawat/Nakes Lain terlebih dahulu");
+               jLabel85.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel85.setName("jLabel85"); // NOI18N
+        panelGlass12.add(jLabel85);
+        jLabel85.setBounds(920, 40, 400, 23);
+        
+        jLabel84.setText("2. DPJP Harus Input SOAPIE dahulu agar Tombol Konfirmasi Visite Aktif");
+        jLabel84.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel84.setName("jLabel84"); // NOI18N
+        panelGlass12.add(jLabel84);
+        jLabel84.setBounds(920, 100, 350, 23);
 
         jLabel26.setText("Plan :");
         jLabel26.setName("jLabel26"); // NOI18N
@@ -2107,7 +2132,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         panelGlass12.add(jLabel58);
         jLabel58.setBounds(234, 220, 70, 23);
 
-        cmbKesadaran.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Compos Mentis", "Somnolence", "Sopor", "Coma","Apatis","Delirium","Meninggal" }));
+        cmbKesadaran.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Compos Mentis", "Somnolence", "Sopor", "Coma","Apatis","Delirium","Meninggal","On Sedasi" }));
         cmbKesadaran.setName("cmbKesadaran"); // NOI18N
         cmbKesadaran.setPreferredSize(new java.awt.Dimension(62, 28));
         cmbKesadaran.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -3418,7 +3443,7 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         });
 
         BtnAwalMedis.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/item.png"))); // NOI18N
-        BtnAwalMedis.setText("Awal Medis Umum");
+        BtnAwalMedis.setText("Asesmen Awal Medis Umum");
         BtnAwalMedis.setFocusPainted(false);
         BtnAwalMedis.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         BtnAwalMedis.setGlassColor(new java.awt.Color(255, 255, 255));
@@ -4514,44 +4539,82 @@ public final class DlgRawatInap extends javax.swing.JDialog {
         }
 }//GEN-LAST:event_BtnSimpanKeyPressed
     
-        private void BtnVisiteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSimpanActionPerformed
-simpanTindakanVerifikasi();        
-//if(TNoRw.getText().trim().equals("")||TPasien.getText().trim().equals("")){
-        //    Valid.textKosong(TNoRw,"No.Rawat");
-        //}else{
-           
-        //    String tglInput = Valid.SetTgl(DTPTgl.getSelectedItem()+"");
-         //   boolean sudahInput = Sequel.cariInteger("select count(*) from rawat_inap_dr "+
-          //          "where no_rawat=? and kd_jenis_prw=? and tgl_perawatan=? and kd_dokter",
-          //          TNoRw.getText(), 
-           //         TKdPrw.getText(),
-           //         tglInput
-           // ) > 0;
-           // if(sudahInput){
-           // int jawab = JOptionPane.showConfirmDialog(null,
-           // "Tindakan ini sudah ada untuk pasien tersebut hari ini.\nApakah tetap ingin menyimpan?",
-           // "Konfirmasi",
-           // JOptionPane.YES_NO_OPTION);
+private void BtnVisiteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnVisiteActionPerformed
 
-           // if(jawab == JOptionPane.NO_OPTION){
-           // return;
-           //     }
-           //    }
-            
-           // if(akses.getkode().equals("Admin Utama")){
-           //     simpan();
-           // }else{
-           //     if(TanggalRegistrasi.getText().equals("")){
-            //        TanggalRegistrasi.setText(Sequel.cariIsi("select concat(reg_periksa.tgl_registrasi,' ',reg_periksa.jam_reg) from reg_periksa where reg_periksa.no_rawat=?",TNoRw.getText()));
-            //    }  
-            //    if(Sequel.cekTanggalRegistrasi(TanggalRegistrasi.getText(),Valid.SetTgl(DTPTgl.getSelectedItem()+"")+" "+cmbJam.getSelectedItem()+":"+cmbMnt.getSelectedItem()+":"+cmbDtk.getSelectedItem())==true){
-             //       simpan();
-            //    }
-           // }
-       // }
-}//GEN-LAST:event_BtnSimpanActionPerformed
+    if (!bolehKonfirmasiVisite()) {
 
-   
+        JOptionPane.showMessageDialog(
+            null,
+            "Anda tidak berhak melakukan konfirmasi visite dengan akun ini",
+            "Akses Ditolak",
+            JOptionPane.WARNING_MESSAGE
+        );
+
+        return;
+    }
+
+    simpanTindakanVerifikasi();
+
+}//GEN-LAST:event_BtnVisiteActionPerformed//GEN-LAST:event_BtnVisiteActionPerformed//GEN-LAST:event_BtnVisiteActionPerformed//GEN-LAST:event_BtnSimpanActionPerformed
+
+private boolean bolehKonfirmasiVisite() {
+
+    // Admin Utama bebas
+    if (akses.getkode().equals("Admin Utama")) {
+        return true;
+    }
+
+    String akunLogin = akses.getkode().trim();
+    String kdPegawai = KdPeg.getText().trim();
+    String noRawat   = TNoRw.getText().trim();
+
+    // Pastikan data tersedia
+    if (akunLogin.equals("") || kdPegawai.equals("") || noRawat.equals("")) {
+        return false;
+    }
+
+    // =====================================================
+    // SYARAT 1
+    // Dokter/petugas yang dipilih HARUS sama dengan akun login
+    // =====================================================
+    if (!akunLogin.equals(kdPegawai)) {
+
+        System.out.println("VISITE DITOLAK");
+        System.out.println("Akun Login : " + akunLogin);
+        System.out.println("KdPeg      : " + kdPegawai);
+        System.out.println("Alasan     : Akun login berbeda dengan KdPeg");
+
+        return false;
+    }
+
+    // =====================================================
+    // SYARAT 2
+    // Harus mempunyai SOAPIE pasien tersebut hari ini
+    // =====================================================
+    String tanggalHariIni =
+            new SimpleDateFormat("yyyy-MM-dd").format(new Date());
+
+    String sudahSOAPIE = Sequel.cariIsi(
+        "select nip from pemeriksaan_ranap " +
+        "where no_rawat='" + noRawat + "' " +
+        "and nip='" + akunLogin + "' " +
+        "and tgl_perawatan='" + tanggalHariIni + "' " +
+        "limit 1"
+    );
+
+    if (sudahSOAPIE.trim().equals("")) {
+
+        System.out.println("VISITE DITOLAK");
+        System.out.println("Akun Login : " + akunLogin);
+        System.out.println("No Rawat   : " + noRawat);
+        System.out.println("Tanggal    : " + tanggalHariIni);
+        System.out.println("Alasan     : SOAPIE akun ini tidak ditemukan");
+
+        return false;
+    }
+
+    return true;
+}
         
         private void BtnVerActionPerformed(java.awt.event.ActionEvent evt) {
 
@@ -9437,6 +9500,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.Label jLabel83;
     private widget.Label jLabel9;
     private widget.Label jLabel84;
+    private widget.Label jLabel85;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JSeparator jSeparator5;
     private widget.TextBox kdptg;
@@ -9810,6 +9874,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     
     public void setNoRm(String norwt,Date awal,Date akhir) {
         TNoRw.setText(norwt);
+        cekBtnVisite();
         isRawat();
         KdDok2.setText(KdDok.getText());
         TDokter2.setText(TDokter.getText()); 
@@ -9822,6 +9887,23 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         isForm2(); 
         TabRawatMouseClicked(null);
     }
+    public void tampilInformasiPasien() {
+
+    if (TNoRw.getText().trim().equals("")) {
+        return;
+    }
+
+    DlgInfoPasienRanap infoPasien =
+            new DlgInfoPasienRanap();
+
+    infoPasien.setNoRawat(
+            TNoRw.getText().trim()
+    );
+
+    infoPasien.setLocationRelativeTo(this);
+    infoPasien.setVisible(true);
+    infoPasien.toFront();
+}
     
     public void setKamar(String kamar) {
         this.kamar=kamar;
@@ -9847,13 +9929,16 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     
     public void isCek(){
         tinggi=0;
-        BtnSimpan.setEnabled(akses.gettindakan_ranap());
-        BtnHapus.setEnabled(akses.gettindakan_ranap());
-        BtnEdit.setEnabled(akses.gettindakan_ranap());
-        BtnPrint.setEnabled(akses.gettindakan_ranap());
-        BtnVer.setEnabled(akses.gettindakan_ranap());
-        BtnVisite.setEnabled(akses.gettindakan_ranap());
+BtnSimpan.setEnabled(akses.gettindakan_ranap());
+    BtnHapus.setEnabled(akses.gettindakan_ranap());
+    BtnEdit.setEnabled(akses.gettindakan_ranap());
+    BtnPrint.setEnabled(akses.gettindakan_ranap());
+    BtnVer.setEnabled(akses.gettindakan_ranap());
+
+cekBtnVisite();
+                
         
+    
         BtnDiagnosa.setVisible(akses.getdiagnosa_pasien());    
         if(akses.getdiagnosa_pasien()==true){
             tinggi=tinggi+24;
@@ -10496,6 +10581,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private void getDataPemeriksaan() {
         if(tbPemeriksaan.getSelectedRow()!= -1){
             TNoRw.setText(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),1).toString());
+            cekBtnVisite();
             TNoRM.setText(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),2).toString());
             TPasien.setText(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),3).toString());             
             TSuhu.setText(tbPemeriksaan.getValueAt(tbPemeriksaan.getSelectedRow(),6).toString()); 
@@ -11784,6 +11870,7 @@ FormMenu.add(BtnPenilaianTambahanPerilakuKekerasan);
                                 });
                                 LCount.setText(""+tabModePemeriksaan.getRowCount());
                                 BtnBatalActionPerformed(null);
+                                BtnVisite.setEnabled(akses.gettindakan_ranap());
                             }
                         }else{
                             if(akses.getkode().equals(KdPeg.getText())){
@@ -11827,6 +11914,7 @@ FormMenu.add(BtnPenilaianTambahanPerilakuKekerasan);
                                 });
                                     LCount.setText(""+tabModePemeriksaan.getRowCount());
                                     BtnBatalActionPerformed(null);
+                                    BtnVisite.setEnabled(akses.gettindakan_ranap());
                                 }
                             }else{
                                 JOptionPane.showMessageDialog(null,"Hanya bisa disimpan oleh dokter/petugas yang bersangkutan..!!");
@@ -12416,7 +12504,7 @@ FormMenu.add(BtnPenilaianTambahanPerilakuKekerasan);
         "select nama from pegawai where nik=?", user
     );
             lblInfoVerifikasi.setText(
-                "<html>Telah Diverifikasi oleh : " + namaPetugas + "<br>pada : " + waktu + "</html>"
+                "<html>SOAPIE Telah Diverifikasi oleh : " + namaPetugas + "<br>pada : " + waktu + "</html>"
             );
             lblInfoVerifikasi.setVisible(true);
         }else{
@@ -12428,26 +12516,87 @@ FormMenu.add(BtnPenilaianTambahanPerilakuKekerasan);
 }
     
     
-    private void simpanTindakanVerifikasi(){
+private void simpanTindakanVerifikasi(){
 
+    System.out.println("=================================");
+System.out.println("AKUN LOGIN : " + akses.getkode());
+System.out.println("KD PEG     : " + KdPeg.getText());
+System.out.println("NO RAWAT   : " + TNoRw.getText());
+System.out.println("=================================");
     try{
-        // =========================
+
+        // =====================================================
+        // 0. VALIDASI HAK AKSES KONFIRMASI VISITE
+        // =====================================================
+
+        if(!akses.getkode().equals("Admin Utama")){
+
+            String noRawat = TNoRw.getText().trim();
+
+            if(noRawat.equals("")){
+                JOptionPane.showMessageDialog(
+                    null,
+                    "No. Rawat tidak ditemukan!"
+                );
+                return;
+            }
+
+            String tanggalHariIni =
+                new SimpleDateFormat("yyyy-MM-dd").format(new Date());
+
+            String nipSOAPIE = Sequel.cariIsi(
+                "select nip from pemeriksaan_ranap " +
+                "where no_rawat='"+noRawat+"' " +
+                "and nip='"+akses.getkode()+"' " +
+                "and tgl_perawatan='"+tanggalHariIni+"' " +
+                "limit 1"
+            );
+
+            // Tidak ada SOAPIE milik akun yang sedang login
+            if(nipSOAPIE.trim().equals("")){
+
+                JOptionPane.showMessageDialog(
+                    null,
+                    "Anda tidak berhak melakukan konfirmasi visite dengan akun ini",
+                    "Akses Ditolak",
+                    JOptionPane.WARNING_MESSAGE
+                );
+
+                return;
+            }
+        }
+
+
+        // =====================================================
         // 1. VALIDASI DOKTER
-        // =========================
+        // =====================================================
+
         String kdDokter = Sequel.cariIsi(
-            "select kd_dokter from dokter where kd_dokter='"+KdPeg.getText()+"'"
+            "select kd_dokter from dokter " +
+            "where kd_dokter='"+KdPeg.getText()+"'"
         );
 
         if(kdDokter.equals("")){
-            JOptionPane.showMessageDialog(null,"Kode dokter tidak ditemukan!");
+            JOptionPane.showMessageDialog(
+                null,
+                "Kode dokter tidak ditemukan!"
+            );
             return;
         }
 
-        String tgl = Valid.SetTgl(DTPTgl.getSelectedItem()+"");
 
-        // =========================
-        // 2. AMBIL KD_KAMAR TERAKHIR
-        // =========================
+        // =====================================================
+        // 2. TANGGAL PERAWATAN
+        // =====================================================
+
+        String tgl =
+            Valid.SetTgl(DTPTgl.getSelectedItem()+"");
+
+
+        // =====================================================
+        // 3. AMBIL KD_KAMAR TERAKHIR
+        // =====================================================
+
         String kdKamar = Sequel.cariIsi(
             "select kd_kamar from kamar_inap " +
             "where no_rawat='"+TNoRw.getText()+"' " +
@@ -12455,28 +12604,37 @@ FormMenu.add(BtnPenilaianTambahanPerilakuKekerasan);
         );
 
         if(kdKamar.equals("")){
-            JOptionPane.showMessageDialog(null,
-                "Kamar pasien tidak ditemukan!");
+            JOptionPane.showMessageDialog(
+                null,
+                "Kamar pasien tidak ditemukan!"
+            );
             return;
         }
 
-        // =========================
-        // 3. MAPPING JENIS + TARIF
-        // =========================
+
+        // =====================================================
+        // 4. MAPPING JENIS + TARIF
+        // =====================================================
+
         String[] mapping = getMappingTindakan(kdKamar);
 
         String kdJenis = mapping[0];
         String tarif   = mapping[1];
 
         if(kdJenis.equals("") || tarif.equals("0")){
-            JOptionPane.showMessageDialog(null,
-                "Mapping tindakan/tarif tidak ditemukan untuk kamar: " + kdKamar);
+            JOptionPane.showMessageDialog(
+                null,
+                "Mapping tindakan/tarif tidak ditemukan untuk kamar: "
+                + kdKamar
+            );
             return;
         }
 
-        // =========================
-        // 4. CEK DUPLIKAT
-        // =========================
+
+        // =====================================================
+        // 5. CEK DUPLIKAT VISITE
+        // =====================================================
+
         String cek = Sequel.cariIsi(
             "select no_rawat from rawat_inap_dr " +
             "where no_rawat='"+TNoRw.getText()+"' " +
@@ -12486,14 +12644,18 @@ FormMenu.add(BtnPenilaianTambahanPerilakuKekerasan);
         );
 
         if(!cek.equals("")){
-            JOptionPane.showMessageDialog(null,
-                "Anda sudah visite untuk pasien ini pada hari ini!");
+            JOptionPane.showMessageDialog(
+                null,
+                "Anda sudah visite untuk pasien ini pada hari ini!"
+            );
             return;
         }
 
-        // =========================
-        // 5. INSERT DATA
-        // =========================
+
+        // =====================================================
+        // 6. INSERT DATA
+        // =====================================================
+
         Sequel.menyimpantf(
             "rawat_inap_dr",
             "?,?,?,?,?,?,?,?,?,?,?",
@@ -12507,15 +12669,30 @@ FormMenu.add(BtnPenilaianTambahanPerilakuKekerasan);
                 cmbJam.getSelectedItem()+":"+
                 cmbMnt.getSelectedItem()+":"+
                 cmbDtk.getSelectedItem(),
-                "0","0","0","0","0", tarif
+                "0",
+                "0",
+                "0",
+                "0",
+                "0",
+                tarif
             }
         );
 
-        JOptionPane.showMessageDialog(null,
-            "Anda sudah berhasil konfirmasi visite!");
+
+        // =====================================================
+        // 7. BERHASIL
+        // =====================================================
+
+        JOptionPane.showMessageDialog(
+            null,
+            "Anda sudah berhasil konfirmasi visite!"
+        );
 
     }catch(Exception e){
-        System.out.println("Error tindakan verifikasi : "+e);
+
+        System.out.println(
+            "Error tindakan verifikasi : " + e
+        );
     }
 }
     
@@ -12598,7 +12775,254 @@ private String[] getMappingTindakan(String kdKamar){
   //  }
 //}
     
-    
+private boolean sudahPeriksaHariIni(String noRawat) {
+
+    if (noRawat == null || noRawat.trim().equals("")) {
+        return false;
+    }
+
+    if (akses.getkode().equals("Admin Utama")) {
+        return true;
+    }
+
+    PreparedStatement psCek = null;
+    ResultSet rsCek = null;
+
+    try {
+
+        String tanggalHariIni =
+                new SimpleDateFormat("yyyy-MM-dd")
+                .format(new Date());
+
+        /*
+         * =========================================================
+         * CEK SOAPIE DOKTER YANG SEDANG LOGIN
+         *
+         * pemeriksaan_ranap.nip menyimpan kode dokter/petugas
+         * yang melakukan input SOAPIE.
+         *
+         * Jadi tidak dibatasi DPJP.
+         *
+         * Dokter A input SOAPIE  -> boleh visite
+         * Dokter B input SOAPIE  -> boleh visite
+         * Dokter C input SOAPIE  -> boleh visite
+         * =========================================================
+         */
+
+        psCek = koneksi.prepareStatement(
+            "select p.no_rawat " +
+            "from pemeriksaan_ranap p " +
+            "where p.no_rawat=? " +
+            "and p.nip=? " +
+            "and p.tgl_perawatan=? " +
+            "limit 1"
+        );
+
+        psCek.setString(1, noRawat);
+        psCek.setString(2, akses.getkode());
+        psCek.setString(3, tanggalHariIni);
+
+        rsCek = psCek.executeQuery();
+
+        return rsCek.next();
+
+    } catch (Exception e) {
+
+        System.out.println(
+            "Cek SOAPIE dokter untuk BtnVisite : " + e
+        );
+
+        return false;
+
+    } finally {
+
+        try {
+            if (rsCek != null) {
+                rsCek.close();
+            }
+        } catch (Exception e) {
+        }
+
+        try {
+            if (psCek != null) {
+                psCek.close();
+            }
+        } catch (Exception e) {
+        }
+    }
+}  
+
+/*private void cekBtnVisite() {
+
+    // Admin Utama
+    if (akses.getkode().equals("Admin Utama")) {
+        BtnVisite.setEnabled(akses.gettindakan_ranap());
+        return;
+    }
+
+    // Belum ada No Rawat
+    if (TNoRw.getText().trim().equals("")) {
+        BtnVisite.setEnabled(false);
+        return;
+    }
+
+    String noRawat = TNoRw.getText().trim();
+
+    // Kalau pasien ini SUDAH divisite oleh dokter login hari ini,
+    // tombol tidak perlu diaktifkan lagi
+    if (sudahVisiteHariIni(noRawat)) {
+        BtnVisite.setEnabled(false);
+        return;
+    }
+
+    // Kalau belum visite, dokter harus sudah mengisi SOAPIE hari ini
+    BtnVisite.setEnabled(
+        akses.gettindakan_ranap()
+        && sudahPeriksaHariIni(noRawat)
+    );
+}*/
+private void cekBtnVisite() {
+
+    System.out.println("======================================");
+    System.out.println("       CEK STATUS BTN VISITE");
+    System.out.println("======================================");
+
+    String noRawat = TNoRw.getText().trim();
+
+    System.out.println("Login       : " + akses.getkode());
+    System.out.println("No Rawat    : " + noRawat);
+    System.out.println("Hak Tindakan: " + akses.gettindakan_ranap());
+
+    if (akses.getkode().equals("Admin Utama")) {
+
+        System.out.println("STATUS      : ADMIN UTAMA");
+
+        BtnVisite.setEnabled(
+            akses.gettindakan_ranap()
+        );
+
+        System.out.println(
+            "BtnVisite   : " + BtnVisite.isEnabled()
+        );
+
+        return;
+    }
+
+    if (noRawat.equals("")) {
+
+        System.out.println("STATUS      : NO RAWAT KOSONG");
+
+        BtnVisite.setEnabled(false);
+
+        return;
+    }
+
+    boolean sudahSOAPIE =
+        sudahPeriksaHariIni(noRawat);
+
+    boolean sudahVisite =
+        sudahVisiteHariIni(noRawat);
+
+    System.out.println(
+        "Sudah SOAPIE: " + sudahSOAPIE
+    );
+
+    System.out.println(
+        "Sudah Visite: " + sudahVisite
+    );
+
+    if (sudahVisite) {
+
+        BtnVisite.setEnabled(false);
+
+        System.out.println(
+            "HASIL       : SUDAH VISITE -> DISABLED"
+        );
+
+        return;
+    }
+
+    boolean boleh =
+        akses.gettindakan_ranap()
+        && sudahSOAPIE;
+
+    BtnVisite.setEnabled(boleh);
+
+    System.out.println(
+        "HASIL       : " +
+        (boleh ? "ENABLED" : "DISABLED")
+    );
+
+    System.out.println(
+        "======================================"
+    );
+}
+
+private boolean sudahVisiteHariIni(String noRawat) {
+
+    if (noRawat == null || noRawat.trim().equals("")) {
+        return false;
+    }
+
+    if (akses.getkode().equals("Admin Utama")) {
+        return true;
+    }
+
+    PreparedStatement psVisite = null;
+    ResultSet rsVisite = null;
+
+    try {
+
+        String hariIni =
+                new SimpleDateFormat("yyyy-MM-dd")
+                .format(new Date());
+
+        psVisite = koneksi.prepareStatement(
+            "select no_rawat " +
+            "from rawat_inap_dr " +
+            "where no_rawat=? " +
+            "and kd_dokter=? " +
+            "and tgl_perawatan=? " +
+            "and kd_jenis_prw in (" +
+                "'RI01121'," +
+                "'RI01126'," +
+                "'RI01065'," +
+                "'RI01124'" +
+            ") " +
+            "limit 1"
+        );
+
+        psVisite.setString(1, noRawat);
+        psVisite.setString(2, akses.getkode());
+        psVisite.setString(3, hariIni);
+
+        rsVisite = psVisite.executeQuery();
+
+        return rsVisite.next();
+
+    } catch (Exception e) {
+
+        System.out.println(
+            "Cek visite dokter hari ini : " + e
+        );
+
+        return false;
+
+    } finally {
+
+        try {
+            if (rsVisite != null) {
+                rsVisite.close();
+            }
+        } catch (Exception e) {}
+
+        try {
+            if (psVisite != null) {
+                psVisite.close();
+            }
+        } catch (Exception e) {}
+    }
+}
     public void emptTeks(){
         ChkInput.setSelected(true);
         ChkInput1.setSelected(true);

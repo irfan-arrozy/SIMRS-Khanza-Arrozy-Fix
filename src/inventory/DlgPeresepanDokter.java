@@ -1152,11 +1152,11 @@ javax.swing.JDialog dialog = optionPane.createDialog(
 // ==========================================================
 // BACKGROUND HANYA UNTUK POPUP INI
 // ==========================================================
-java.awt.Color warnaPopup = new java.awt.Color(255, 255, 102);
+//java.awt.Color warnaPopup = new java.awt.Color(255, 255, 255);
 
-dialog.getContentPane().setBackground(warnaPopup);
-optionPane.setBackground(warnaPopup);
-panel.setBackground(warnaPopup);
+//dialog.getContentPane().setBackground(warnaPopup);
+//optionPane.setBackground(warnaPopup);
+//panel.setBackground(warnaPopup);
 
 // Tampilkan popup
 dialog.setVisible(true);
@@ -1221,17 +1221,18 @@ private void cekGF(int row) {
         }
 
         // ==========================================================
-        // KOLOM
+        // KOLOM JENIS OBAT
         // ==========================================================
-        final int KOLOM_NAMA_OBAT = 4;
         final int KOLOM_JENIS_OBAT = 8;
 
         // ==========================================================
-        // KONDISI 1
-        // JENIS OBAT HARUS HIGH ALERT
+        // AMBIL JENIS OBAT
         // ==========================================================
         Object objJenisObat =
-                tbResep.getValueAt(row, KOLOM_JENIS_OBAT);
+                tbResep.getValueAt(
+                        row,
+                        KOLOM_JENIS_OBAT
+                );
 
         if (objJenisObat == null) {
             return;
@@ -1242,146 +1243,23 @@ private void cekGF(int row) {
                         .trim()
                         .toLowerCase();
 
+        // ==========================================================
+        // CEK HIGH ALERT
+        // ==========================================================
         boolean isHighAlert =
                 jenisObat.contains("high alert")
                 || jenisObat.contains("hight alert");
 
-        System.out.println(
-                "JENIS OBAT = [" +
-                jenisObat +
-                "]"
-        );
 
-        System.out.println(
-                "HIGH ALERT = " +
-                isHighAlert
-        );
 
-        // Kalau bukan High Alert, tidak perlu lanjut
-        if (!isHighAlert) {
-            return;
-        }
 
         // ==========================================================
-        // AMBIL NAMA OBAT YANG DIKLIK
+        // JIKA HIGH ALERT → WARNING
         // ==========================================================
-        Object objNama =
-                tbResep.getValueAt(row, KOLOM_NAMA_OBAT);
+        if (isHighAlert) {
 
-        if (objNama == null) {
-            return;
-        }
+            tampilkanWarningGF();
 
-        String namaObat =
-                objNama.toString().trim();
-
-        if (namaObat.isEmpty()) {
-            return;
-        }
-
-        // ==========================================================
-        // NORMALISASI NAMA OBAT YANG DIKLIK
-        // ==========================================================
-        String namaNormal =
-                normalisasiNamaObat(namaObat);
-
-        if (namaNormal.isEmpty()) {
-            return;
-        }
-
-        System.out.println(
-                "OBAT DIPILIH = [" +
-                namaObat +
-                "]"
-        );
-
-        System.out.println(
-                "NORMALISASI = [" +
-                namaNormal +
-                "]"
-        );
-
-        // ==========================================================
-        // KONDISI 2
-        // CARI NAMA OBAT MIRIP DI tbResep
-        // ==========================================================
-        for (int i = 0;
-             i < tbResep.getRowCount();
-             i++) {
-
-            // Jangan dibandingkan dengan dirinya sendiri
-            if (i == row) {
-                continue;
-            }
-
-            Object objNamaLain =
-                    tbResep.getValueAt(
-                            i,
-                            KOLOM_NAMA_OBAT
-                    );
-
-            if (objNamaLain == null) {
-                continue;
-            }
-
-            String namaLain =
-                    objNamaLain.toString().trim();
-
-            if (namaLain.isEmpty()) {
-                continue;
-            }
-
-            String namaLainNormal =
-                    normalisasiNamaObat(namaLain);
-
-            if (namaLainNormal.isEmpty()) {
-                continue;
-            }
-
-            System.out.println(
-                    "BANDINGKAN [" +
-                    namaNormal +
-                    "] <-> [" +
-                    namaLainNormal +
-                    "]"
-            );
-
-            // ======================================================
-            // NAMA SAMA SETELAH NORMALISASI
-            // ======================================================
-            if (namaNormal.equals(namaLainNormal)) {
-
-                System.out.println(
-                        ">>> NAMA SAMA / MIRIP"
-                );
-
-                tampilkanWarningGF();
-                return;
-            }
-
-            // ======================================================
-            // FUZZY MATCHING
-            // ======================================================
-            double similarity =
-                    hitungKemiripan(
-                            namaNormal,
-                            namaLainNormal
-                    );
-
-            System.out.println(
-                    ">>> SIMILARITY = " +
-                    similarity
-            );
-
-            if (similarity >= 0.60) {
-
-                System.out.println(
-                        ">>> NAMA MIRIP - WARNING"
-                );
-
-                tampilkanWarningGF();
-                return;
-            }
         }
 
     } catch (Exception e) {
@@ -1401,11 +1279,12 @@ private void tampilkanWarningGF() {
 
     lblWarningGF.setText(
         "<html>" +
-                "<font color='red'>" +
+        "<font color='red'>" +
+                 "<b>" +
         "Perhatian.<br>" +
-        "Obat ini masuk dalam kategori High Alert Medicine " +
-        "karena memiliki <b>NAMA MIRIP</b>.<br>" +
-        "Mohon dicek ulang." +
+        "Obat ini masuk dalam kategori High Alert Medicine <br>" +
+        "Mohon dicek dengan teliti !" +
+                 "</b>" +
         "</html>"
     );
 
@@ -1499,9 +1378,7 @@ private void bunyiAlarmGF() {
 
         clip.start();
 
-        System.out.println(
-            "Alarm berhasil dimainkan."
-        );
+
 
     } catch (Exception e) {
 

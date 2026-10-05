@@ -1254,8 +1254,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         TPegawai = new widget.TextBox();
         BtnSeekPegawai = new widget.Button();
         Jabatan = new widget.TextBox();
-        JLabelriwayatsoapie = new widget.Label();
-        JLabeltemplateperiksa = new widget.Label();
+        
         jLabel41 = new widget.Label();
         jLabel53 = new widget.Label();
         scrollPane7 = new widget.ScrollPane();
@@ -2148,32 +2147,32 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel7.setText("Suhu (°C)");
         jLabel7.setName("jLabel7"); 
         panelGlass12.add(jLabel7);
-        jLabel7.setBounds(0, 40, 70, 23);
+        jLabel7.setBounds(0, 30, 70, 23);
 
         jLabel4.setText("Tensi (mmHg)");
         jLabel4.setName("jLabel4"); 
         panelGlass12.add(jLabel4);
-        jLabel4.setBounds(0, 65, 90, 23);
+        jLabel4.setBounds(0, 55, 90, 23);
 
         jLabel16.setText("Berat (Kg)");
         jLabel16.setName("jLabel16"); 
         panelGlass12.add(jLabel16);
-        jLabel16.setBounds(-5, 90, 79, 23);
+        jLabel16.setBounds(-5, 80, 79, 23);
 
         jLabel18.setText("Nadi (/menit");
         jLabel18.setName("jLabel18"); 
         panelGlass12.add(jLabel18);
-        jLabel18.setBounds(2, 165, 79, 23);
+        jLabel18.setBounds(2, 155, 79, 23);
 
         jLabel25.setText("L.P.(Cm)");
         jLabel25.setName("jLabel25"); 
         panelGlass12.add(jLabel25);
-        jLabel25.setBounds(65, 115, 90, 23);
+        jLabel25.setBounds(65, 105, 90, 23);
 
         jLabel17.setText("TB (Cm)");
         jLabel17.setName("jLabel17"); 
         panelGlass12.add(jLabel17);
-        jLabel17.setBounds(-8, 115, 70, 23);
+        jLabel17.setBounds(-8, 105, 70, 23);
 
         jLabel9.setText("Objek :");
         jLabel9.setName("jLabel9"); 
@@ -2183,17 +2182,17 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel15.setText("Alergi");
         jLabel15.setName("jLabel15"); 
         panelGlass12.add(jLabel15);
-        jLabel15.setBounds(93, 190, 55, 23);
+        jLabel15.setBounds(93, 185, 55, 23);
 
         jLabel20.setText("RR (/menit)");
         jLabel20.setName("jLabel20"); 
         panelGlass12.add(jLabel20);
-        jLabel20.setBounds(-9, 140, 90, 23);
+        jLabel20.setBounds(-9, 130, 90, 23);
 
         jLabel22.setText("GCS (E,V,M)");
         jLabel22.setName("jLabel22"); 
         panelGlass12.add(jLabel22);
-        jLabel22.setBounds(13, 215, 70, 23);
+        jLabel22.setBounds(13, 205, 70, 23);
 
         scrollPane1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane1.setName("scrollPane1"); 
@@ -2247,7 +2246,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(TSuhu);
-        TSuhu.setBounds(88, 40, 50, 23);
+        TSuhu.setBounds(88, 30, 50, 23);
 
         TTensi.setHighlighter(null);
         TTensi.setName("TTensi"); 
@@ -2257,7 +2256,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(TTensi);
-        TTensi.setBounds(88, 65, 60, 23);
+        TTensi.setBounds(88, 55, 60, 23);
 
         TTinggi.setFocusTraversalPolicyProvider(true);
         TTinggi.setName("TTinggi"); 
@@ -2267,7 +2266,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(TTinggi);
-        TTinggi.setBounds(70, 115, 40, 23);
+        TTinggi.setBounds(70, 105, 40, 23);
 
         TRespirasi.setHighlighter(null);
         TRespirasi.setName("TRespirasi"); 
@@ -2277,7 +2276,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(TRespirasi);
-        TRespirasi.setBounds(88, 140, 40, 23);
+        TRespirasi.setBounds(88, 130, 40, 23);
 
         TBerat.setHighlighter(null);
         TBerat.setName("TBerat"); 
@@ -2287,7 +2286,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(TBerat);
-        TBerat.setBounds(88, 90, 42, 23);
+        TBerat.setBounds(88, 80, 42, 23);
 
         TNadi.setFocusTraversalPolicyProvider(true);
         TNadi.setName("TNadi"); 
@@ -2297,7 +2296,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(TNadi);
-        TNadi.setBounds(88, 165, 40, 23);
+        TNadi.setBounds(88, 155, 40, 23);
 
         TGCS.setFocusTraversalPolicyProvider(true);
         TGCS.setName("TGCS"); 
@@ -2307,7 +2306,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(TGCS);
-        TGCS.setBounds(88, 215, 42, 23);
+        TGCS.setBounds(88, 205, 42, 23);
 
         TAlergi.setHighlighter(null);
         TAlergi.setName("TAlergi"); 
@@ -2317,7 +2316,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(TAlergi);
-        TAlergi.setBounds(155, 190, 42, 23);
+        TAlergi.setBounds(155, 185, 42, 23);
 
         scrollPane3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane3.setName("scrollPane3"); 
@@ -2356,7 +2355,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel29.setText("Kesadaran :");
         jLabel29.setName("jLabel29"); 
         panelGlass12.add(jLabel29);
-        jLabel29.setBounds(900, 10, 70, 23);
+        jLabel29.setBounds(10, 230, 70, 23);
 
         cmbKesadaran.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Compos Mentis", "Somnolence", "Sopor", "Coma","Apatis","Delirium","Meninggal"}));
         cmbKesadaran.setName("cmbKesadaran"); 
@@ -2367,12 +2366,12 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(cmbKesadaran);
-        cmbKesadaran.setBounds(980, 10, 108, 23);
+        cmbKesadaran.setBounds(90, 230, 108, 23);
 
         jLabel37.setText("Dilakukan :");
         jLabel37.setName("jLabel37"); 
         panelGlass12.add(jLabel37);
-        jLabel37.setBounds(0, 10, 70, 23);
+        jLabel37.setBounds(0, 5, 70, 23);
 
         KdPeg.setHighlighter(null);
         KdPeg.setName("KdPeg"); 
@@ -2382,13 +2381,13 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(KdPeg);
-        KdPeg.setBounds(73, 10, 115, 23);
+        KdPeg.setBounds(73, 5, 115, 23);
 
         TPegawai.setEditable(false);
         TPegawai.setHighlighter(null);
         TPegawai.setName("TPegawai"); 
         panelGlass12.add(TPegawai);
-        TPegawai.setBounds(190, 10, 212, 23);
+        TPegawai.setBounds(190, 5, 212, 23);
 
         BtnSeekPegawai.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/190.png"))); 
         BtnSeekPegawai.setMnemonic('4');
@@ -2413,16 +2412,8 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         panelGlass12.add(jLabel41);
         jLabel41.setBounds(400, 10, 90, 23);
         
-        JLabelriwayatsoapie.setText("Cari Riwayat SOAPIE");
-        JLabelriwayatsoapie.setName("JLabelriwayatsoapie"); 
-        panelGlass12.add(JLabelriwayatsoapie);
-        JLabelriwayatsoapie.setBounds(620, 10, 110, 23);
-        
-        JLabeltemplateperiksa.setText("Template Pemeriksaan");
-        JLabeltemplateperiksa.setName("JLabeltemplateperiksa"); 
-        panelGlass12.add(JLabeltemplateperiksa);
-        JLabeltemplateperiksa.setBounds(740, 10, 140, 23);
-               
+
+                      
         jLabel53.setText("Instruksi:");
         jLabel53.setName("jLabel53"); 
         panelGlass12.add(jLabel53);
@@ -2448,7 +2439,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         jLabel54.setText("SpO2(%)");
         jLabel54.setName("jLabel54"); 
         panelGlass12.add(jLabel54);
-        jLabel54.setBounds(-2, 190, 70, 23);
+        jLabel54.setBounds(-2, 180, 70, 23);
 
         SpO2.setFocusTraversalPolicyProvider(true);
         SpO2.setName("SpO2"); 
@@ -2458,7 +2449,7 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(SpO2);
-        SpO2.setBounds(70, 190, 42, 23);
+        SpO2.setBounds(70, 180, 42, 23);
 
         jLabel56.setText("Evaluasi :");
         jLabel56.setName("jLabel56"); 
@@ -2490,19 +2481,31 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
             }
         });
         panelGlass12.add(LingkarPerut);
-        LingkarPerut.setBounds(155, 115, 40, 23);
+        LingkarPerut.setBounds(155, 105, 40, 23);
 
         Btn5Soap.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/search_page.png"))); 
+        Btn5Soap.setText("Cari Riwayat SOAPIE");
         Btn5Soap.setMnemonic('4');
         Btn5Soap.setToolTipText("ALt+4");
         Btn5Soap.setName("Btn5Soap"); 
+        
+         // WARNA BUTTON
+        Btn5Soap.setBackground(new java.awt.Color(249, 255, 71));
+        Btn5Soap.setForeground(java.awt.Color.BLACK);
+
+        // Agar warna background tampil
+        Btn5Soap.setOpaque(true);
+        Btn5Soap.setBorderPainted(false);
+
+        
+        
         Btn5Soap.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 Btn5SoapActionPerformed(evt);
             }
         });
         panelGlass12.add(Btn5Soap);
-        Btn5Soap.setBounds(700, 10, 90, 23);
+        Btn5Soap.setBounds(650, 10, 180, 23);
 
         BtnSoapS.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/downarrow2_m.png"))); 
         BtnSoapS.setMnemonic('4');
@@ -2577,16 +2580,26 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
         BtnSoapE.setBounds(755, 165, 70, 23);
         
         BtnTemplatePemeriksaan.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/63x.png"))); 
+        BtnTemplatePemeriksaan.setText("Template Pemeriksaan");
         BtnTemplatePemeriksaan.setMnemonic('4');
         BtnTemplatePemeriksaan.setToolTipText("ALt+4");
         BtnTemplatePemeriksaan.setName("BtnTemplatePemeriksaan"); 
+        
+        // WARNA BUTTON
+        BtnTemplatePemeriksaan.setBackground(new java.awt.Color(3, 252, 219));
+        BtnTemplatePemeriksaan.setForeground(java.awt.Color.BLACK);
+
+        // Agar warna background tampil
+        BtnTemplatePemeriksaan.setOpaque(true);
+        BtnTemplatePemeriksaan.setBorderPainted(false);
+               
         BtnTemplatePemeriksaan.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnTemplatePemeriksaanActionPerformed(evt);
             }
         });
         panelGlass12.add(BtnTemplatePemeriksaan);
-        BtnTemplatePemeriksaan.setBounds(880, 10, 28, 23);
+        BtnTemplatePemeriksaan.setBounds(850, 10, 200, 23);
 
         PanelInput.add(panelGlass12, java.awt.BorderLayout.CENTER);
 
@@ -5826,6 +5839,165 @@ public final class DlgRawatJalan extends javax.swing.JDialog {
 
         BtnBatalActionPerformed(evt);
 }//GEN-LAST:event_BtnHapusActionPerformed
+    
+    public void cekCatatanPoli(){ 
+    try { 
+ 
+        // ==========================================================
+        // AMBIL NO RM DARI FORM DlgRawatJalan
+        // ==========================================================
+        String noRM = TNoRM.getText().trim(); 
+ 
+        if(noRM.equals("")){ 
+            return; 
+        } 
+ 
+        // ==========================================================
+        // QUERY CATATAN POLI
+        // ==========================================================
+        String sql = 
+                "select "
+                + "catatan_poli.tanggal, "
+                + "catatan_poli.status_prb, "
+                + "catatan_poli.status_iter, "
+                + "catatan_poli.status_tb, "
+                + "catatan_poli.status_prmrj, "
+                + "catatan_poli.uraian "
+                + "from catatan_poli "
+                + "where catatan_poli.no_rkm_medis=?"; 
+ 
+        PreparedStatement ps = koneksi.prepareStatement(sql); 
+        ps.setString(1, noRM); 
+ 
+        ResultSet rs = ps.executeQuery(); 
+ 
+        // ==========================================================
+        // RESET FIELD
+        // ==========================================================
+       // CatStatusPRB.setText("-"); 
+       // CatStatusIter.setText("-"); 
+        //CatStatusTB.setText("-"); 
+        //CatStatusPRMRJ.setText("-"); 
+        //CatTglStatus.setText("-"); 
+        //CatStatus.setText("-"); 
+ 
+        String tanggal = "-"; 
+ 
+        StringBuilder warning = new StringBuilder(); 
+ 
+        // ==========================================================
+        // DATA DITEMUKAN
+        // ==========================================================
+        if(rs.next()){ 
+ 
+            String statusPRB = rs.getString("status_prb"); 
+            String statusIter = rs.getString("status_iter"); 
+            String statusTB = rs.getString("status_tb"); 
+            String statusPRMRJ = rs.getString("status_prmrj"); 
+            String uraian = rs.getString("uraian"); 
+            
+            tanggal = rs.getString("tanggal"); 
+ 
+            // ======================================================
+            // NORMALISASI
+            // ======================================================
+            if(tanggal == null || tanggal.trim().isEmpty()){
+                tanggal = "-";
+            }
+
+            if(statusPRB == null || statusPRB.trim().isEmpty()){
+                statusPRB = "-";
+            }
+
+            if(statusIter == null || statusIter.trim().isEmpty()){
+                statusIter = "-";
+            }
+
+            if(statusTB == null || statusTB.trim().isEmpty()){
+                statusTB = "-";
+            }
+
+            if(statusPRMRJ == null || statusPRMRJ.trim().isEmpty()){
+                statusPRMRJ = "-";
+            }
+
+            if(uraian == null || uraian.trim().isEmpty()){
+                uraian = "-";
+            }
+
+            // ======================================================
+            // TAMPILKAN KE FIELD
+            // ======================================================
+         //   CatStatusPRB.setText(statusPRB);
+          //  CatStatusIter.setText(statusIter);
+          //  CatStatusTB.setText(statusTB);
+          //  CatStatusPRMRJ.setText(statusPRMRJ);
+          //  CatTglStatus.setText(tanggal);
+          //  CatStatus.setText(uraian);
+
+            // ======================================================
+            // WARNING
+            // ======================================================
+            if(!statusPRB.equals("-")){
+                warning.append("Status PRB : ")
+                       .append(statusPRB)
+                       .append("\n");
+            }
+
+            if(!statusIter.equals("-")){
+                warning.append("Status ITER : ")
+                       .append(statusIter)
+                       .append("\n");
+            }
+
+            if(!statusTB.equals("-")){
+                warning.append("Status TB : ")
+                       .append(statusTB)
+                       .append("\n");
+            }
+
+            if(!statusPRMRJ.equals("-")){
+                warning.append("Status PRMRJ : ")
+                       .append(statusPRMRJ)
+                       .append("\n");
+            }
+
+            if(!uraian.equals("-")){
+                warning.append("Catatan : ")
+                       .append(uraian)
+                       .append("\n");
+            }
+        }
+
+        // ==========================================================
+        // TUTUP DATABASE
+        // ==========================================================
+        rs.close();
+        ps.close();
+
+        // ==========================================================
+        // TAMPILKAN POPUP
+        // ==========================================================
+        if(warning.length() > 0){
+
+            JOptionPane.showMessageDialog(
+                    rootPane,
+                    "PERHATIAN !!! Ada Catatan untuk Pasien ini\n\n"
+                    + "No. RM : " + noRM + "\n"
+                    + "Tanggal Catatan Dibuat: " + tanggal + "\n\n"
+                    + warning.toString(),
+                    "WARNING",
+                    JOptionPane.WARNING_MESSAGE
+            );
+        }
+
+    } catch(Exception e){
+
+        System.out.println(
+                "ERROR CEK CATATAN POLI : " + e
+        );
+    }
+}
 
     private void BtnHapusKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnHapusKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
@@ -11101,8 +11273,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.Label jLabel39;
     private widget.Label jLabel4;
     private widget.Label jLabel40;
-    private widget.Label JLabelriwayatsoapie;
-    private widget.Label JLabeltemplateperiksa;
+    
     private widget.Label jLabel41;
     private widget.Label jLabel42;
     private widget.Label jLabel43;

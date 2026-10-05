@@ -2100,7 +2100,7 @@ String waContent =
         "2. Melakukan pendaftaran melalui aplikasi M-JKN.\n" +
         "3. Apabila ada kendala dalam pendaftaran online, diharap pada saat ke Rumah Sakit membawa HP Android dengan nomor aktif dan terisi pulsa.\n" +
         "4. Proses download serta pendaftaran online akan dibantu oleh petugas pendaftaran di Loket 3.\n" +
-        "5. Proses download serta pendaftaran online akan dibantu oleh petugas pendaftaran di Loket 3.\n\n" +
+        "5. Diharapkan untuk datang sesuai jam buka praktik dokter.\n\n" +
 
         "_(Apabila Anda ingin menunda kontrol, segera hubungi nomor ini pada jam kerja 08:00-14:00 WIB. Selambat-lambatnya H-1 sebelum tanggal kontrol.)_\n\n" +
 
