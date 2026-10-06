@@ -1417,6 +1417,9 @@ public final class RMUjiFungsiKFR extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Gagal menghapus..!!");
         }
     }
+        public JTable getTable(){
+        return tbObat;
+    }
     
     private void runBackground(Runnable task) {
         if (ceksukses) return;

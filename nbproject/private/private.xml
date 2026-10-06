@@ -22,13 +22,15 @@
         <group>
             <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/src/bridging/BPJSSuratKontrol.java</file>
             <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/src/simrskhanza/DlgKamarInap.java</file>
+            <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/src/simrskhanza/DlgInfoPasienRanap.java</file>
             <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/src/simrskhanza/frmUtama.java</file>
             <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/src/surat/SuratKontrol.java</file>
-            <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/nbproject/build-impl.xml</file>
             <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/src/simrskhanza/DlgRawatJalan.java</file>
+            <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/nbproject/build-impl.xml</file>
             <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/src/simrskhanza/DlgReg.java</file>
             <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/src/simrskhanza/DlgKasirRalan.java</file>
             <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/src/simrskhanza/DlgRawatInap.java</file>
+            <file>file:/F:/Khanza%20Costum/SIMRS-Khanza-Arrozy/SIMRS-Khanza-Arrozy-Fix/src/keuangan/DlgBilingRanap.java</file>
         </group>
     </open-files>
 </project-private>
