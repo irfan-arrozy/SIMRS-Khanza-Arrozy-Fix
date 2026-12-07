@@ -29,7 +29,7 @@ public class koneksiDB {
     private static final AtomicBoolean initialized=new AtomicBoolean(false);
     private static final Object LOCK=new Object();
     private static volatile long lastCheck =0;
-    private static final long CHECK_INTERVAL =30000;
+    private static final long CHECK_INTERVAL =40000;
     
     private koneksiDB(){}
     
@@ -58,6 +58,14 @@ public class koneksiDB {
                             reconnect();
                         }
                     }
+                }
+            }
+            
+            if (connection == null || connection.isClosed()) {
+                synchronized (LOCK) {
+                    if (connection == null || connection.isClosed()) {
+                        reconnect();
+        }
                 }
             }
         }
@@ -1785,6 +1793,46 @@ public class koneksiDB {
             var=prop.getProperty("URLDOKUMENSERTISIGN");
         }catch(Exception e){
             var=""; 
+        }
+        return var;
+    }
+    
+    public static String TAMPILTARIFOPERASI(){
+        try (FileInputStream fis = new FileInputStream("setting/database.xml")) {
+            prop.loadFromXML(fis);
+            var=prop.getProperty("TAMPILTARIFOPERASI");
+        }catch(Exception e){
+            var="no"; 
+}
+        return var;
+    }
+    
+    public static String URLAPPLINKSATUSEHAT() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = prop.getProperty("URLAPPLINKSATUSEHAT");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String IDORGBPJSSATUSEHAT() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = prop.getProperty("IDORGBPJSSATUSEHAT");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String KODEAKUNPENGELUARANHARIAN() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database.xml"));
+            var = prop.getProperty("KODEAKUNPENGELUARANHARIAN");
+        } catch (Exception e) {
+            var = "";
         }
         return var;
     }

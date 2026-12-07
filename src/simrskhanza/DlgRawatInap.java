@@ -12883,15 +12883,11 @@ private boolean sudahPeriksaHariIni(String noRawat) {
 }*/
 private void cekBtnVisite() {
 
-    System.out.println("======================================");
-    System.out.println("       CEK STATUS BTN VISITE");
-    System.out.println("======================================");
+
 
     String noRawat = TNoRw.getText().trim();
 
-    System.out.println("Login       : " + akses.getkode());
-    System.out.println("No Rawat    : " + noRawat);
-    System.out.println("Hak Tindakan: " + akses.gettindakan_ranap());
+
 
     if (akses.getkode().equals("Admin Utama")) {
 
@@ -12901,9 +12897,7 @@ private void cekBtnVisite() {
             akses.gettindakan_ranap()
         );
 
-        System.out.println(
-            "BtnVisite   : " + BtnVisite.isEnabled()
-        );
+
 
         return;
     }

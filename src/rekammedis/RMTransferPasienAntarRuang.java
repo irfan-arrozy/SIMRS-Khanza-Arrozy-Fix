@@ -168,7 +168,7 @@ public final class RMTransferPasienAntarRuang extends javax.swing.JDialog {
         DiagnosaSekunder.setDocument(new batasInput((int)100).getKata(DiagnosaSekunder));
         KeteranganIndikasiPindahRuang.setDocument(new batasInput((int)50).getKata(KeteranganIndikasiPindahRuang));
         ProsedurDilakukan.setDocument(new batasInput((int)800).getKata(ProsedurDilakukan));
-        ObatYangDiberikan.setDocument(new batasInput((int)800).getKata(ObatYangDiberikan));
+        ObatYangDiberikan.setDocument(new batasInput((int)1200).getKata(ObatYangDiberikan));
         KeteranganPeralatan.setDocument(new batasInput((int)50).getKata(KeteranganPeralatan));
         PemeriksaanPenunjang.setDocument(new batasInput((int)500).getKata(PemeriksaanPenunjang));
         NamaMenyetujui.setDocument(new batasInput((int)50).getKata(NamaMenyetujui));

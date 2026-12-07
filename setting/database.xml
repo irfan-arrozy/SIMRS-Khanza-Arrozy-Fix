@@ -105,10 +105,15 @@
     <entry key="IDCORONA">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="PASSCORONA">l4nh5eVYrLAER/I2A4b3Tw==</entry>
     <entry key="CLIENTIDSATUSEHAT">N4W4blJOuDpypRmh8eG2ve7TJPbzTd7I3OXQkRlTH2vU/4QztJVlbrKAyPEJlyTX6vg4q+Vq5DMY7G431vl84g==</entry>
-    <entry key="SECRETKEYSATUSEHAT">/eFI49pCurTLT1GKY47OI+wvaMz1LoJdsmMXVErzXne0Z8SU97ygN5OWz22e9iMZp/ymKR3UuDZhhVyXbHx6xKKoVDFypDgr27J4CJL9HXU=</entry>
+    
+
+<entry key="SECRETKEYSATUSEHAT">/eFI49pCurTLT1GKY47OI+wvaMz1LoJdsmMXVErzXne0Z8SU97ygN5OWz22e9iMZp/ymKR3UuDZhhVyXbHx6xKKoVDFypDgr27J4CJL9HXU=</entry>
     <entry key="URLAUTHSATUSEHAT">https://api-satusehat.kemkes.go.id/oauth2/v1</entry> 
     <entry key="URLFHIRSATUSEHAT">https://api-satusehat.kemkes.go.id/fhir-r4/v1</entry>
     <entry key="IDSATUSEHAT">FI6m2UxRgTjHTZBH4ozanQ==</entry>
+    <entry key="URLAPPLINKSATUSEHAT">https://applink-stg.dto.kemkes.go.id/ssm/tte</entry>
+    <entry key="IDORGBPJSSATUSEHAT">100071505</entry>
+
     <entry key="KELURAHANSATUSEHAT">3574051002</entry>
     <entry key="KECAMATANSATUSEHAT">357405</entry>
     <entry key="KABUPATENSATUSEHAT">3574</entry>

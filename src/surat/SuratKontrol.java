@@ -22,6 +22,8 @@ import javax.swing.JTable;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+import javax.swing.JCheckBox;
+import java.awt.FlowLayout;
 
 import kepegawaian.DlgCariDokter;
 import kepegawaian.DlgCariDokter2;
@@ -2307,11 +2309,14 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
         // TIDAK ADA WARNING
         // ==========================================================
 
-        if (!adaCatatanPoli &&
-                !adaKunjunganKurang7Hari) {
 
-            return true;
-        }
+if ((!adaCatatanPoli &&
+        !adaKunjunganKurang7Hari)
+        || (adaKunjungan && selisihHari >= 8)) {
+
+    return true;
+}
+
 
 
         // ==========================================================
@@ -2784,7 +2789,7 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             },
 
             {
-                "Catatan Tambahan ",
+                "Catatan Terakhir ",
                 isiCatatanRegistrasiTerakhir
             },
             
@@ -3013,35 +3018,286 @@ tabelRiwayat.getColumnModel()
 // PANEL CATATAN REGISTRASI
 // ==========================================================
 
-JButton btnTambahCatatan = new JButton("Edit Catatan");
+
+JButton btnTambahCatatan =
+        new JButton("Tambahkan Catatan");
+
+// Default: tombol tidak aktif
+btnTambahCatatan.setEnabled(false);
 
 btnTambahCatatan.setFont(
         new Font("Tahoma", Font.BOLD, 11)
 );
 
-JLabel lblStatusCatatan = new JLabel(
-        "Status Catatan: Tidak Berubah"
+// Checkbox ACC Casemix
+JCheckBox chkAccCasemix =
+        new JCheckBox("Sudah ACC Casemix");
+
+// Dropdown alasan Casemix
+String[] pilihanCasemix = {
+    "Pilih alasan kunjungan...",
+    "Kontrol Pertama Setelah Post Ranap",
+    "Pasien Umum",
+    "Pro Operasi Elektif",
+    "Tindakan Emergency",
+    "Konsul Internal",
+    "Rujuk Internal",
+    "Lain-lain"
+};
+
+javax.swing.JComboBox<String> cmbAlasanCasemix =
+        new javax.swing.JComboBox<>(pilihanCasemix);
+
+cmbAlasanCasemix.setFont(
+        new Font("Tahoma", Font.PLAIN, 11)
 );
+
+cmbAlasanCasemix.setEnabled(false);
+
+// Default checkbox tidak dicentang
+chkAccCasemix.setSelected(false);
+chkAccCasemix.setBackground(Color.WHITE);
+
+chkAccCasemix.setFont(
+        new Font("Tahoma", Font.BOLD, 11)
+);
+
+chkAccCasemix.setBackground(Color.WHITE);
+chkAccCasemix.setSelected(false);
+
+// Tombol aktif hanya jika checkbox dicentang
+chkAccCasemix.addItemListener(
+        new java.awt.event.ItemListener() {
+    @Override
+    public void itemStateChanged(
+            java.awt.event.ItemEvent e) {
+
+        btnTambahCatatan.setEnabled(
+                chkAccCasemix.isSelected()
+        );
+    }
+});
+
+// Status catatan
+JLabel lblStatusCatatan =
+        new JLabel("Status Catatan: Belum Diubah");
 
 lblStatusCatatan.setFont(
         new Font("Tahoma", Font.BOLD, 11)
 );
 
-JPanel panelAksiCatatan = new JPanel(
-        new BorderLayout(10, 0)
-);
+// Panel checkbox di bagian atas
 
-panelAksiCatatan.setBackground(Color.WHITE);
+JPanel panelCheckboxCasemix =
+        new JPanel(
+                new FlowLayout(
+                        FlowLayout.LEFT, 8, 2
+                )
+        );
 
-panelAksiCatatan.add(
+panelCheckboxCasemix.setBackground(Color.WHITE);
+
+panelCheckboxCasemix.add(chkAccCasemix);
+panelCheckboxCasemix.add(cmbAlasanCasemix);
+
+// Checkbox mengaktifkan dropdown dan tombol
+
+panelCheckboxCasemix.add(chkAccCasemix);
+panelCheckboxCasemix.add(cmbAlasanCasemix);
+final JButton[] tombolYes = new JButton[1];
+final JButton[] tombolNo = new JButton[1];
+
+// Pencarian tombol pada dialog
+//cariTombol.accept(dialog);
+// Listener tunggal untuk checkbox dan dropdown
+java.awt.event.ActionListener updateStatusTombol =
+        new java.awt.event.ActionListener() {
+
+    @Override
+    public void actionPerformed(java.awt.event.ActionEvent e) {
+
+        boolean acc = chkAccCasemix.isSelected();
+
+        Object pilihan = cmbAlasanCasemix.getSelectedItem();
+
+        String alasan = pilihan == null
+                ? ""
+                : pilihan.toString();
+
+        boolean pilihanValid =
+                acc
+                && cmbAlasanCasemix.getSelectedIndex() > 0;
+
+        boolean lainLain =
+                "Lain-lain".equals(alasan);
+
+        // Dropdown hanya aktif jika checkbox dicentang
+        cmbAlasanCasemix.setEnabled(acc);
+
+        // Tambahkan Catatan hanya untuk pilihan Lain-lain
+        btnTambahCatatan.setEnabled(
+                pilihanValid && lainLain
+        );
+
+        // Pilihan selain Lain-lain dapat langsung melanjutkan
+
+// Simpan pilihan dropdown ke tabel catatan_registrasi
+// hanya ketika dropdown yang berubah.
+// Simpan pilihan dropdown hanya saat dropdown berubah
+if (e.getSource() == cmbAlasanCasemix
+        && pilihanValid) {
+
+    if (lainLain) {
+
+        btnTambahCatatan.setEnabled(true);
+        catatanRegistrasiSudahDisimpan = false;
+
+    } else {
+
+        // Jangan simpan ulang jika alasan sama sudah tersimpan
+        if (!catatanRegistrasiSudahDisimpan
+                || !alasan.equals(isiCatatanRegistrasi)) {
+
+            if (simpanCatatanRegistrasi(alasan)) {
+                isiCatatanRegistrasi = alasan;
+                catatanRegistrasiSudahDisimpan = true;
+            } else {
+                catatanRegistrasiSudahDisimpan = false;
+            }
+        }
+    }
+}
+
+// YES/NO hanya aktif jika pilihan valid dan sudah tersimpan.
+// Untuk Lain-lain, harus menunggu catatan berhasil disimpan.
+boolean bolehLanjut =
+        pilihanValid
+        && catatanRegistrasiSudahDisimpan;
+
+if (lainLain) {
+    bolehLanjut = false;
+}
+
+if (tombolYes[0] != null) {
+    tombolYes[0].setEnabled(bolehLanjut);
+}
+
+if (tombolNo[0] != null) {
+    tombolNo[0].setEnabled(bolehLanjut);
+}
+
+    }
+};
+
+chkAccCasemix.addActionListener(updateStatusTombol);
+cmbAlasanCasemix.addActionListener(updateStatusTombol);
+
+// Kondisi awal
+chkAccCasemix.setSelected(false);
+cmbAlasanCasemix.setEnabled(false);
+btnTambahCatatan.setEnabled(false);
+
+if (tombolYes[0] != null) {
+    tombolYes[0].setEnabled(false);
+}
+
+if (tombolNo[0] != null) {
+    tombolNo[0].setEnabled(false);
+}
+
+
+// Pilihan dropdown menentukan tombol aktif atau tidak
+
+
+/*java.awt.event.ActionListener updateStatusTombol =
+        new java.awt.event.ActionListener() {
+    @Override
+    public void actionPerformed(java.awt.event.ActionEvent e) {
+
+        boolean acc = chkAccCasemix.isSelected();
+
+        String alasan = String.valueOf(
+                cmbAlasanCasemix.getSelectedItem()
+        );
+
+        boolean pilihanValid =
+                acc
+                && cmbAlasanCasemix.getSelectedIndex() > 0;
+
+        boolean lainLain =
+                "Lain-lain".equals(alasan);
+
+        // Dropdown aktif jika checkbox dicentang
+        cmbAlasanCasemix.setEnabled(acc);
+
+        // Tombol catatan hanya aktif untuk Lain-lain
+        btnTambahCatatan.setEnabled(
+                pilihanValid && lainLain
+        );
+
+        // YES dan NO langsung aktif untuk pilihan selain Lain-lain
+        boolean bolehLanjut =
+                pilihanValid && !lainLain;
+
+        if (tombolYes[0] != null) {
+            tombolYes[0].setEnabled(bolehLanjut);
+        }
+
+        if (tombolNo[0] != null) {
+            tombolNo[0].setEnabled(bolehLanjut);
+        }
+    }
+};*/
+
+chkAccCasemix.addActionListener(updateStatusTombol);
+cmbAlasanCasemix.addActionListener(updateStatusTombol);
+
+// Kondisi awal
+chkAccCasemix.setSelected(false);
+cmbAlasanCasemix.setEnabled(false);
+btnTambahCatatan.setEnabled(false);
+
+if (tombolYes[0] != null) {
+    tombolYes[0].setEnabled(false);
+}
+
+if (tombolNo[0] != null) {
+    tombolNo[0].setEnabled(false);
+}
+
+
+// Panel tombol dan status
+JPanel panelTombolCatatan =
+        new JPanel(new BorderLayout(10, 0));
+
+panelTombolCatatan.setBackground(Color.WHITE);
+
+panelTombolCatatan.add(
         btnTambahCatatan,
         BorderLayout.WEST
 );
 
-panelAksiCatatan.add(
+panelTombolCatatan.add(
         lblStatusCatatan,
         BorderLayout.CENTER
 );
+
+// Panel keseluruhan
+JPanel panelAksiCatatan =
+        new JPanel(new BorderLayout(0, 4));
+
+panelAksiCatatan.setBackground(Color.WHITE);
+
+panelAksiCatatan.add(
+        panelCheckboxCasemix,
+        BorderLayout.NORTH
+);
+
+panelAksiCatatan.add(
+        panelTombolCatatan,
+        BorderLayout.CENTER
+);
+
 
         // ==========================================================
         // PANEL TENGAH
@@ -3161,11 +3417,11 @@ panelAksiCatatan.add(
         // CARI BUTTON YES / NO
         // ==========================================================
 
-        final JButton[] tombolYes =
-                new JButton[1];
+      //  final JButton[] tombolYes =
+      //          new JButton[1];
 
-        final JButton[] tombolNo =
-                new JButton[1];
+      //  final JButton[] tombolNo =
+      //          new JButton[1];
 
 
         java.util.function.Consumer<java.awt.Container> cariTombol =
@@ -3259,98 +3515,115 @@ panelAksiCatatan.add(
                         }
 
 
-                        // ==========================================
-                        // UPDATE STATUS
-                        // ==========================================
 
-                        lblStatusCatatan.setText(
-                                "Status Catatan: Catatan sudah diubah"
-                        );
+    // ==========================================
+    // UPDATE STATUS
+    // ==========================================
 
+    lblStatusCatatan.setText(
+            "Status Catatan: Catatan sudah diubah"
+    );
 
-                        btnTambahCatatan.setText(
-                                "Catatan Sudah Diubah"
-                        );
+    // Pertahankan nama tombol
+    btnTambahCatatan.setText(
+            "Tambahkan Catatan"
+    );
 
-                        btnTambahCatatan.setEnabled(
-                                false
-                        );
+    // Nonaktifkan kembali setelah catatan berhasil disimpan
+    btnTambahCatatan.setEnabled(false);
 
+    // ==========================================
+    // UPDATE TABEL BERDASARKAN NAMA INFORMASI
+    // ==========================================
 
-                        // ==========================================
-                        // UPDATE TABEL KANAN
-                        // ==========================================
+    java.util.Map<String, Integer> indeksBaris =
+            new java.util.HashMap<String, Integer>();
 
-                        int barisCatatan =
-                                tabelRiwayat.getRowCount() - 1;
+    for (int i = 0;
+            i < tabelRiwayat.getRowCount();
+            i++) {
 
+        String namaInformasi =
+                String.valueOf(
+                        tabelRiwayat.getValueAt(i, 0)
+                );
 
-                        // Tanggal
-                        tabelRiwayat.setValueAt(
-                                Valid.SetTgl(
-                                        TanggalPeriksa.getSelectedItem() + ""
-                                ),
-                                tabelRiwayat.getRowCount() - 4,
-                                1
-                        );
+        indeksBaris.put(namaInformasi, i);
+    }
 
+    // Catatan tambahan
+    Integer barisCatatan =
+            indeksBaris.get("Catatan Tambahan ");
 
-                        // Jam
-                        tabelRiwayat.setValueAt(
-                                new java.text.SimpleDateFormat(
-                                        "HH:mm:ss"
-                                ).format(
-                                        new java.util.Date()
-                                ),
-                                tabelRiwayat.getRowCount() - 3,
-                                1
-                        );
+    if (barisCatatan != null) {
+        tabelRiwayat.setValueAt(
+                isiCatatanRegistrasi,
+                barisCatatan,
+                1
+        );
+    }
 
+    // Tanggal catatan dibuat
+    Integer barisTanggal =
+            indeksBaris.get("Tgl. Catatan Dibuat");
 
-                        // Petugas
-                        tabelRiwayat.setValueAt(
-                                akses.getkode(),
-                                tabelRiwayat.getRowCount() - 2,
-                                1
-                        );
+    if (barisTanggal != null) {
+        tabelRiwayat.setValueAt(
+            new java.text.SimpleDateFormat("yyyy-MM-dd")
+                    .format(new java.util.Date()
+                ),
+                barisTanggal,
+                1
+        );
+    }
 
+    // Jam catatan
+    Integer barisJam =
+            indeksBaris.get("Jam Catatan");
 
-                        // Catatan
-                        tabelRiwayat.setValueAt(
-                                isiCatatanRegistrasi,
-                                barisCatatan,
-                                1
-                        );
+    if (barisJam != null) {
+        tabelRiwayat.setValueAt(
+                new java.text.SimpleDateFormat(
+                        "HH:mm:ss"
+                ).format(new java.util.Date()),
+                barisJam,
+                1
+        );
+    }
 
+    // Petugas
+    Integer barisPetugas =
+            indeksBaris.get("Petugas");
 
-                        tabelRiwayat.repaint();
+    if (barisPetugas != null) {
+        tabelRiwayat.setValueAt(
+                akses.getkode(),
+                barisPetugas,
+                1
+        );
+    }
 
+    tabelRiwayat.repaint();
+    tabelRiwayat.revalidate();
 
-                        // ==========================================
-                        // AKTIFKAN YES / NO
-                        // ==========================================
+    // ==========================================
+    // AKTIFKAN YES / NO
+    // ==========================================
 
-                        if (tombolYes[0] != null) {
+    if (tombolYes[0] != null) {
+        tombolYes[0].setEnabled(true);
+    }
 
-                            tombolYes[0].setEnabled(
-                                    true
-                            );
-                        }
+    if (tombolNo[0] != null) {
+        tombolNo[0].setEnabled(true);
+    }
 
-
-                        if (tombolNo[0] != null) {
-
-                            tombolNo[0].setEnabled(
-                                    true
-                            );
-                        }
-
-
-                        dialog.revalidate();
-                        dialog.repaint();
+    dialog.revalidate();
+    dialog.repaint();
                     }
                 }
         );
+
 
 
         // ==========================================================

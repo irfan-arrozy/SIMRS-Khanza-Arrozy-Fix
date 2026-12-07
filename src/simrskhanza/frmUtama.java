@@ -215,6 +215,9 @@ import java.awt.Window;
 import java.awt.event.KeyEvent;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.AWTEvent;
+import java.awt.event.AWTEventListener;
+import java.awt.Toolkit;
 import java.io.FileInputStream;
 import java.sql.Blob;
 import java.sql.Connection;
@@ -683,6 +686,10 @@ import dapur.DapurSirkulasiBarang2;
 import dapur.DapurStokKeluarBarangPerTanggal;
 import dapur.DapurSuratPemesanan;
 import dapur.DapurVerifikasiPenerimaan;
+import fungsi.cacheigd;
+import fungsi.cacherawatinap;
+import fungsi.cacherawatjalan;
+import fungsi.cacheregistrasi;
 import grafikanalisa.GrafikKeslingLimbahB3CairBulan;
 import grafikanalisa.GrafikKeslingLimbahB3CairPertanggal;
 import inventaris.InventarisSirkulasiCSSD;
@@ -2166,7 +2173,7 @@ badgeRalan.setVisible(false);
 
         tanggal.setEditable(false);
         tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "10/09/2026" }));
+        tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "30/11/2026" }));
         tanggal.setDisplayFormat("dd/MM/yyyy");
         tanggal.setName("tanggal"); // NOI18N
         tanggal.setOpaque(false);
@@ -7267,8 +7274,8 @@ badgeRalan.setVisible(false);
         });
         internalFrame1.add(BtnMenu);
 
-        BtnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/dashboard.png"))); // NOI18N
-        BtnDashboard.setText(" App");
+        BtnDashboard.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/arion.png"))); // NOI18N
+        BtnDashboard.setText("ARION");
         BtnDashboard.setToolTipText("");
         BtnDashboard.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         BtnDashboard.setIconTextGap(2);
@@ -7403,13 +7410,13 @@ badgeRalan.setVisible(false);
         internalFrame1.add(BtnToolJualObat);
 
         BtnWebapps.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/selfie-25.png"))); // NOI18N
-        BtnWebapps.setText("Edukasi & Persetujuan");
+        BtnWebapps.setText("Surat Persetujuan & Edukasi");
         BtnWebapps.setToolTipText("");
         BtnWebapps.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         BtnWebapps.setIconTextGap(2);
         BtnWebapps.setMargin(new java.awt.Insets(0, 0, 0, 0));
         BtnWebapps.setName("BtnWebapps"); // NOI18N
-        BtnWebapps.setPreferredSize(new java.awt.Dimension(150, 38));
+        BtnWebapps.setPreferredSize(new java.awt.Dimension(170, 38));
         BtnWebapps.setVerticalTextPosition(javax.swing.SwingConstants.CENTER);
         BtnWebapps.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -7542,7 +7549,7 @@ badgeRalan.setVisible(false);
         jLabel7.setForeground(new java.awt.Color(50, 50, 50));
         jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/breakfast24.png"))); // NOI18N
-        jLabel7.setText(" Developed by Khanza.Soft Media & Modified by ARIT, Updated 15/09/2026");
+        jLabel7.setText(" Developed by Khanza.Soft Media & Modified by ARIT, Updated 04/12/2026");
         jLabel7.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
         jLabel7.setIconTextGap(3);
         jLabel7.setName("jLabel7"); // NOI18N
@@ -8401,15 +8408,20 @@ badgeRalan.setVisible(false);
         jMenu8.setForeground(new java.awt.Color(255, 255, 255));
         jMenu8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/support.png"))); // NOI18N
         jMenu8.setMnemonic('G');
-        jMenu8.setText("E-Ticket");
+        jMenu8.setText("Lapor MRMIK");
         jMenu8.setToolTipText("Alt+G");
         jMenu8.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         jMenu8.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jMenu8.setName("jMenu8"); // NOI18N
-        jMenu8.setPreferredSize(new java.awt.Dimension(80, 26));
+        jMenu8.setPreferredSize(new java.awt.Dimension(100, 26));
         jMenu8.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jMenu8MouseClicked(evt);
+            }
+        });
+        jMenu8.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenu8ActionPerformed(evt);
             }
         });
         MenuBar.add(jMenu8);
@@ -15299,7 +15311,7 @@ private void tampilkanNamaUser() {
     private void BtnDashboardActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnDashboardActionPerformed
           try {
         java.awt.Desktop.getDesktop().browse(
-            new java.net.URI("https://app-rsudarrozy.probolinggokota.go.id/")
+            new java.net.URI("http://10.0.0.41/")
         );
     } catch (Exception e) {
         javax.swing.JOptionPane.showMessageDialog(null,
@@ -15310,7 +15322,7 @@ private void tampilkanNamaUser() {
     private void jMenu8MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jMenu8MouseClicked
                  try {
         java.awt.Desktop.getDesktop().browse(
-            new java.net.URI("http://10.0.0.45/login")
+            new java.net.URI("http://10.0.0.39/index")
         );
     } catch (Exception e) {
         javax.swing.JOptionPane.showMessageDialog(null,
@@ -15322,7 +15334,7 @@ private void tampilkanNamaUser() {
     private void BtnWebappsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnWebappsActionPerformed
                  try {
         java.awt.Desktop.getDesktop().browse(
-            new java.net.URI("https://simrsudarrozy.com/webapps/")
+            new java.net.URI("http://10.0.0.42:8081/")
         );
     } catch (Exception e) {
         javax.swing.JOptionPane.showMessageDialog(null,
@@ -15334,6 +15346,10 @@ private void tampilkanNamaUser() {
     private void BtnWebappsKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnWebappsKeyPressed
         // TODO add your handling code here:
     }//GEN-LAST:event_BtnWebappsKeyPressed
+
+    private void jMenu8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenu8ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jMenu8ActionPerformed
 
     private void btnKategoriPerpustakaanActionPerformed(java.awt.event.ActionEvent evt) {
         isTutup();

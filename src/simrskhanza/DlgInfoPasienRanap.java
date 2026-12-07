@@ -61,7 +61,7 @@ private DlgInfoPasienRanap infoPasienRanap;
     private JLabel lblPenjamin;
     private JLabel lblTanggalMasuk;
     private JLabel lblLamaDirawat;
-    private JLabel lblStatusPasien;
+  //  private JLabel lblStatusPasien;
 
     // ============================================================
     // LABEL DPJP & KLINIS
@@ -70,10 +70,10 @@ private DlgInfoPasienRanap infoPasienRanap;
     private JLabel lblDPJPUtama;
     private JLabel lblDPJPKedua;
     private JLabel lblDiagnosaUtama;
-    private JLabel lblAlergi;
-    private JLabel lblResumePasien;
-    private JLabel lblRencanaOperasi;
-    private JLabel lblRencanaRujuk;
+   // private JLabel lblAlergi;
+    //private JLabel lblResumePasien;
+//    private JLabel lblRencanaOperasi;
+   // private JLabel lblRencanaRujuk;
 
     // ============================================================
     // LABEL PENGINGAT
@@ -94,7 +94,7 @@ private javax.swing.JPanel panelKonsultasiMedik;
     // BILLING
     // ============================================================
 
-    private JLabel lblTotalBilling;
+  //  private JLabel lblTotalBilling;
     
 
     // ============================================================
@@ -203,7 +203,7 @@ private javax.swing.JPanel panelKonsultasiMedik;
         lblPenjamin = new JLabel("-");
         lblTanggalMasuk = new JLabel("-");
         lblLamaDirawat = new JLabel("-");
-        lblStatusPasien = new JLabel("-");
+      //  lblStatusPasien = new JLabel("-");
 
         int rowIdentitas = 0;
         tambahBaris(gridIdentitas, rowIdentitas++, "No. RM", lblNoRM);
@@ -215,7 +215,7 @@ private javax.swing.JPanel panelKonsultasiMedik;
         tambahBaris(gridIdentitas, rowIdentitas++, "Penjamin", lblPenjamin);
         tambahBaris(gridIdentitas, rowIdentitas++, "Tanggal Masuk", lblTanggalMasuk);
         tambahBaris(gridIdentitas, rowIdentitas++, "Lama Dirawat", lblLamaDirawat);
-        tambahBaris(gridIdentitas, rowIdentitas++, "Status Pasien", lblStatusPasien);
+       // tambahBaris(gridIdentitas, rowIdentitas++, "Status Pasien", lblStatusPasien);
 
         pnlIdentitas.add(gridIdentitas, BorderLayout.NORTH);
         pnlIdentitas.setAlignmentX(LEFT_ALIGNMENT);
@@ -230,19 +230,19 @@ private javax.swing.JPanel panelKonsultasiMedik;
         lblDPJPUtama = new JLabel("-");
         lblDPJPKedua = new JLabel("-");
         lblDiagnosaUtama = new JLabel("-");
-        lblAlergi = new JLabel("-");
-        lblResumePasien = new JLabel("-");
-        lblRencanaOperasi = new JLabel("-");
-        lblRencanaRujuk = new JLabel("-");
+      //  lblAlergi = new JLabel("-");
+       // lblResumePasien = new JLabel("-");
+       // lblRencanaOperasi = new JLabel("-");
+       // lblRencanaRujuk = new JLabel("-");
 
         int rowKlinis = 0;
         tambahBaris(gridKlinis, rowKlinis++, "DPJP Utama", lblDPJPUtama);
         tambahBaris(gridKlinis, rowKlinis++, "DPJP ke-2", lblDPJPKedua);
         tambahBaris(gridKlinis, rowKlinis++, "Diagnosa Utama", lblDiagnosaUtama);
-        tambahBaris(gridKlinis, rowKlinis++, "Alergi", lblAlergi);
-        tambahBaris(gridKlinis, rowKlinis++, "Resume Pasien", lblResumePasien);
-        tambahBaris(gridKlinis, rowKlinis++, "Rencana Operasi", lblRencanaOperasi);
-        tambahBaris(gridKlinis, rowKlinis++, "Rencana Rujuk", lblRencanaRujuk);
+      //  tambahBaris(gridKlinis, rowKlinis++, "Alergi", lblAlergi);
+       // tambahBaris(gridKlinis, rowKlinis++, "Resume Pasien", lblResumePasien);
+       // tambahBaris(gridKlinis, rowKlinis++, "Rencana Operasi", lblRencanaOperasi);
+       // tambahBaris(gridKlinis, rowKlinis++, "Rencana Rujuk", lblRencanaRujuk);
 
         pnlKlinis.add(gridKlinis, BorderLayout.NORTH);
         pnlKlinis.setAlignmentX(LEFT_ALIGNMENT);
@@ -282,18 +282,18 @@ private javax.swing.JPanel panelKonsultasiMedik;
         // ========================================================
         // BILLING
         // ========================================================
-        JPanel pnlBilling = buatPanelBagian("BILLING RAWAT INAP SEMENTARA");
-        JPanel gridBilling = new JPanel(new GridBagLayout());
+       // JPanel pnlBilling = buatPanelBagian("BILLING RAWAT INAP SEMENTARA");
+        //JPanel gridBilling = new JPanel(new GridBagLayout());
 
-        lblTotalBilling = new JLabel("Rp 0");
-        lblTotalBilling.setFont(new Font("Arial", Font.BOLD, 16));
+      //  lblTotalBilling = new JLabel("Rp 0");
+      //  lblTotalBilling.setFont(new Font("Arial", Font.BOLD, 16));
 
-        int rowBilling = 0;
-        tambahBaris(gridBilling, rowBilling++, "Total Billing s/d Hari Ini", lblTotalBilling);
+       // int rowBilling = 0;
+       // tambahBaris(gridBilling, rowBilling++, "Total Billing s/d Hari Ini", lblTotalBilling);
 
-        pnlBilling.add(gridBilling, BorderLayout.NORTH);
-        pnlBilling.setAlignmentX(LEFT_ALIGNMENT);
-        panelIsi.add(pnlBilling);
+       // pnlBilling.add(gridBilling, BorderLayout.NORTH);
+       // pnlBilling.setAlignmentX(LEFT_ALIGNMENT);
+        //panelIsi.add(pnlBilling);
 
         // --------------------------------------------------------
         // SCROLL
@@ -487,16 +487,16 @@ private javax.swing.JPanel panelKonsultasiMedik;
         tampilIdentitas();
         tampilDPJP();
         tampilKlinis();
-        tampilAlergi();
+        //tampilAlergi();
         tampilKonsultasi();
         tampilKonsultasiPPA();
         tampilAsesmen();
         tampilSOAPIE();
         cekSOAPIEDPJP();
         tampilVisite();
-        tampilBilling();
-        tampilResume();
-        tampilRencana();
+        //tampilBilling();
+        //tampilResume();
+        //tampilRencana();
     }
 
     // ============================================================
@@ -696,23 +696,23 @@ private void tampilIdentitas() {
 
             if ("-".equals(sttsPulang)) {
 
-                lblStatusPasien.setText(
-                    "DIRAWAT"
-                );
+            //    lblStatusPasien.setText(
+             //       "DIRAWAT"
+             //   );
+//
+              //  lblStatusPasien.setForeground(
+              //      WARNA_ADA
+              //  );
 
-                lblStatusPasien.setForeground(
-                    WARNA_ADA
-                );
+           // } else {
 
-            } else {
+           //     lblStatusPasien.setText(
+                    //"SUDAH PULANG"
+             //   );
 
-                lblStatusPasien.setText(
-                    "SUDAH PULANG"
-                );
-
-                lblStatusPasien.setForeground(
-                    WARNA_TIDAK_ADA
-                );
+             //   lblStatusPasien.setForeground(
+                //    WARNA_TIDAK_ADA
+               // );
             }
 
             // ---------------------------------------------
@@ -726,7 +726,7 @@ private void tampilIdentitas() {
         } else {
 
             lblKamar.setText("-");
-            lblStatusPasien.setText("-");
+           // lblStatusPasien.setText("-");
             lblLamaDirawat.setText("-");
         }
 
@@ -1085,7 +1085,7 @@ private void tampilDPJP() {
 
     //lblAlergi.setText("-");
 }
-    private void tampilAlergi() {
+  /*  private void tampilAlergi() {
     try {
         String alergi = Sequel.cariIsi(
             "select pasien.alergi " +
@@ -1105,7 +1105,7 @@ private void tampilDPJP() {
         lblAlergi.setText("Gagal membaca alergi");
         System.out.println("Notif alergi : " + e);
     }
-}
+}*/
 
     // ============================================================
     // KONSULTASI
@@ -1462,19 +1462,16 @@ private void tampilKonsultasi() {
     try {
         String login = akses.getkode();
 
-        System.out.println("======================================");
-        System.out.println("CEK KONSULTASI MEDIK DOKTER LOGIN");
-        System.out.println("Login          : " + login);
-        System.out.println("No Rawat       : " + noRawat);
+  
 
         // Bukan login dokter
         if (login == null || login.trim().equals("")
                 || login.equals("Admin Utama")) {
 
-            System.out.println("Login bukan dokter");
+          
 
             lblKonsultasiMedik.setText(
-                "<html><b>INFO</b> - Login bukan dokter</html>"
+                "<html><b>Tidak Ada Konsul</html>"
             );
 
             return;
@@ -2080,41 +2077,41 @@ private void tampilVisite() {
     // BILLING
     // ============================================================
 
-    private void tampilBilling() {
+    /*private void tampilBilling() {
 
         /*
          * Billing akan kita ambil dari mekanisme
          * billing rawat inap yang sudah digunakan
          * oleh DlgRawatInap/Khanza.
-         */
+        
 
         lblTotalBilling.setText(
                 "Rp 0"
         );
-    }
+    }*/
 
     // ============================================================
     // RESUME
     // ============================================================
 
-    private void tampilResume() {
+   // private void tampilResume() {
 
         /*
          * Akan dicek apakah resume pasien sudah ada.
          */
 
-        lblResumePasien.setText("-");
-    }
+     //   lblResumePasien.setText("-");
+    //}
 
     // ============================================================
     // RENCANA OPERASI / RUJUK
     // ============================================================
 
-    private void tampilRencana() {
+   // private void tampilRencana() {
 
-        lblRencanaOperasi.setText("-");
-        lblRencanaRujuk.setText("-");
-    }
+   //     lblRencanaOperasi.setText("-");
+  //      lblRencanaRujuk.setText("-");
+   // }
 
     // ============================================================
     // STATUS HELPER
@@ -2176,15 +2173,15 @@ private void tampilVisite() {
         lblPenjamin.setText("-");
         lblTanggalMasuk.setText("-");
         lblLamaDirawat.setText("-");
-        lblStatusPasien.setText("-");
+       // lblStatusPasien.setText("-");
 
         lblDPJPUtama.setText("-");
         lblDPJPKedua.setText("-");
         lblDiagnosaUtama.setText("-");
-        lblAlergi.setText("-");
-        lblResumePasien.setText("-");
-        lblRencanaOperasi.setText("-");
-        lblRencanaRujuk.setText("-");
+       // lblAlergi.setText("-");
+        //lblResumePasien.setText("-");
+      //  lblRencanaOperasi.setText("-");
+       // lblRencanaRujuk.setText("-");
 
         lblKonsultasiMedik.setText("-");
         lblKonsultasiPPA.setText("-");
@@ -2193,9 +2190,9 @@ private void tampilVisite() {
         lblSOAPIEDPJP.setText("-");
         lblVisite.setText("-");
 
-        lblTotalBilling.setText(
-                "Rp 0"
-        );
+       // lblTotalBilling.setText(
+        //        "Rp 0"
+       // );
     }
 
     // ============================================================

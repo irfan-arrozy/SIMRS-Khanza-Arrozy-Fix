@@ -95,6 +95,14 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private volatile boolean ceksukses = false;
     private boolean popupAntibiotikSedangTampil = false;
+ 
+    // Antibiotik yang dipilih Tidak Diresepkan
+private final java.util.Set<String> antibiotikTidakDiresepkan =
+        new java.util.HashSet<>();
+
+// Antibiotik yang sudah dievaluasi dan Tetap Diresepkan
+private final java.util.Set<String> antibiotikTetapDiresepkan =
+        new java.util.HashSet<>();
     /** Creates new form DlgPenyakit
      * @param parent
      * @param modal */
@@ -695,7 +703,7 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
         jLabel8.setBounds(0, 42, 72, 23);
 
         DTPBeri.setForeground(new java.awt.Color(50, 70, 50));
-        DTPBeri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "19-08-2026" }));
+        DTPBeri.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "31-08-2026" }));
         DTPBeri.setDisplayFormat("dd-MM-yyyy");
         DTPBeri.setName("DTPBeri"); // NOI18N
         DTPBeri.setOpaque(false);
@@ -1047,136 +1055,777 @@ public final class DlgPeresepanDokter extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnAllKeyPressed
 
     private void tbResepMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbResepMouseClicked
-        if(tbResep.getRowCount()!=0){
-            try {
-                getCekStok();
-                int row = tbResep.getSelectedRow(); // 🔴 WAJIB ADA
 
-    if (row != -1) {
-        cekGF(row);
-        cekResepAntibiotik(row); // 🔴 kirim row ke method
-    }
-                
-            } catch (java.lang.NullPointerException e) {
+
+
+    if (tbResep.getRowCount() != 0) {
+        try {
+
+            getCekStok();
+
+            int row = tbResep.getSelectedRow();
+
+            if (row != -1) {
+
+                cekGF(row);
+
+                // Ambil kode barang dari kolom 3
+                String kodeBrng =
+                        tbResep.getValueAt(row, 3).toString().trim();
+
+                // ======================================
+                // CEK TIDAK DIRESEPKAN
+                // ======================================
+
+                if (antibiotikTidakDiresepkan.contains(kodeBrng)) {
+
+                    JOptionPane.showMessageDialog(
+                            null,
+                            "Antibiotik ini telah dipilih Tidak Diresepkan.\n"
+                            + "Silakan pilih obat lain.",
+                            "Peringatan",
+                            JOptionPane.WARNING_MESSAGE
+                    );
+
+                    return;
+                }
+
+                // ======================================
+                // CEK SUDAH TETAP DIRESEPKAN
+                // ======================================
+
+                if (antibiotikTetapDiresepkan.contains(kodeBrng)) {
+                    return;
+                }
+
+                // Periksa status antibiotik
+                cekResepAntibiotik(row);
             }
+
+        } catch (java.lang.NullPointerException e) {
         }
+    }
+
+
 }//GEN-LAST:event_tbResepMouseClicked
 
-    private void tampilkanPopupAntibiotik(String noRawat) {
+
+private void tampilkanPopupAntibiotik(String noRawat, String kodeBrngAktif) {
+
     java.sql.PreparedStatement ps = null;
     java.sql.ResultSet rs = null;
 
     try {
+
         String sql =
-   "SELECT dpo.tgl_perawatan, dpo.jam, db.nama_brng, dpo.jml, " +
-    "IFNULL(kb.nama, '-') AS kategori " +
-    "FROM detail_pemberian_obat dpo " +
-    "INNER JOIN databarang db ON dpo.kode_brng = db.kode_brng " +
-    "LEFT JOIN kategori_barang kb ON db.kode_kategori = kb.kode " +
-    "WHERE dpo.no_rawat=? " +
-    "AND db.nama_brng LIKE '%*AM%' " +
-    "ORDER BY dpo.tgl_perawatan DESC, dpo.jam DESC";
-        
-        
+                "SELECT dpo.tgl_perawatan, dpo.jam, db.nama_brng, "
+                + "dpo.jml, dpo.kode_brng, "
+                + "IFNULL(dokter.nm_dokter, '-') AS nm_dokter, "
+                + "IFNULL(kb.nama, '-') AS kategori "
+                + "FROM detail_pemberian_obat dpo "
+                + "INNER JOIN databarang db ON dpo.kode_brng=db.kode_brng "
+                + "LEFT JOIN resep_obat ro ON ro.no_rawat=dpo.no_rawat "
+                + "AND ro.tgl_perawatan=dpo.tgl_perawatan "
+                + "AND ro.jam=dpo.jam "
+                + "LEFT JOIN dokter ON ro.kd_dokter=dokter.kd_dokter "
+                + "LEFT JOIN kategori_barang kb "
+                + "ON db.kode_kategori=kb.kode "
+                + "WHERE dpo.no_rawat=? "
+                + "AND db.nama_brng LIKE '%*AM%' "
+                + "ORDER BY dpo.tgl_perawatan DESC, dpo.jam DESC";
 
         ps = koneksi.prepareStatement(sql);
         ps.setString(1, noRawat);
         rs = ps.executeQuery();
 
-        // 🔴 Table model
-        String[] kolom = {"Tanggal", "Jam", "Nama Obat", "Kategori", "Jumlah"};
+        // ==========================================
+        // TABLE MODEL
+        // ==========================================
+
+        String[] kolom = {
+            "Tanggal",
+            "Jam",
+            "Nama Obat",
+            "Dokter Peresep",
+            "Kategori",
+            "Jumlah",
+            "Kode Obat"
+        };
+
         javax.swing.table.DefaultTableModel model =
-            new javax.swing.table.DefaultTableModel(null, kolom) {
-                @Override
-                public boolean isCellEditable(int row, int column) {
-                    return false; // read only
-                }
-            };
+                new javax.swing.table.DefaultTableModel(
+                        null, kolom) {
+
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
 
         boolean adaData = false;
 
         while (rs.next()) {
+
             adaData = true;
-            
-                String kategori = rs.getString("kategori");
-    if (kategori == null) kategori = "-";
+
             model.addRow(new Object[]{
                 rs.getString("tgl_perawatan"),
                 rs.getString("jam"),
                 rs.getString("nama_brng"),
+                rs.getString("nm_dokter"),
                 rs.getString("kategori"),
-                rs.getString("jml")
+                rs.getString("jml"),
+                rs.getString("kode_brng")
             });
         }
 
-        // ❌ kalau tidak ada → tidak usah tampil
-        if (!adaData) return;
+        if (!adaData) {
+            return;
+        }
 
-        // 🔴 JTable
-        javax.swing.JTable table = new javax.swing.JTable(model);
+        // ==========================================
+        // TUTUP RESULTSET DAN STATEMENT
+        // ==========================================
+
+        rs.close();
+        ps.close();
+
+        // ==========================================
+        // TABEL RIWAYAT ANTIBIOTIK
+        // ==========================================
+
+        javax.swing.JTable table =
+                new javax.swing.JTable(model);
+
         table.setRowHeight(22);
-        table.getColumnModel().getColumn(0).setPreferredWidth(70);  // tanggal
-table.getColumnModel().getColumn(1).setPreferredWidth(50);  // jam
-table.getColumnModel().getColumn(2).setPreferredWidth(180); // nama obat
-table.getColumnModel().getColumn(3).setPreferredWidth(150); // kategori
-table.getColumnModel().getColumn(4).setPreferredWidth(40);  // jumlah
-        
 
-        javax.swing.JScrollPane scroll = new javax.swing.JScrollPane(table);
-        scroll.setPreferredSize(new java.awt.Dimension(550, 220));
+        table.getColumnModel().getColumn(0).setPreferredWidth(70);
+        table.getColumnModel().getColumn(1).setPreferredWidth(50);
+        table.getColumnModel().getColumn(2).setPreferredWidth(180);
+        table.getColumnModel().getColumn(3).setPreferredWidth(150);
+        table.getColumnModel().getColumn(4).setPreferredWidth(130);
+        table.getColumnModel().getColumn(5).setPreferredWidth(40);
 
-        // 🔴 Panel
-        javax.swing.JPanel panel = new javax.swing.JPanel(new java.awt.BorderLayout(5,5));
-        panel.add(new javax.swing.JLabel("Riwayat Pemberian Antibiotik Pasien"), java.awt.BorderLayout.NORTH);
+        // Kolom kode obat hanya untuk proses internal
+        table.removeColumn(
+                table.getColumnModel().getColumn(6));
+
+        // ==========================================
+        // PANEL UTAMA
+        // ==========================================
+
+        javax.swing.JPanel panel =
+                new javax.swing.JPanel(
+                        new java.awt.BorderLayout(5, 8));
+
+        panel.add(
+                new javax.swing.JLabel(
+                        "Riwayat Pemberian Antibiotik Pasien"),
+                java.awt.BorderLayout.NORTH);
+
+        javax.swing.JScrollPane scroll =
+                new javax.swing.JScrollPane(table);
+
+        scroll.setPreferredSize(
+                new java.awt.Dimension(550, 220));
+
         panel.add(scroll, java.awt.BorderLayout.CENTER);
-        
-        
 
-        // 🔥 Popup hanya OK
-// ==========================================================
-// POPUP KHUSUS RIWAYAT ANTIBIOTIK
-// ==========================================================
+        // ==========================================
+        // INSTRUKSI
+        // ==========================================
 
-javax.swing.JOptionPane optionPane = new javax.swing.JOptionPane(
-    panel,
-    javax.swing.JOptionPane.INFORMATION_MESSAGE,
-    javax.swing.JOptionPane.DEFAULT_OPTION
-);
+        javax.swing.JLabel lblInstruksi =
+                new javax.swing.JLabel(
+                        "*Klik pada nama antibiotik untuk melihat detail pemberian antibiotik");
 
-// Buat dialog dari JOptionPane ini
-javax.swing.JDialog dialog = optionPane.createDialog(
-    null,
-    "Informasi Antibiotik"
-);
+        lblInstruksi.setForeground(
+                new java.awt.Color(0, 102, 153));
 
-// ==========================================================
-// BACKGROUND HANYA UNTUK POPUP INI
-// ==========================================================
-//java.awt.Color warnaPopup = new java.awt.Color(255, 255, 255);
+        lblInstruksi.setFont(
+                lblInstruksi.getFont().deriveFont(
+                        java.awt.Font.BOLD, 12f));
 
-//dialog.getContentPane().setBackground(warnaPopup);
-//optionPane.setBackground(warnaPopup);
-//panel.setBackground(warnaPopup);
+        lblInstruksi.setBorder(
+                javax.swing.BorderFactory.createEmptyBorder(
+                        12, 18, 12, 18));
 
-// Tampilkan popup
-dialog.setVisible(true);
+        // ==========================================
+        // PANEL ALASAN EVALUASI
+        // AWALNYA TERSEMBUNYI
+        // ==========================================
+
+        javax.swing.JPanel panelAlasan =
+                new javax.swing.JPanel(
+                        new java.awt.GridBagLayout());
+
+        java.awt.GridBagConstraints gbc =
+                new java.awt.GridBagConstraints();
+
+        gbc.insets = new java.awt.Insets(4, 4, 4, 4);
+        gbc.anchor = java.awt.GridBagConstraints.WEST;
+        gbc.fill = java.awt.GridBagConstraints.HORIZONTAL;
+
+        javax.swing.JLabel lblPanduan =
+                new javax.swing.JLabel(
+                        "<html>Pilih alasan evaluasi untuk tetap meresepkan antibiotik.</html>");
+
+        lblPanduan.setForeground(java.awt.Color.RED);
+
+        lblPanduan.setFont(
+                lblPanduan.getFont().deriveFont(
+                        java.awt.Font.BOLD, 11f));
+
+        javax.swing.JComboBox<String> cmbAlasan =
+                new javax.swing.JComboBox<>(new String[]{
+                    "-- Pilih Alasan Evaluasi --",
+                    "Diperlukan Antibiotik Kombinasi",
+                    "Antibiotik Empiris Sama/Lanjut",
+                    "Perbedaan Dosis",
+                    "Perbedaan Rute/Interval",
+                    "Lain-lain"
+                });
+
+        javax.swing.JLabel lblKeterangan =
+                new javax.swing.JLabel("Keterangan:");
+
+        javax.swing.JTextField txtKeterangan =
+                new javax.swing.JTextField(25);
+
+        javax.swing.JLabel lblInstruksiKeterangan =
+                new javax.swing.JLabel(
+                        "Isi keterangan terlebih dahulu sebelum menyimpan evaluasi.");
+
+        lblInstruksiKeterangan.setForeground(
+                java.awt.Color.RED);
+
+        // Awalnya keterangan tersembunyi
+        lblKeterangan.setVisible(false);
+        txtKeterangan.setVisible(false);
+        lblInstruksiKeterangan.setVisible(false);
+
+        // Baris 0: Panduan
+        gbc.gridx = 0;
+        gbc.gridy = 0;
+        gbc.gridwidth = 2;
+        gbc.weightx = 1;
+
+        panelAlasan.add(lblPanduan, gbc);
+
+        // Baris 1: Alasan evaluasi
+        gbc.gridx = 0;
+        gbc.gridy = 1;
+        gbc.gridwidth = 1;
+        gbc.weightx = 0;
+
+        panelAlasan.add(
+                new javax.swing.JLabel("Alasan Evaluasi:"),
+                gbc);
+
+        gbc.gridx = 1;
+        gbc.weightx = 1;
+
+        panelAlasan.add(cmbAlasan, gbc);
+
+        // Baris 2: Keterangan
+        gbc.gridx = 0;
+        gbc.gridy = 2;
+        gbc.weightx = 0;
+
+        panelAlasan.add(lblKeterangan, gbc);
+
+        gbc.gridx = 1;
+        gbc.weightx = 1;
+
+        panelAlasan.add(txtKeterangan, gbc);
+
+        // Baris 3: Instruksi keterangan
+        gbc.gridx = 1;
+        gbc.gridy = 3;
+
+        panelAlasan.add(
+                lblInstruksiKeterangan, gbc);
+
+        // Panel gabungan
+        javax.swing.JPanel panelBawah =
+                new javax.swing.JPanel(
+                        new java.awt.BorderLayout(5, 5));
+
+        panelBawah.add(
+                lblInstruksi,
+                java.awt.BorderLayout.NORTH);
+
+        panelBawah.add(
+                panelAlasan,
+                java.awt.BorderLayout.CENTER);
+
+        panel.add(
+                panelBawah,
+                java.awt.BorderLayout.SOUTH);
+
+        // Alasan belum ditampilkan
+        panelAlasan.setVisible(false);
+
+        // ==========================================
+        // PILIHAN TOMBOL
+        // ==========================================
+
+        javax.swing.JButton btnTetap =
+                new javax.swing.JButton("Tetap Diresepkan");
+
+        javax.swing.JButton btnTidak =
+                new javax.swing.JButton("Tidak Diresepkan");
+
+        javax.swing.JPanel panelTombol =
+                new javax.swing.JPanel(
+                        new java.awt.FlowLayout(
+                                java.awt.FlowLayout.CENTER));
+
+        panelTombol.add(btnTetap);
+        panelTombol.add(btnTidak);
+
+        // ==========================================
+        // DIALOG
+        // ==========================================
+
+        javax.swing.JDialog dialog =
+                new javax.swing.JDialog(
+                        (java.awt.Frame) null,
+                        "Informasi Antibiotik",
+                        true);
+
+        dialog.setDefaultCloseOperation(
+                javax.swing.JDialog.DO_NOTHING_ON_CLOSE);
+
+        dialog.setLayout(new java.awt.BorderLayout(5, 5));
+
+        dialog.add(panel, java.awt.BorderLayout.CENTER);
+        dialog.add(panelTombol, java.awt.BorderLayout.SOUTH);
+
+        // ==========================================
+        // KODE ANTIBIOTIK YANG DIPILIH
+        // ==========================================
+
+// Antibiotik yang sedang diperiksa (aktif)
+final String kodeAktif = kodeBrngAktif;
+
+String namaAktif = "";
+
+try (java.sql.PreparedStatement psNama =
+        koneksi.prepareStatement(
+                "SELECT nama_brng FROM databarang WHERE kode_brng=?")) {
+
+    psNama.setString(1, kodeAktif);
+
+    try (java.sql.ResultSet rsNama = psNama.executeQuery()) {
+        if (rsNama.next()) {
+            namaAktif = rsNama.getString("nama_brng");
+        }
+    }
+}
+
+final String namaAntibiotikAktif = namaAktif;
+
+        // ==========================================
+        // KLIK BARIS RIWAYAT
+        // ==========================================
+
+// ==========================================
+// KLIK BARIS RIWAYAT ANTIBIOTIK
+// HANYA UNTUK MELIHAT REKAP DURASI
+// ==========================================
+
+table.addMouseListener(
+        new java.awt.event.MouseAdapter() {
+
+    @Override
+    public void mouseClicked(
+            java.awt.event.MouseEvent evt) {
+
+        if (evt.getClickCount() == 1
+                && table.getSelectedRow() >= 0) {
+
+            int selected =
+                    table.convertRowIndexToModel(
+                            table.getSelectedRow());
+
+            String kodeRekap =
+                    String.valueOf(
+                            model.getValueAt(selected, 6));
+
+            // Hanya menampilkan informasi rekap
+            tampilkanRekapDurasiAntibiotik(
+                    noRawat,
+                    kodeRekap);
+        }
+    }
+});
+
+        // ==========================================
+        // COMBO BOX ALASAN
+        // ==========================================
+
+        cmbAlasan.addActionListener(e -> {
+
+            boolean lainLain =
+                    "Lain-lain".equals(
+                            cmbAlasan.getSelectedItem());
+
+            lblKeterangan.setVisible(lainLain);
+            txtKeterangan.setVisible(lainLain);
+            lblInstruksiKeterangan.setVisible(lainLain);
+
+            if (!lainLain) {
+                txtKeterangan.setText("");
+            }
+
+            panelAlasan.revalidate();
+            panelAlasan.repaint();
+
+            dialog.pack();
+            dialog.setLocationRelativeTo(null);
+        });
+
+        // ==========================================
+        // TOMBOL TETAP DIRESEPKAN
+        // ==========================================
+
+// ==========================================
+// TOMBOL TETAP DIRESEPKAN
+// ==========================================
+
+btnTetap.addActionListener(e -> {
+
+    // Langsung tampilkan pilihan evaluasi
+    if (!panelAlasan.isVisible()) {
+
+        panelAlasan.setVisible(true);
+
+        dialog.pack();
+        dialog.setLocationRelativeTo(null);
+
+        return;
+    }
+
+    // ======================================
+    // VALIDASI ALASAN EVALUASI
+    // ======================================
+
+    String alasan =
+            (String) cmbAlasan.getSelectedItem();
+
+    if (alasan == null
+            || "-- Pilih Alasan Evaluasi --".equals(alasan)) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+                dialog,
+                "Silakan pilih alasan evaluasi antibiotik.",
+                "Peringatan",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+
+        return;
+    }
+
+    String keterangan =
+            txtKeterangan.getText().trim();
+
+    if ("Lain-lain".equals(alasan)
+            && keterangan.isEmpty()) {
+
+        javax.swing.JOptionPane.showMessageDialog(
+                dialog,
+                "Isi keterangan terlebih dahulu sebelum menyimpan evaluasi.",
+                "Keterangan Wajib Diisi",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+
+        txtKeterangan.requestFocus();
+
+        return;
+    }
+
+    if (!"Lain-lain".equals(alasan)) {
+        keterangan = null;
+    }
+
+    // ======================================
+    // SIMPAN EVALUASI ANTIBIOTIK AKTIF
+    // ======================================
+
+    String sqlSimpan =
+            "INSERT INTO evaluasi_antibiotik "
+            + "(no_rawat, kode_brng, nama_brng, alasan, keterangan) "
+            + "VALUES (?, ?, ?, ?, ?)";
+
+    try (java.sql.PreparedStatement psSimpan =
+            koneksi.prepareStatement(sqlSimpan)) {
+
+        psSimpan.setString(1, noRawat);
+        psSimpan.setString(2, kodeAktif);
+        psSimpan.setString(3, namaAntibiotikAktif);
+        psSimpan.setString(4, alasan);
+
+        if (keterangan == null) {
+            psSimpan.setNull(
+                    5, java.sql.Types.VARCHAR);
+        } else {
+            psSimpan.setString(5, keterangan);
+        }
+
+psSimpan.executeUpdate();
+
+// Tandai antibiotik sudah dievaluasi dan tetap diresepkan
+antibiotikTetapDiresepkan.add(kodeAktif);
+
+// Pastikan tidak tercatat sebagai tidak diresepkan
+antibiotikTidakDiresepkan.remove(kodeAktif);
+
+javax.swing.JOptionPane.showMessageDialog(
+        dialog,
+        "Evaluasi antibiotik berhasil disimpan.",
+        "Informasi",
+        javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+dialog.dispose();
+
+    } catch (Exception ex) {
+
+        ex.printStackTrace();
+
+        javax.swing.JOptionPane.showMessageDialog(
+                dialog,
+                "Gagal menyimpan evaluasi antibiotik:\n"
+                + ex.getMessage(),
+                "Kesalahan",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+});
+
+        // ==========================================
+        // TOMBOL TIDAK DIRESEPKAN
+        // ==========================================
+
+// ==========================================
+// TOMBOL TIDAK DIRESEPKAN
+// LANGSUNG TUTUP WARNING
+// ==========================================
+
+btnTidak.addActionListener(e -> {
+    antibiotikTidakDiresepkan.add(kodeAktif);
+
+
+
+    dialog.dispose();
+    // Tandai antibiotik aktif sebagai tidak diresepkan
+  //  antibiotikTidakDiresepkan.add(kodeAktif);
+
+    // Langsung tutup popup
+   // dialog.dispose();
+});
+
+        // ==========================================
+        // TOMBOL CLOSE (X)
+        // ==========================================
+
+        dialog.addWindowListener(
+                new java.awt.event.WindowAdapter() {
+
+            @Override
+            public void windowClosing(
+                    java.awt.event.WindowEvent evt) {
+
+                javax.swing.JOptionPane.showMessageDialog(
+                        dialog,
+                        "Anda belum menentukan pilihan peresepan Antibiotik.",
+                        "Peringatan",
+                        javax.swing.JOptionPane.WARNING_MESSAGE);
+
+                // Dialog tetap terbuka
+                dialog.setVisible(true);
+            }
+        });
+
+        dialog.pack();
+        dialog.setLocationRelativeTo(null);
+        dialog.setVisible(true);
 
     } catch (Exception e) {
+
         e.printStackTrace();
+
+        javax.swing.JOptionPane.showMessageDialog(
+                null,
+                "Gagal menampilkan informasi antibiotik:\n"
+                + e.getMessage(),
+                "Kesalahan",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+
     } finally {
+
         try {
-            if (rs != null) rs.close();
-            if (ps != null) ps.close();
+            if (rs != null) {
+                rs.close();
+            }
+
+            if (ps != null) {
+                ps.close();
+            }
+
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 }
-    
 
-    
+
+
+
+private void tampilkanRekapDurasiAntibiotik(String noRawat, String kodeBrng) {
+
+    String sql = "SELECT db.nama_brng, " +
+            "DATEDIFF(MAX(dpo.tgl_perawatan), MIN(dpo.tgl_perawatan)) + 1 AS durasi, " +
+            "SUM(dpo.total - dpo.embalase - dpo.tuslah) AS total_harga " +
+            "FROM detail_pemberian_obat dpo " +
+            "INNER JOIN databarang db ON dpo.kode_brng=db.kode_brng " +
+            "WHERE dpo.no_rawat=? AND dpo.kode_brng=? " +
+            "GROUP BY dpo.kode_brng, db.nama_brng";
+
+    try (java.sql.PreparedStatement ps = koneksi.prepareStatement(sql)) {
+
+        ps.setString(1, noRawat);
+        ps.setString(2, kodeBrng);
+
+        try (java.sql.ResultSet rs = ps.executeQuery()) {
+
+            javax.swing.table.DefaultTableModel model =
+                    new javax.swing.table.DefaultTableModel(
+                            new Object[]{
+                                "No",
+                                "Nama Antibiotik",
+                                "Durasi Penggunaan (hari)",
+                                "Total Harga"
+                            }, 0) {
+
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return false;
+                }
+            };
+
+            if (rs.next()) {
+
+                java.text.DecimalFormatSymbols symbols =
+                        new java.text.DecimalFormatSymbols(
+                                new java.util.Locale("id", "ID"));
+
+                java.text.DecimalFormat formatRupiah =
+                        new java.text.DecimalFormat("#,##0.00", symbols);
+
+                String totalHarga =
+                        "Rp " + formatRupiah.format(
+                                rs.getDouble("total_harga"));
+
+                model.addRow(new Object[]{
+                    1,
+                    rs.getString("nama_brng"),
+                    rs.getInt("durasi"),
+                    totalHarga
+                });
+
+            } else {
+
+                javax.swing.JOptionPane.showMessageDialog(
+                        null,
+                        "Data rekap durasi antibiotik tidak ditemukan.",
+                        "Informasi",
+                        javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+                return;
+            }
+
+            // Tabel rekap durasi
+            javax.swing.JTable rekap = new javax.swing.JTable(model);
+            rekap.setAutoResizeMode(
+                    javax.swing.JTable.AUTO_RESIZE_OFF);
+
+            java.awt.FontMetrics metrics =
+                    rekap.getFontMetrics(rekap.getFont());
+
+            int totalLebarKolom = 0;
+
+            for (int kolom = 0;
+                    kolom < rekap.getColumnCount(); kolom++) {
+
+                int lebar = metrics.stringWidth(
+                        rekap.getColumnName(kolom)) + 24;
+
+                for (int baris = 0;
+                        baris < rekap.getRowCount(); baris++) {
+
+                    Object nilai = rekap.getValueAt(baris, kolom);
+
+                    if (nilai != null) {
+                        lebar = Math.max(
+                                lebar,
+                                metrics.stringWidth(
+                                        nilai.toString()) + 24);
+                    }
+                }
+
+                rekap.getColumnModel()
+                        .getColumn(kolom)
+                        .setPreferredWidth(lebar);
+
+                totalLebarKolom += lebar;
+            }
+
+            rekap.setRowHeight(25);
+
+            javax.swing.JPanel panelRekap =
+                    new javax.swing.JPanel(
+                            new java.awt.BorderLayout(5, 5));
+
+            panelRekap.add(
+                    new javax.swing.JLabel(
+                            "REKAP DURASI PEMAKAIAN ANTIBIOTIK"),
+                    java.awt.BorderLayout.NORTH);
+
+            panelRekap.add(
+                    new javax.swing.JScrollPane(rekap),
+                    java.awt.BorderLayout.CENTER);
+
+            panelRekap.setPreferredSize(
+                    new java.awt.Dimension(
+                            totalLebarKolom + 25, 110));
+
+            // Warning hanya informasi durasi
+            javax.swing.JOptionPane.showMessageDialog(
+                    null,
+                    panelRekap,
+                    "Warning Durasi Antibiotik",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE
+            );
+        }
+
+    } catch (Exception e) {
+
+        e.printStackTrace();
+
+        javax.swing.JOptionPane.showMessageDialog(
+                null,
+                "Gagal menampilkan rekap durasi antibiotik: "
+                        + e.getMessage(),
+                "Kesalahan",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+}
+
+   
+
+
 private void cekResepAntibiotik(int row) {
+
     try {
+
         if (row < 0) return;
         if (TNoRw.getText().trim().isEmpty()) return;
 
@@ -1184,25 +1833,45 @@ private void cekResepAntibiotik(int row) {
         if (nmObj == null) return;
 
         String namaObat = nmObj.toString();
-        // 🔴 CEK SUDAH PERNAH MUNCUL ATAU BELUM
-if (popupAntibiotikSedangTampil) return;
 
-if (!namaObat.toUpperCase().contains("*AM")) return;
+        // Hanya memproses antibiotik
+        if (!namaObat.toUpperCase().contains("*AM")) return;
 
-// 🔒 kunci supaya tidak dobel
-popupAntibiotikSedangTampil = true;
+        // Ambil kode barang
+String kodeBrng = tbResep.getValueAt(row, 3).toString().trim();
 
-// 🔴 TAMPILKAN POPUP RIWAYAT
-tampilkanPopupAntibiotik(TNoRw.getText());
+        // Sudah dipilih Tidak Diresepkan
+        if (antibiotikTidakDiresepkan.contains(kodeBrng)) {
+            return;
+        }
 
-    
+        // Sudah dievaluasi Tetap Diresepkan
+        if (antibiotikTetapDiresepkan.contains(kodeBrng)) {
+            return;
+        }
 
+        // Cegah popup muncul berulang
+        if (popupAntibiotikSedangTampil) return;
 
+        popupAntibiotikSedangTampil = true;
+
+        try {
+
+            tampilkanPopupAntibiotik(
+                    TNoRw.getText().trim(),
+                    kodeBrng
+            );
+
+        } finally {
+            popupAntibiotikSedangTampil = false;
+        }
 
     } catch (Exception e) {
         e.printStackTrace();
     }
 }
+
+
 
 private void cekGF(int row) {
     try {
@@ -1276,7 +1945,6 @@ private void cekGF(int row) {
     }
 }
 private void tampilkanWarningGF() {
-
     lblWarningGF.setText(
         "<html>" +
         "<font color='red'>" +

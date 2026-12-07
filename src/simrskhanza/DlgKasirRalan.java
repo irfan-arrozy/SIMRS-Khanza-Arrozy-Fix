@@ -269,6 +269,7 @@ import surat.SuratTidakHamil;
 import fungsi.TTS;
 import fungsi.AntrianTTS;
 
+
 /**
  *
  * @author dosen
@@ -340,7 +341,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
             }else if(i==8){
                 column.setPreferredWidth(60);
             }else if(i==9){
-                column.setPreferredWidth(100);
+                column.setPreferredWidth(150);
             }else if(i==10){
                 column.setPreferredWidth(75);
             }else if(i==11){
@@ -374,7 +375,18 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         } catch (Exception e) {
             tbKasirRalan.setDefaultRenderer(Object.class, new WarnaTable());
         }
+        // Badge status SEP pada kolom Jenis Bayar
+tbKasirRalan.getColumnModel()
+    .getColumn(9)
+    .setCellRenderer(
+        new RendererJenisBayar(
+            koneksi,
+            new WarnaTableKasirRalan(),
+                11,
+    "2"
+)
         
+    );
         tabModekasir2=new DefaultTableModel(null,new String[]{
             "Kode Dokter","Dokter Rujukan","Nomer RM","Pasien",
             "Poliklinik Rujukan","Penanggung Jawab","Alamat P.J.","Hubungan P.J.",
@@ -861,6 +873,7 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         TCari = new widget.TextBox();
         BtnCari = new widget.Button();
         BtnPanggil = new widget.Button();
+        BtnPanggilDokter = new widget.Button();
         BtnInfo = new widget.Button();
         BtnAll = new widget.Button();
         jLabel10 = new widget.Label();
@@ -6568,10 +6581,10 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         
         BtnPanggil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/speaker24.png"))); // NOI18N
         BtnPanggil.setMnemonic('6');
-        BtnPanggil.setText("Panggil");
-        BtnPanggil.setToolTipText("Panggil");
+        BtnPanggil.setText("Panggil Anamnesa");
+        BtnPanggil.setToolTipText("Panggil Anamnesa");
         BtnPanggil.setName("BtnPanggil"); // NOI18N
-        BtnPanggil.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnPanggil.setPreferredSize(new java.awt.Dimension(200, 30));
         BtnPanggil.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 BtnPanggilActionPerformed(evt);
@@ -6581,6 +6594,21 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
         panelGlass9.add(BtnPanggil);
         //BtnPrint2.setBounds(10, 50, 100, 30);
 
+        BtnPanggilDokter.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/doctor-16.png"))); // NOI18N
+        BtnPanggilDokter.setMnemonic('6');
+        BtnPanggilDokter.setText("Panggil Periksa Dokter (Task-ID 4)");
+        BtnPanggilDokter.setToolTipText("Panggil Periksa Dokter (Task-ID 4)");
+        BtnPanggilDokter.setName("BtnPanggilDokter"); // NOI18N
+        BtnPanggilDokter.setPreferredSize(new java.awt.Dimension(250, 30));
+        BtnPanggilDokter.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPanggilDokterActionPerformed(evt);
+            }
+        });
+ 
+        panelGlass9.add(BtnPanggilDokter);
+        //BtnPrint2.setBounds(10, 50, 100, 30);
+        
         BtnInfo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/63.png"))); // NOI18N
         BtnInfo.setMnemonic('6');
         BtnInfo.setText("Info Penting Pasien");
@@ -6692,6 +6720,12 @@ public final class DlgKasirRalan extends javax.swing.JDialog {
            
 }//GEN-LAST:event_BtnCariActionPerformed
 
+private void BtnPanggilDokterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
+
+ppMasukPoliBtnPrintActionPerformed(evt);  
+BtnPanggilActionPerformed (evt); 
+}//GEN-LAST:event_BtnCariActionPerformed
+       
     private void tbKasirRalanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbKasirRalanMouseClicked
         if(tabModekasir.getRowCount()!=0){
             try {
@@ -15801,6 +15835,7 @@ if(tabModekasir.getRowCount()==0){
     private widget.Button BtnSimpan4;
     private widget.Button BtnSimpan5;
     private widget.Button BtnPanggil;
+    private widget.Button BtnPanggilDokter;
     private widget.Button BtnInfo;
     private widget.TextBox CrDokter3;
     private widget.TextBox CrPoli;
